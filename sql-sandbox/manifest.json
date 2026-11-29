@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "id": "sql-sandbox",
+  "name": "SQL Sandbox",
+  "version": "1.0.0",
+  "description": "ES: Receta local para trabajar con bases SQLite sin estropear los datos: apertura en modo solo lectura, EXPLAIN QUERY PLAN, integridad, transacciones con rollback y exportación CSV/JSON, con comprobaciones y copia antes de escribir. Solo skills, sin red. / EN: Local recipe to work with SQLite databases without damaging data: read-only opening, EXPLAIN QUERY PLAN, integrity checks, transactions with rollback and CSV/JSON export, with checks and a backup before writing. Skills only, no network.",
+  "icon": "icon.svg"
+}
