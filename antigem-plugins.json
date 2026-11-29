@@ -98,6 +98,14 @@
       "icon": "icon.svg"
     },
     {
+      "path": "image-pipeline",
+      "id": "image-pipeline",
+      "name": "Image Pipeline",
+      "version": "1.0.0",
+      "description": "ES: Recetas locales en proot con ImageMagick y ffmpeg para redimensionar, recortar, convertir, comprimir y generar variantes thumbnail/hero/social; comprueba dimensiones y tamaño antes y después y conserva el original. Solo skills, sin red. / EN: Local proot recipes with ImageMagick and ffmpeg to resize, crop, convert, compress and generate thumbnail/hero/social variants; checks dimensions and size before and after and preserves the original. Skills only, no network.",
+      "icon": "icon.svg"
+    },
+    {
       "path": "license-audit",
       "id": "license-audit",
       "name": "License Audit",
