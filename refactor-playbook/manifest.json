@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "id": "refactor-playbook",
+  "name": "Refactor Playbook",
+  "version": "1.0.0",
+  "description": "ES: Libro de jugadas para refactorings seguros y atómicos: extraer función, renombrar, inlinear, simplificar condicionales e introducir constantes, con pasos, riesgos y verificación con tests o búsqueda. Solo skills, sin red. / EN: Playbook for safe atomic refactorings: extract function, rename, inline, simplify conditionals and introduce constants, with steps, risks and verification through tests or search. Skills only, no network.",
+  "icon": "icon.svg"
+}
