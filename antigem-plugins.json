@@ -114,6 +114,14 @@
       "icon": "icon.svg"
     },
     {
+      "path": "json-pointer-editor",
+      "id": "json-pointer-editor",
+      "name": "JSON Pointer Editor",
+      "version": "1.0.0",
+      "description": "ES: Edita un JSON local con JSON Pointer (RFC 6901): get, list, test, set, add y remove con diff antes de escribir, backup opcional y dry_run por defecto. Híbrido y sin red. / EN: Edit a local JSON file with JSON Pointer (RFC 6901): get, list, test, set, add and remove with a diff before writing, optional backup and dry_run by default. Hybrid and offline.",
+      "icon": "icon.svg"
+    },
+    {
       "path": "license-audit",
       "id": "license-audit",
       "name": "License Audit",

@@ -1,0 +1,71 @@
+{
+  "manifest_version": 3,
+  "id": "json-pointer-editor",
+  "name": "JSON Pointer Editor",
+  "version": "1.0.0",
+  "description": "ES: Edita un JSON local con JSON Pointer (RFC 6901): get, list, test, set, add y remove con diff antes de escribir, backup opcional y dry_run por defecto. Híbrido y sin red. / EN: Edit a local JSON file with JSON Pointer (RFC 6901): get, list, test, set, add and remove with a diff before writing, optional backup and dry_run by default. Hybrid and offline.",
+  "permissions": ["antigemFiles"],
+  "background": {"service_worker": "worker.js"},
+  "icon": "icon.svg",
+  "mcp_tools": [
+    {
+      "name": "pointer_get",
+      "description": "ES: Lee un JSON local y devuelve el valor en un puntero como /a/b/0 (raíz con cadena vacía o /). Solo lectura; no escribe ni crea archivos. / EN: Read a local JSON file and return the value at a pointer such as /a/b/0 (empty string or / for the root). Read-only; no writes or file creation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "ES: Ruta al archivo .json local (~/, /sdcard/ o /data/, sin ..). EN: Path to the local .json file (~/, /sdcard/ or /data/, no ..)."},
+          "pointer": {"type": "string", "description": "ES: JSON Pointer; por defecto la raíz. Escapes ~1 => / y ~0 => ~. EN: JSON Pointer; root by default. Escapes ~1 => / and ~0 => ~."}
+        },
+        "required": ["path"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pointer_list",
+      "description": "ES: Lista las claves de un objeto o los índices de un array en un puntero, con el tipo de cada hijo (máximo 50). Solo lectura, para navegar JSON grandes sin contar llaves. / EN: List the keys of an object or the indices of an array at a pointer, with each child's type (up to 50). Read-only, for navigating large JSON files without counting braces.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "ES: Ruta al archivo .json local (~/, /sdcard/ o /data/, sin ..). EN: Path to the local .json file (~/, /sdcard/ or /data/, no ..)."},
+          "pointer": {"type": "string", "description": "ES: JSON Pointer del contenedor; por defecto la raíz. EN: JSON Pointer of the container; root by default."}
+        },
+        "required": ["path"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pointer_test",
+      "description": "ES: Compara en profundidad el valor de un puntero con un valor esperado y devuelve match true/false. Solo lectura; útil como guardia antes de un patch. / EN: Deep-compare the value at a pointer with an expected value and return match true/false. Read-only; useful as a guard before a patch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "ES: Ruta al archivo .json local (~/, /sdcard/ o /data/, sin ..). EN: Path to the local .json file (~/, /sdcard/ or /data/, no ..)."},
+          "pointer": {"type": "string", "description": "ES: JSON Pointer; por defecto la raíz. EN: JSON Pointer; root by default."},
+          "value": {"description": "ES: Valor esperado (cualquier JSON). EN: Expected value (any JSON)."}
+        },
+        "required": ["path", "value"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pointer_edit",
+      "description": "ES: Aplica set, add, remove o test sobre un puntero (o una lista ops) en memoria, devuelve un diff y solo escribe con dry_run:false; antes de escribir crea un backup .bak del destino. Nunca toca otros archivos. / EN: Apply set, add, remove or test at a pointer (or an ops list) in memory, return a diff and write only with dry_run:false; creates a .bak backup of the target before writing. Never touches other files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "ES: Ruta al archivo .json local que se editará (~/, /sdcard/ o /data/, sin ..). EN: Path to the local .json file to edit (~/, /sdcard/ or /data/, no ..)."},
+          "op": {"type": "string", "enum": ["set", "add", "remove", "test"], "description": "ES: Operación única. set reemplaza un destino existente; add crea/inserta (o reemplaza una clave); remove borra; test verifica sin cambiar. EN: Single operation. set replaces an existing target; add creates/inserts (or replaces a key); remove deletes; test checks without changing."},
+          "pointer": {"type": "string", "description": "ES: JSON Pointer destino; cadena vacía o / para la raíz; - inserta al final de un array con add. EN: Target JSON Pointer; empty string or / for the root; - appends to an array with add."},
+          "value": {"description": "ES: Valor para set, add o test; obligatorio en esas operaciones. EN: Value for set, add or test; required for those operations."},
+          "ops": {"type": "array", "items": {"type": "object"}, "description": "ES: Lista de operaciones {op, pointer, value} aplicadas en orden, atómicamente en memoria; máximo 50. Sustituye a op/pointer/value. EN: List of {op, pointer, value} operations applied in order, atomically in memory; maximum 50. Replaces op/pointer/value."},
+          "output": {"type": "string", "description": "ES: Ruta .json opcional para escribir el resultado en otro archivo y conservar el original intacto. EN: Optional .json path to write the result elsewhere and keep the original untouched."},
+          "dry_run": {"type": "boolean", "description": "ES: true = solo vista previa y diff (por defecto); false = escribir. EN: true = preview and diff only (default); false = write."},
+          "backup": {"type": "boolean", "description": "ES: Crear <destino>.bak antes de escribir (por defecto true). EN: Create <target>.bak before writing (default true)."}
+        },
+        "required": ["path"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
