@@ -290,6 +290,14 @@
       "icon": "icon.svg"
     },
     {
+      "path": "test-fixture-forge",
+      "id": "test-fixture-forge",
+      "name": "Test Fixture Forge",
+      "version": "1.0.0",
+      "description": "ES: Genera datos de prueba deterministas con una semilla: JSON, CSV o SQL, con tipos, rangos, relaciones y casos límite; guarda la semilla y la huella junto al resultado para regenerarlo exactamente y verificarlo. Híbrido y sin red. / EN: Generate deterministic test data from a seed: JSON, CSV or SQL, with types, ranges, relations and edge cases; stores the seed and fingerprint next to the result so it can be regenerated exactly and verified. Hybrid and offline.",
+      "icon": "icon.svg"
+    },
+    {
       "path": "theme-audit",
       "id": "theme-audit",
       "name": "Theme Audit",
