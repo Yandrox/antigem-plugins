@@ -122,6 +122,14 @@
       "icon": "icon.svg"
     },
     {
+      "path": "json-schema-from-samples",
+      "id": "json-schema-from-samples",
+      "name": "JSON Schema From Samples",
+      "version": "1.0.0",
+      "description": "ES: Infiere un JSON Schema Draft 2020-12 de una o varias muestras JSON locales: tipos, obligatorios frente a opcionales, enums, formatos y conflictos de tipo, con título y descripción bilingües. Fusiona muestras y permite verificarlas con el esquema. Híbrido y sin red. / EN: Infer a Draft 2020-12 JSON Schema from one or more local JSON samples: types, required vs optional fields, enums, formats and type conflicts, with a bilingual title and description. Merges samples and can verify them against the schema. Hybrid and offline.",
+      "icon": "icon.svg"
+    },
+    {
       "path": "license-audit",
       "id": "license-audit",
       "name": "License Audit",
