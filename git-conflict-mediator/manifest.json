@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "id": "git-conflict-mediator",
+  "name": "Git Conflict Mediator",
+  "version": "1.0.0",
+  "description": "ES: Mediador de conflictos de merge: clasifica el conflicto por tipo de archivo (código, JSON/YAML, Markdown, lockfiles), explica cada sección y propone una estrategia con pasos y verificación. Nunca decide automáticamente ni hace push. Solo skills, sin red. / EN: Merge conflict mediator: classifies the conflict by file type (code, JSON/YAML, Markdown, lockfiles), explains every section and proposes a strategy with steps and verification. Never decides automatically and never pushes. Skills only, no network.",
+  "icon": "icon.svg"
+}
