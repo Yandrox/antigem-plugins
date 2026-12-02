@@ -90,6 +90,14 @@
       "icon": "icon.svg"
     },
     {
+      "path": "csv-workbench",
+      "id": "csv-workbench",
+      "name": "CSV Workbench",
+      "version": "1.0.0",
+      "description": "ES: Limpia y transforma CSV/TSV locales con reglas declarativas: normaliza cabeceras, deduplica por clave, divide y combina columnas, filtra filas, convierte a JSON y muestra un diff antes de escribir; vista previa y backup por defecto, sin red. / EN: Clean and transform local CSV/TSV files with declarative rules: normalize headers, deduplicate by key, split and combine columns, filter rows, convert to JSON and show a diff before writing; preview and backup by default, offline.",
+      "icon": "icon.svg"
+    },
+    {
       "path": "git-conflict-mediator",
       "id": "git-conflict-mediator",
       "name": "Git Conflict Mediator",
