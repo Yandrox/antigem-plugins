@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "id": "color-palette-extractor",
+  "name": "Color Palette Extractor",
+  "version": "1.0.0",
+  "description": "ES: Extrae la paleta dominante de una imagen local (PNG nativo; JPEG/WebP si el entorno los decodifica), agrupa colores, asigna roles primary/surface/accent, calcula contraste WCAG y genera tokens JSON/CSS con vista previa y backup. Híbrido y sin red. / EN: Extract the dominant palette of a local image (PNG natively; JPEG/WebP when the environment decodes them), cluster colors, assign primary/surface/accent roles, compute WCAG contrast and generate JSON/CSS tokens with preview and backup. Hybrid and offline.",
+  "permissions": ["antigemFiles"],
+  "background": {"service_worker": "worker.js"},
+  "icon": "icon.svg",
+  "mcp_tools": [
+    {
+      "name": "palette_extract",
+      "description": "ES: Analiza una imagen local, agrupa sus colores dominantes, asigna los roles dominant/surface/primary/accent con texto legible, calcula ratios WCAG y devuelve tokens y CSS. Por defecto solo previsualiza; escribe JSON y CSS solo con dry_run:false y una ruta de salida. / EN: Analyse a local image, cluster its dominant colors, assign dominant/surface/primary/accent roles with readable text, compute WCAG ratios and return tokens and CSS. Previews by default; writes JSON and CSS only with dry_run:false and an output path.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "image": {"type": "string", "description": "ES: Ruta de la imagen local .png, .jpg, .jpeg o .webp (~/, /sdcard/ o /data/, sin ..). EN: Path of the local .png, .jpg, .jpeg or .webp image (~/, /sdcard/ or /data/, no ..)."},
+          "colors": {"type": "integer", "minimum": 2, "maximum": 12, "description": "ES: Número de colores dominantes a devolver, 2-12 (por defecto 6). Si la imagen tiene menos, se devuelven todos. EN: Number of dominant colors to return, 2-12 (default 6). If the image has fewer, all are returned."},
+          "output": {"type": "string", "description": "ES: Ruta .json opcional para guardar el documento completo con colores, tokens, contraste y CSS. EN: Optional .json path to save the full document with colors, tokens, contrast and CSS."},
+          "css_output": {"type": "string", "description": "ES: Ruta .css opcional para guardar solo las variables CSS :root. EN: Optional .css path to save only the :root CSS variables."},
+          "dry_run": {"type": "boolean", "description": "ES: true = solo vista previa, sin escribir (por defecto); false = escribir las rutas indicadas. EN: true = preview only, no writes (default); false = write the given paths."},
+          "backup": {"type": "boolean", "description": "ES: Crear <destino>.bak antes de sobrescribir un archivo existente (por defecto true). EN: Create <target>.bak before overwriting an existing file (default true)."}
+        },
+        "required": ["image"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "palette_check",
+      "description": "ES: Calcula el contraste WCAG 2.x entre dos colores hex (#RGB o #RRGGBB) y devuelve el ratio y si cumplen AA, AAA, texto grande y legibilidad. Solo lectura; no analiza imágenes ni escribe archivos. / EN: Compute the WCAG 2.x contrast between two hex colors (#RGB or #RRGGBB) and return the ratio plus whether they meet AA, AAA, large text and readability. Read-only; it does not analyse images or write files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "foreground": {"type": "string", "description": "ES: Color de texto en hexadecimal, por ejemplo #1E293B o #FFF. EN: Text color in hex, for example #1E293B or #FFF."},
+          "background": {"type": "string", "description": "ES: Color de fondo en hexadecimal, por ejemplo #FFFFFF. EN: Background color in hex, for example #FFFFFF."}
+        },
+        "required": ["foreground", "background"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

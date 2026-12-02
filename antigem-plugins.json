@@ -74,6 +74,14 @@
       "icon": "icon.svg"
     },
     {
+      "path": "color-palette-extractor",
+      "id": "color-palette-extractor",
+      "name": "Color Palette Extractor",
+      "version": "1.0.0",
+      "description": "ES: Extrae la paleta dominante de una imagen local (PNG nativo; JPEG/WebP si el entorno los decodifica), agrupa colores, asigna roles primary/surface/accent, calcula contraste WCAG y genera tokens JSON/CSS con vista previa y backup. Híbrido y sin red. / EN: Extract the dominant palette of a local image (PNG natively; JPEG/WebP when the environment decodes them), cluster colors, assign primary/surface/accent roles, compute WCAG contrast and generate JSON/CSS tokens with preview and backup. Hybrid and offline.",
+      "icon": "icon.svg"
+    },
+    {
       "path": "config-backup-diff",
       "id": "config-backup-diff",
       "name": "Config Backup & Diff",
