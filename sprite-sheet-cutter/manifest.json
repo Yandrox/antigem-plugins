@@ -1,0 +1,76 @@
+{
+  "manifest_version": 3,
+  "id": "sprite-sheet-cutter",
+  "name": "Sprite Sheet Cutter",
+  "version": "1.0.0",
+  "description": "ES: Corta un sprite sheet PNG/JPEG/WebP local con una rejilla o un mapa de celdas: valida dimensiones y límites, genera un JSON con nombre, rect y duración y deja las recetas ffmpeg para extraer cada frame. Híbrido y sin red. / EN: Cut a local PNG/JPEG/WebP sprite sheet with a grid or cell map: validates dimensions and bounds, generates JSON with name, rect and duration, and provides ffmpeg recipes to extract each frame. Hybrid and offline.",
+  "permissions": ["antigemFiles"],
+  "background": {"service_worker": "worker.js"},
+  "icon": "icon.svg",
+  "mcp_tools": [
+    {
+      "name": "sprite_split",
+      "description": "ES: Lee la cabecera de un sprite sheet local (PNG, JPEG o WebP), valida la rejilla o lista de frames contra el tamaño real y devuelve el mapa JSON con nombre, rect, duración y totales. Con output y dry_run:false escribe el .json y crea un .bak si ya existía. / EN: Read a local sprite sheet header (PNG, JPEG or WebP), validate the grid or frame list against the real size and return the JSON map with name, rect, duration and totals. With output and dry_run:false it writes the .json and creates a .bak if it already existed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sheet": {
+            "type": "string",
+            "description": "ES: Ruta a la imagen del sprite sheet (~/, /sdcard/ o /data/, sin ..), con extensión .png, .jpg, .jpeg o .webp. Debe existir y pesar 24 MiB o menos. EN: Path to the sprite sheet image (~/, /sdcard/ or /data/, no ..), ending in .png, .jpg, .jpeg or .webp. It must exist and be 24 MiB or smaller."
+          },
+          "grid": {
+            "type": "object",
+            "description": "ES: Rejilla uniforme. Alternativa a frames; no uses ambos. EN: Uniform grid. Alternative to frames; do not use both.",
+            "properties": {
+              "columns": {"type": "integer", "minimum": 1, "maximum": 128, "description": "ES: Columnas de la rejilla. EN: Grid columns."},
+              "rows": {"type": "integer", "minimum": 1, "maximum": 128, "description": "ES: Filas de la rejilla. EN: Grid rows."},
+              "cell_width": {"type": "integer", "minimum": 1, "description": "ES: Ancho de cada celda en píxeles. EN: Cell width in pixels."},
+              "cell_height": {"type": "integer", "minimum": 1, "description": "ES: Alto de cada celda en píxeles. EN: Cell height in pixels."},
+              "offset_x": {"type": "integer", "minimum": 0, "description": "ES: Margen izquierdo antes de la primera columna (por defecto 0). EN: Left margin before the first column (default 0)."},
+              "offset_y": {"type": "integer", "minimum": 0, "description": "ES: Margen superior antes de la primera fila (por defecto 0). EN: Top margin before the first row (default 0)."},
+              "gap_x": {"type": "integer", "minimum": 0, "description": "ES: Separación horizontal entre celdas (por defecto 0). EN: Horizontal gap between cells (default 0)."},
+              "gap_y": {"type": "integer", "minimum": 0, "description": "ES: Separación vertical entre celdas (por defecto 0). EN: Vertical gap between cells (default 0)."},
+              "duration": {"type": "number", "minimum": 0, "description": "ES: Duración en segundos de cada frame (por defecto 0). EN: Duration in seconds of each frame (default 0)."},
+              "prefix": {"type": "string", "description": "ES: Prefijo de los nombres; por defecto frame (frame-fila-columna). EN: Name prefix; defaults to frame (frame-row-column)."}
+            },
+            "required": ["columns", "rows", "cell_width", "cell_height"],
+            "additionalProperties": false
+          },
+          "frames": {
+            "type": "array",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "ES: Lista explícita de frames sobre la hoja. Alternativa a grid. Los nombres deben ser únicos y cada rect debe caber en la imagen. EN: Explicit frame list on the sheet. Alternative to grid. Names must be unique and each rect must fit inside the image.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {"type": "string", "description": "ES: Nombre único del frame (máximo 80 caracteres). EN: Unique frame name (80 characters max)."},
+                "x": {"type": "integer", "minimum": 0, "description": "ES: Coordenada X del frame. EN: Frame X coordinate."},
+                "y": {"type": "integer", "minimum": 0, "description": "ES: Coordenada Y del frame. EN: Frame Y coordinate."},
+                "width": {"type": "integer", "minimum": 1, "description": "ES: Ancho del frame. EN: Frame width."},
+                "height": {"type": "integer", "minimum": 1, "description": "ES: Alto del frame. EN: Frame height."},
+                "duration": {"type": "number", "minimum": 0, "description": "ES: Duración en segundos (por defecto 0). EN: Duration in seconds (default 0)."}
+              },
+              "required": ["x", "y", "width", "height"],
+              "additionalProperties": false
+            }
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta .json opcional para escribir el mapa de frames. Sin output solo se devuelve la vista previa. EN: Optional .json path to write the frame map. Without output only the preview is returned."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "ES: true = solo previsualizar (por defecto); false = escribir si hay output. EN: true = preview only (default); false = write when output is set."
+          },
+          "backup": {
+            "type": "boolean",
+            "description": "ES: Crear <output>.bak antes de sobrescribir (por defecto true). EN: Create <output>.bak before overwriting (default true)."
+          }
+        },
+        "required": ["sheet"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

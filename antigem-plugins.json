@@ -306,6 +306,14 @@
       "icon": "icon.svg"
     },
     {
+      "path": "sprite-sheet-cutter",
+      "id": "sprite-sheet-cutter",
+      "name": "Sprite Sheet Cutter",
+      "version": "1.0.0",
+      "description": "ES: Corta un sprite sheet PNG/JPEG/WebP local con una rejilla o un mapa de celdas: valida dimensiones y límites, genera un JSON con nombre, rect y duración y deja las recetas ffmpeg para extraer cada frame. Híbrido y sin red. / EN: Cut a local PNG/JPEG/WebP sprite sheet with a grid or cell map: validates dimensions and bounds, generates JSON with name, rect and duration, and provides ffmpeg recipes to extract each frame. Hybrid and offline.",
+      "icon": "icon.svg"
+    },
+    {
       "path": "sql-sandbox",
       "id": "sql-sandbox",
       "name": "SQL Sandbox",
