@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "id": "font-subsetter",
+  "name": "Font Subsetter",
+  "version": "1.0.0",
+  "description": "ES: Recetas offline en proot para reducir fuentes tipográficas con fontTools: subsetting por texto o por caracteres usados en un proyecto, salida WOFF2/WOFF/TTF y verificación de glifos faltantes. Solo skills, sin red. / EN: Offline proot recipes to subset fonts with fontTools: subset by text or by characters used in a project, WOFF2/WOFF/TTF output and missing-glyph verification. Skills only, no network.",
+  "icon": "icon.svg"
+}
