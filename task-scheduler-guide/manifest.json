@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "id": "task-scheduler-guide",
+  "name": "Task Scheduler Guide",
+  "version": "1.0.0",
+  "description": "ES: Guía offline para programar tareas en Android: compara cron en proot, Termux:Tasker, WorkManager y AlarmManager con sus límites (Doze, permisos, reinicio, batería) y entrega una opción viable con pasos de activación y prueba. Solo skills, sin red. / EN: Offline guide to schedule tasks on Android: compares cron in proot, Termux:Tasker, WorkManager and AlarmManager with their limits (Doze, permissions, reboot, battery) and delivers a viable option with activation steps and a test. Skills only, no network.",
+  "icon": "icon.svg"
+}
