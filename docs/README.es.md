@@ -1,4 +1,4 @@
-![PLUGINS: 41](../assets/badges/plugins.svg) ![MODE: 100% OFFLINE](../assets/badges/offline.svg) ![PLATFORM: ANTIGEM](../assets/badges/antigem.svg) ![LANG: ES · EN](../assets/badges/lang.svg) ![INSTALL: Yandrox/antigem-plugins](../assets/badges/install.svg)
+![PLUGINS: 55](../assets/badges/plugins.svg) ![MODE: 100% OFFLINE](../assets/badges/offline.svg) ![PLATFORM: ANTIGEM](../assets/badges/antigem.svg) ![LANG: ES · EN](../assets/badges/lang.svg) ![INSTALL: Yandrox/antigem-plugins](../assets/badges/install.svg)
 
 [Leer el README en inglés](../README.md)
 
@@ -64,6 +64,11 @@ En AntiGem: **Ajustes → Custom AntiGem Plugins → Repositories** y añade `Ya
 | [Trace Translator](../trace-translator/) | `trace-translator` | 1.0.0 | Normaliza stack traces de Java, Kotlin, Dart y JS: agrupa frames repetidos, marca los del proyecto, separa causa raíz de síntoma, traduce mensajes comunes y propone siguientes pasos. Sin red ni servicios externos. |
 | [Viral Script Lab](../viral-script-lab/) | `viral-script-lab` | 1.0.2 | Analiza guiones cortos (gancho, cortes, ritmo, 3 actos y CTA) y genera títulos y hashtags sin servicios externos. |
 | [ZIP Archive Explorer](../zip-archive-explorer/) | `zip-archive-explorer` | 1.0.0 | Inspecciona ZIP, TAR y TAR.GZ locales sin extraerlos: lista rutas, tamaños y fechas, detecta path traversal, rutas absolutas, symlinks y cifrado, y propone comandos seguros de extracción con control de sobrescritura. Híbrido y offline. |
+| [CI Bridge](../ci-bridge-mcp/) | `ci-bridge-mcp` | 1.0.0 | Orquesta pipelines CI/CD (GitHub Actions/GitLab CI) generando comandos/API requests seguros, tracking y descarga de artefactos; sin ejecutar ni exponer tokens. |
+| [Dependency Resolver](../dependency-resolver-mcp/) | `dependency-resolver-mcp` | 1.0.0 | Verifica dependencias de plugins/mini apps de AntiGem (manifest, permisos, binarios, versiones, conflictos) y sugiere instalación segura. |
+| [Handoff MCP](../handoff-mcp/) | `handoff-mcp` | 1.0.0 | Empaqueta y migra sesiones/proyectos entre el teléfono y un servidor remoto (VPS) con comandos rsync/ssh seguros, manifiestos y tracking. |
+| [Plugin Profiler](../plugin-profiler-mcp/) | `plugin-profiler-mcp` | 1.0.0 | Audita plugins de AntiGem (permisos, red, rutas sensibles, APIs peligrosas) y perfila su huella/CPU por muestreo; genera informe Markdown. |
+| [Resource Governor](../resource-governor-mcp/) | `resource-governor-mcp` | 1.1.0 | Monitoriza CPU, memoria y batería y gestiona límites/políticas para procesos lanzados por el agente; muestrea CPU% por delta y genera comandos seguros (nice/cpulimit/kill). |
 
 ## Mantenimiento con Plugin Doctor
 
