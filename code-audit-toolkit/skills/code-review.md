@@ -3,6 +3,8 @@ name: Revisión de código offline / Offline code review
 description: ES: Revisión sistemática de código local antes del commit con checklists por lenguaje (JS/TS, Kotlin, Python, Dart), anti-patrones de móvil y sugerencias de refactor con antes/después. Informe con severidad y archivo:línea, sin red ni login. Úsala cuando pidas revisar código, un diff o una carpeta. EN: Systematic offline code review before commit with per-language checklists (JS/TS, Kotlin, Python, Dart), mobile anti-patterns and before/after refactor suggestions. Report with severity and file:line, no network or login. Use it when asked to review code, a diff or a folder.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `code-audit-toolkit` (Code Audit Toolkit). / This skill is now part of the unified `code-audit-toolkit` plugin (Code Audit Toolkit).
+
 # Revisión de código offline / Offline code review
 
 ## ES

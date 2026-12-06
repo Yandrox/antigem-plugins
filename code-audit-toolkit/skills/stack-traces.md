@@ -3,6 +3,8 @@ name: Stack traces legibles / Readable stack traces
 description: ES: Normaliza stack traces de Java/Kotlin, Dart y JavaScript: elimina ruido, agrupa frames repetidos, marca los del proyecto, separa causa raíz de síntoma, traduce mensajes de error comunes y propone siguientes pasos. Úsala cuando te peguen un log o un crash. EN: Normalise Java/Kotlin, Dart and JavaScript stack traces: strip noise, group repeated frames, flag project frames, separate root cause from symptom, translate common error messages and suggest concrete next steps. Use it when given a log or crash dump.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `code-audit-toolkit` (Code Audit Toolkit). / This skill is now part of the unified `code-audit-toolkit` plugin (Code Audit Toolkit).
+
 # Stack traces legibles / Readable stack traces
 
 ## ES

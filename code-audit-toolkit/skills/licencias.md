@@ -3,6 +3,8 @@ name: Auditoría de licencias / Licence audit
 description: ES: Revisa licencias de terceros antes de publicar un repo: detecta copyleft incompatible con MIT, componentes sin licencia, conflictos entre package.json y LICENSE, y snippets copiados sin atribución; genera THIRD_PARTY_NOTICES.md. Úsala antes de publicar o vendorizar código. EN: Audit third-party licences before publishing a repo: flag copyleft incompatible with MIT, components with no licence, package.json vs LICENSE conflicts and copied snippets without attribution; generates THIRD_PARTY_NOTICES.md. Use it before publishing or vendoring code.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `code-audit-toolkit` (Code Audit Toolkit). / This skill is now part of the unified `code-audit-toolkit` plugin (Code Audit Toolkit).
+
 # Auditoría de licencias / Licence audit
 
 ## ES

@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // Secret Scanner — solo lectura. Nunca escribe, nunca envía red.
@@ -413,18 +414,8 @@ function renderMarkdown(result) {
   return `${lines.join('\n')}\n`;
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    if (message.tool === 'secrets_scan') {
-      const result = await secretsScan(message.args || {});
-      result.markdown = renderMarkdown(result);
-      return result;
-    }
-    throw new Error(`Unknown tool: ${message.tool}`);
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: errorText(error)}]
-  }));
-  return true;
-});
+const __toolMap = {
+  secrets_scan: (args) => secretsScan(args)
+};
+globalThis.__codeAuditToolkitHandlers = Object.assign(globalThis.__codeAuditToolkitHandlers || {}, __toolMap);
+})();

@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // License Audit — revisión de licencias de terceros, sin red y sin firma legal.
@@ -521,14 +522,8 @@ async function licenseScan(args) {
   return result;
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    if (message.tool === 'license_scan') return await licenseScan(message.args || {});
-    throw new Error(`Unknown tool: ${message.tool}`);
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: errorText(error)}]
-  }));
-  return true;
-});
+const __toolMap = {
+  license_scan: (args) => licenseScan(args)
+};
+globalThis.__codeAuditToolkitHandlers = Object.assign(globalThis.__codeAuditToolkitHandlers || {}, __toolMap);
+})();

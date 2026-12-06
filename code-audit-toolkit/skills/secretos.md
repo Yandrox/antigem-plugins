@@ -3,6 +3,8 @@ name: Secretos y respuesta a incidentes / Secrets and incident response
 description: ES: Escanea un directorio en busca de secretos filtrados antes de publicar y actúa en orden seguro: rotar primero, limpiar el historial después. Incluye confianza, redacción del valor, .gitignore y pasos de rotación por proveedor. Úsala antes de git push o cuando sospeches una clave expuesta. EN: Scan a directory for leaked secrets before publishing and respond in a safe order: rotate first, clean history afterwards. Covers confidence, redacted values, .gitignore and per-provider rotation steps. Use it before git push or when a key may be exposed.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `code-audit-toolkit` (Code Audit Toolkit). / This skill is now part of the unified `code-audit-toolkit` plugin (Code Audit Toolkit).
+
 # Secretos y respuesta a incidentes / Secrets and incident response
 
 ## ES
