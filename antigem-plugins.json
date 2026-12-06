@@ -250,6 +250,14 @@
       "icon": "icon.svg"
     },
     {
+      "path": "plugin-profiler-mcp",
+      "id": "plugin-profiler-mcp",
+      "name": "Plugin Profiler",
+      "version": "1.0.0",
+      "description": "Audita plugins de AntiGem (permisos, red, rutas sensibles, APIs peligrosas) y perfila su huella/CPU por muestreo; genera informe Markdown. / Audits AntiGem plugins (permissions, network, sensitive paths, dangerous APIs) and profiles footprint/CPU by sampling; generates a Markdown report.",
+      "icon": "icon.svg"
+    },
+    {
       "path": "plugin-upgrade-advisor",
       "id": "plugin-upgrade-advisor",
       "name": "Plugin Upgrade Advisor",

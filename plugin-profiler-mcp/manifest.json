@@ -1,0 +1,123 @@
+{
+  "manifest_version": 3,
+  "id": "plugin-profiler-mcp",
+  "name": "Plugin Profiler",
+  "version": "1.0.0",
+  "description": "Audita plugins de AntiGem (permisos, red, rutas sensibles, APIs peligrosas) y perfila su huella/CPU por muestreo; genera informe Markdown. / Audits AntiGem plugins (permissions, network, sensitive paths, dangerous APIs) and profiles footprint/CPU by sampling; generates a Markdown report.",
+  "permissions": [
+    "storage",
+    "antigemFiles"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "icon": "icon.svg",
+  "mcp_tools": [
+    {
+      "name": "pp_audit",
+      "description": "ES: Auditoría estática offline de un plugin instalado (~/extensions/<id>) o ruta local: manifiesto, permisos declarados vs uso real, llamadas de red, APIs peligrosas, rutas sensibles y señales de ofuscación. EN: Offline static audit of an installed plugin (~/extensions/<id>) or local path: manifest, declared vs actual permissions, network calls, dangerous APIs, sensitive paths and obfuscation signals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "extension_id": {
+            "type": "string",
+            "description": "ES: ID de extensión instalada (lee ~/extensions/<id>). EN: Installed extension ID (reads ~/extensions/<id>)."
+          },
+          "path": {
+            "type": "string",
+            "description": "ES: Ruta alternativa al directorio/fuente del plugin (tiene prioridad si existe). EN: Alternative path to plugin directory/source (takes priority if it exists)."
+          },
+          "max_files": {
+            "type": "integer",
+            "description": "ES: Máximo de archivos a analizar, 1-500 (por defecto 120). EN: Maximum files to analyse, 1-500 (default 120)."
+          },
+          "max_file_bytes": {
+            "type": "integer",
+            "description": "ES: Tamaño máximo por archivo a leer, 1024-2097152 (por defecto 262144). EN: Max bytes per file to read, 1024-2097152 (default 262144)."
+          },
+          "language": {
+            "type": "string",
+            "enum": ["es", "en", "both"],
+            "description": "ES: Idioma del informe (por defecto both). EN: Report language (default both)."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pp_profile",
+      "description": "ES: Perfilado ligero de un plugin: huella en disco (archivos/bytes) y, si se dan PIDs/patrón, muestreo de CPU% por delta y RSS desde /proc. Guarda snapshot. EN: Lightweight plugin profiling: disk footprint (files/bytes) and, when PIDs/pattern are given, CPU% delta and RSS sampling from /proc. Stores snapshot.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "extension_id": {
+            "type": "string",
+            "description": "ES: ID de extensión instalada. EN: Installed extension ID."
+          },
+          "path": {
+            "type": "string",
+            "description": "ES: Ruta alternativa al directorio del plugin. EN: Alternative plugin directory path."
+          },
+          "pids": {
+            "type": "array",
+            "items": {"type": "integer"},
+            "description": "ES: PIDs a muestrear. EN: PIDs to sample."
+          },
+          "pattern": {
+            "type": "string",
+            "description": "ES: Subcadena para filtrar procesos por nombre/cmdline. EN: Substring to filter processes by name/cmdline."
+          },
+          "sample_cpu": {
+            "type": "boolean",
+            "description": "ES: Muestrear CPU% por delta (por defecto true cuando hay PIDs). EN: Sample CPU% by delta (default true when PIDs given)."
+          },
+          "sample_ms": {
+            "type": "integer",
+            "description": "ES: Ventana de muestreo ms, 100-5000 (por defecto 1000). EN: Sampling window ms, 100-5000 (default 1000)."
+          },
+          "language": {
+            "type": "string",
+            "enum": ["es", "en", "both"],
+            "description": "ES: Idioma del resumen (por defecto both). EN: Summary language (default both)."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pp_report",
+      "description": "ES: Genera un informe Markdown con la última auditoría/perfil (o IDs indicados); puede guardarse en disco. EN: Generates a Markdown report from the latest audit/profile (or given IDs); can be saved to disk.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "audit": {
+            "type": "string",
+            "description": "ES: ID de auditoría; por defecto la última. EN: Audit ID; defaults to latest."
+          },
+          "profile": {
+            "type": "string",
+            "description": "ES: ID de perfil; por defecto el último. EN: Profile ID; defaults to latest."
+          },
+          "include_profile": {
+            "type": "boolean",
+            "description": "ES: Incluir perfil (por defecto true). EN: Include profile (default true)."
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta .md opcional para guardar. EN: Optional .md path to save."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "ES: true = solo previsualizar (por defecto); false = escribir. EN: true = preview only (default); false = write."
+          },
+          "language": {
+            "type": "string",
+            "enum": ["es", "en", "both"],
+            "description": "ES: Idioma del informe (por defecto both). EN: Report language (default both)."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ]
+}
