@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "id": "dependency-resolver-mcp",
+  "name": "Dependency Resolver",
+  "version": "1.0.0",
+  "description": "Verifica dependencias de plugins/mini apps de AntiGem (manifest, permisos, binarios, versiones, conflictos) y sugiere instalación segura. / Checks AntiGem plugin/mini-app dependencies (manifest, permissions, binaries, versions, conflicts) and suggests safe installs.",
+  "permissions": [
+    "storage",
+    "antigemFiles"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "icon": "icon.svg",
+  "mcp_tools": [
+    {
+      "name": "dr_check",
+      "description": "ES: Analiza un plugin/mini app (ruta o ID) y detecta dependencias faltantes/conflictos: manifest, permisos, herramientas del sistema (node/python/git/rg/adb/etc.), dependencias declaradas y colisiones de ID/versión. EN: Analyzes a plugin/mini app (path or ID) and detects missing deps/conflicts: manifest, permissions, system tools (node/python/git/rg/adb/etc.), declared deps, and ID/version collisions.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {"type": "string", "description": "ES: Ruta al directorio o manifest.json. EN: Path to directory or manifest.json."},
+          "kind": {"type": "string", "enum": ["auto", "plugin", "miniapp"], "description": "ES: Tipo (por defecto auto). EN: Kind (default auto)."},
+          "compare_with": {"type": "array", "items": {"type": "string"}, "description": "ES: Otras rutas de manifests para detectar conflictos. EN: Other manifest paths to detect conflicts."},
+          "check_system": {"type": "boolean", "description": "ES: Verificar binarios del sistema (por defecto true). EN: Check system binaries (default true)."},
+          "language": {"type": "string", "enum": ["es", "en", "both"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dr_resolve",
+      "description": "ES: Propone plan de resolución para dependencias faltantes (comandos pkg/npm/pip) sin ejecutar nada. Confirma antes de ejecutar; solo fuentes oficiales. EN: Proposes a resolution plan for missing deps (pkg/npm/pip commands) without executing anything. Confirm before running; official sources only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "report": {"type": "string", "description": "ES: ID de reporte de dr_check (por defecto el último). EN: dr_check report ID (default latest)."},
+          "path": {"type": "string", "description": "ES: Ruta a analizar si no hay reporte. EN: Path to analyze if no report."},
+          "install": {"type": "boolean", "description": "ES: true = marcar como autorizado por usuario (NO ejecuta; solo etiqueta el plan). EN: true = mark as user-authorized (does NOT execute; only labels plan)."},
+          "language": {"type": "string", "enum": ["es", "en", "both"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "dr_report",
+      "description": "ES: Genera informe Markdown del último chequeo/resolución; puede guardarse. EN: Generates a Markdown report of the latest check/resolution; can be saved.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "check": {"type": "string", "description": "ES: ID de chequeo. EN: Check ID."},
+          "plan": {"type": "string", "description": "ES: ID de plan. EN: Plan ID."},
+          "output": {"type": "string", "description": "ES: Ruta .md opcional (~/ o /sdcard/). EN: Optional .md path (~/ or /sdcard/)."},
+          "dry_run": {"type": "boolean", "description": "ES: true = previsualizar (por defecto). EN: true = preview (default)."},
+          "language": {"type": "string", "enum": ["es", "en", "both"]}
+        },
+        "additionalProperties": false
+      }
+    }
+  ]
+}

@@ -98,6 +98,14 @@
       "icon": "icon.svg"
     },
     {
+      "path": "dependency-resolver-mcp",
+      "id": "dependency-resolver-mcp",
+      "name": "Dependency Resolver",
+      "version": "1.0.0",
+      "description": "Verifica dependencias de plugins/mini apps de AntiGem (manifest, permisos, binarios, versiones, conflictos) y sugiere instalación segura. / Checks AntiGem plugin/mini-app dependencies (manifest, permissions, binaries, versions, conflicts) and suggests safe installs.",
+      "icon": "icon.svg"
+    },
+    {
       "path": "font-subsetter",
       "id": "font-subsetter",
       "name": "Font Subsetter",
