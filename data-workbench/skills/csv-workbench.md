@@ -3,6 +3,8 @@ name: Mesa de trabajo CSV / CSV Workbench
 description: ES: Limpia y transforma CSV/TSV locales con reglas declarativas: normaliza cabeceras, deduplica por clave, divide y combina columnas, filtra filas, convierte a JSON y muestra un diff antes de escribir; vista previa y backup por defecto, sin red. EN: Clean and transform local CSV/TSV files with declarative rules: normalize headers, deduplicate by key, split and combine columns, filter rows, convert to JSON and show a diff before writing; preview and backup by default, offline.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `data-workbench` (Data Workbench). / This skill is now part of the unified `data-workbench` plugin (Data Workbench).
+
 # Mesa de trabajo CSV / CSV Workbench
 
 ## ES

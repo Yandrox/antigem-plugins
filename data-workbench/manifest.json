@@ -1,0 +1,311 @@
+{
+  "manifest_version": 3,
+  "id": "data-workbench",
+  "name": "Data Workbench",
+  "version": "1.0.0",
+  "description": "ES: Kit offline unificado para datos/texto: inspecciona y transforma CSV/TSV con reglas declarativas, y prueba/explica regex (JS/PCRE) con casos y riesgos. / EN: Unified offline data/text toolkit: inspect and transform CSV/TSV with declarative rules, and test/explain regex (JS/PCRE) with cases and risks.",
+  "permissions": [
+    "antigemFiles",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "icon": "icon.svg",
+  "mcp_tools": [
+    {
+      "name": "csv_inspect",
+      "description": "ES: Analiza un CSV/TSV local sin modificarlo: detecta codificación y BOM, delimita (auto, directiva sep=, coma, punto y coma, tabulador o barra), cuenta filas, columnas y líneas vacías, perfila columnas, detecta duplicados exactos, valores duplicados por clave, cabeceras repetidas o vacías, filas irregulares y riesgo de fórmulas de hoja de cálculo. Solo lectura. / EN: Analyze a local CSV/TSV without changing it: detect encoding and BOM, delimiter (auto, sep= directive, comma, semicolon, tab or pipe), count rows, columns and blank lines, profile columns, detect exact duplicates, duplicate values by key, repeated or empty headers, ragged rows and spreadsheet formula risk. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "ES: Ruta al archivo .csv o .tsv local (~/, /sdcard/ o /data/, sin ..). EN: Path to the local .csv or .tsv file (~/, /sdcard/ or /data/, no ..)."
+          },
+          "delimiter": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "comma",
+              "semicolon",
+              "tab",
+              "pipe"
+            ],
+            "description": "ES: Delimitador; por defecto auto, que respeta sep= y luego prueba coma, punto y coma, tabulador y barra. EN: Delimiter; auto by default, which honours sep= and then tries comma, semicolon, tab and pipe."
+          },
+          "encoding": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "utf-8",
+              "utf-16le",
+              "utf-16be",
+              "windows-1252",
+              "iso-8859-1"
+            ],
+            "description": "ES: Codificación; auto por defecto detecta BOM y cae a Windows-1252 si el UTF-8 no es válido. EN: Encoding; auto by default detects the BOM and falls back to Windows-1252 when UTF-8 is invalid."
+          },
+          "has_header": {
+            "type": "boolean",
+            "description": "ES: true (por defecto) si la primera fila es cabecera; false genera column_1, column_2... EN: true (default) if the first row is a header; false generates column_1, column_2..."
+          },
+          "header_mode": {
+            "type": "string",
+            "enum": [
+              "keep",
+              "trim",
+              "lower",
+              "upper",
+              "slug"
+            ],
+            "description": "ES: Normalización de cabeceras: keep, trim (por defecto), lower, upper o slug (minúsculas y guiones bajos). EN: Header normalization: keep, trim (default), lower, upper or slug (lowercase with underscores)."
+          },
+          "header_prefix": {
+            "type": "string",
+            "description": "ES: Prefijo opcional para cada cabecera. EN: Optional prefix for every header."
+          },
+          "on_ragged": {
+            "type": "string",
+            "enum": [
+              "pad",
+              "truncate",
+              "error"
+            ],
+            "description": "ES: Filas con menos o más campos: pad (por defecto), truncate o error. EN: Rows with fewer or more fields: pad (default), truncate or error."
+          },
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "ES: Columnas para informar valores duplicados (máximo 10). EN: Columns to report duplicate values for (up to 10)."
+          },
+          "sample_rows": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 20,
+            "description": "ES: Filas de ejemplo a devolver (0-20, por defecto 5). EN: Sample rows to return (0-20, default 5)."
+          },
+          "max_columns": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "ES: Columnas a perfilar (1-100, por defecto 50). EN: Columns to profile (1-100, default 50)."
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "csv_transform",
+      "description": "ES: Aplica reglas declarativas a un CSV/TSV local en memoria (rename, drop, keep, trim, dedupe, filter, split, combine, drop_empty), devuelve operaciones, muestra y diff, y solo escribe con dry_run:false; puede escribir CSV/TSV y un JSON en paralelo y crea <destino>.bak antes de sobrescribir. / EN: Apply declarative rules to a local CSV/TSV in memory (rename, drop, keep, trim, dedupe, filter, split, combine, drop_empty), return operations, samples and a diff, and write only with dry_run:false; can write CSV/TSV and a JSON alongside, creating <target>.bak before overwriting.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "ES: Ruta al archivo .csv o .tsv de entrada (~/, /sdcard/ o /data/, sin ..). EN: Path to the input .csv or .tsv file (~/, /sdcard/ or /data/, no ..)."
+          },
+          "rules": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "ES: Reglas en orden (máximo 20). Cada objeto tiene type y sus campos: rename {from,to}; drop/keep {columns}; trim {columns?}; dedupe {keys, keep:first|last, case_sensitive?, trim?, skip_empty_keys?}; filter {column, operator, value?, case_sensitive?, negate?}; split {column, separator, into, drop_original?, trim?, overflow:error|drop|last}; combine {columns, into, separator?, drop_sources?, skip_empty?}; drop_empty {}. EN: Ordered rules (up to 20). Each object has type and its fields: rename {from,to}; drop/keep {columns}; trim {columns?}; dedupe {keys, keep:first|last, case_sensitive?, trim?, skip_empty_keys?}; filter {column, operator, value?, case_sensitive?, negate?}; split {column, separator, into, drop_original?, trim?, overflow:error|drop|last}; combine {columns, into, separator?, drop_sources?, skip_empty?}; drop_empty {}."
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta de salida .csv, .tsv o .json; si es .json produce objetos. Si se omite, escribe en el mismo archivo. EN: Output path .csv, .tsv or .json; .json produces objects. If omitted, writes to the same file."
+          },
+          "json_output": {
+            "type": "string",
+            "description": "ES: Ruta .json adicional para exportar las filas resultantes como objetos, además del CSV/TSV. EN: Extra .json path to export the resulting rows as objects alongside the CSV/TSV."
+          },
+          "delimiter": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "comma",
+              "semicolon",
+              "tab",
+              "pipe"
+            ],
+            "description": "ES: Delimitador de entrada; auto por defecto. EN: Input delimiter; auto by default."
+          },
+          "output_delimiter": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "comma",
+              "semicolon",
+              "tab",
+              "pipe"
+            ],
+            "description": "ES: Delimitador de salida; auto conserva el de entrada salvo en .tsv, que usa tabulador. EN: Output delimiter; auto keeps the input one except for .tsv, which uses a tab."
+          },
+          "line_ending": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "lf",
+              "crlf",
+              "cr"
+            ],
+            "description": "ES: Fin de línea de salida; auto conserva el detectado. EN: Output line ending; auto keeps the detected one."
+          },
+          "bom": {
+            "type": "boolean",
+            "description": "ES: Añadir BOM UTF-8 a la salida CSV/TSV (por defecto false). EN: Add a UTF-8 BOM to CSV/TSV output (default false)."
+          },
+          "encoding": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "utf-8",
+              "utf-16le",
+              "utf-16be",
+              "windows-1252",
+              "iso-8859-1"
+            ],
+            "description": "ES: Codificación de entrada; auto por defecto. EN: Input encoding; auto by default."
+          },
+          "has_header": {
+            "type": "boolean",
+            "description": "ES: true (por defecto) si la primera fila es cabecera. EN: true (default) if the first row is a header."
+          },
+          "header_mode": {
+            "type": "string",
+            "enum": [
+              "keep",
+              "trim",
+              "lower",
+              "upper",
+              "slug"
+            ],
+            "description": "ES: Normalización de cabeceras: keep, trim (por defecto), lower, upper o slug. EN: Header normalization: keep, trim (default), lower, upper or slug."
+          },
+          "header_prefix": {
+            "type": "string",
+            "description": "ES: Prefijo opcional para cada cabecera. EN: Optional prefix for every header."
+          },
+          "on_ragged": {
+            "type": "string",
+            "enum": [
+              "pad",
+              "truncate",
+              "error"
+            ],
+            "description": "ES: Filas irregulares: pad (por defecto), truncate o error. EN: Ragged rows: pad (default), truncate or error."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "ES: true (por defecto) = solo vista previa, operaciones y diff; false = escribir. EN: true (default) = preview, operations and diff only; false = write."
+          },
+          "backup": {
+            "type": "boolean",
+            "description": "ES: Crear <destino>.bak antes de sobrescribir un archivo existente (por defecto true). EN: Create <target>.bak before overwriting an existing file (default true)."
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "regex_explain",
+      "description": "ES: Valida un patrón y lo explica token a token; genera casos de prueba con acentos, ñ y falsos positivos, detecta riesgo de backtracking catastrófico y devuelve conversiones JS/PCRE/POSIX con banderas u/i sugeridas. No ejecuta el patrón contratextos arbitrarios. EN: Validate a pattern and explain it token by token; generate test cases with accents, ñ and false positives, flag catastrophic-backtracking risk and return JS/PCRE/POSIX conversions with suggested u/i flags. It does not run the pattern against arbitrary text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "ES: Patrón sin delimitadores, p. ej. \\b(\\p{L}+)\\b. EN: Pattern without delimiters, e.g. \\b(\\p{L}+)\\b."
+          },
+          "flags": {
+            "type": "string",
+            "description": "ES: Banderas de JavaScript (gimsuy). Por defecto vacías. EN: JavaScript flags (gimsuy). Empty by default."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "es",
+              "en",
+              "both"
+            ],
+            "description": "ES: Idioma del informe (por defecto both). EN: Report language (default both)."
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta .md opcional bajo ~/ o /sdcard para guardar el informe. EN: Optional .md path under ~/ or /sdcard to save the report."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "ES: true = solo previsualizar (por defecto); false = escribir el archivo. EN: true = preview only (default); false = write the file."
+          }
+        },
+        "required": [
+          "pattern"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "regex_test",
+      "description": "ES: Ejecuta un patrón contra muestras propias y contra los casos generados, indicando qué coincide, qué falla y qué falso positivo aparece. Omite la ejecución de patrones con riesgo alto de backtracking. EN: Run a pattern against your samples and the generated cases, reporting what matches, what fails and which false positive appears. Skips execution for high backtracking-risk patterns.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "ES: Patrón sin delimitadores. EN: Pattern without delimiters."
+          },
+          "flags": {
+            "type": "string",
+            "description": "ES: Banderas de JavaScript (gimsuy). Por defecto vacías. EN: JavaScript flags (gimsuy). Empty by default."
+          },
+          "samples": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "ES: Muestras en línea: strings o {text, expect:true|false, label}. expect omite el resultado esperado. EN: Inline samples: strings or {text, expect:true|false, label}. Omit expect for no expectation."
+          },
+          "generate_cases": {
+            "type": "boolean",
+            "description": "ES: true = añade los casos generados (por defecto); false = solo muestras propias. EN: true = add generated cases (default); false = your samples only."
+          },
+          "max_matches": {
+            "type": "integer",
+            "description": "ES: Máximo de coincidencias por muestra, 1-100 (por defecto 20). EN: Maximum matches per sample, 1-100 (default 20)."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "es",
+              "en",
+              "both"
+            ],
+            "description": "ES: Idioma del informe (por defecto both). EN: Report language (default both)."
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta .md opcional bajo ~/ o /sdcard para guardar el informe. EN: Optional .md path under ~/ or /sdcard to save the report."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "ES: true = solo previsualizar (por defecto); false = escribir el archivo. EN: true = preview only (default); false = write the file."
+          }
+        },
+        "required": [
+          "pattern"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

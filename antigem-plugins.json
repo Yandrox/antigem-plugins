@@ -127,12 +127,19 @@
       ]
     },
     {
-      "path": "csv-workbench",
-      "id": "csv-workbench",
-      "name": "CSV Workbench",
-      "version": "1.0.0",
-      "description": "ES: Limpia y transforma CSV/TSV locales con reglas declarativas: normaliza cabeceras, deduplica por clave, divide y combina columnas, filtra filas, convierte a JSON y muestra un diff antes de escribir; vista previa y backup por defecto, sin red. / EN: Clean and transform local CSV/TSV files with declarative rules: normalize headers, deduplicate by key, split and combine columns, filter rows, convert to JSON and show a diff before writing; preview and backup by default, offline.",
-      "icon": "icon.svg"
+      "id": "data-workbench",
+      "name": "Data Workbench",
+      "path": "data-workbench",
+      "description": "ES: Kit offline unificado para datos/texto: CSV/TSV (inspeccionar/transformar) y regex (explicar/probar). / EN: Unified offline data/text toolkit: CSV/TSV (inspect/transform) and regex (explain/test).",
+      "tags": [
+        "csv",
+        "tsv",
+        "regex",
+        "data",
+        "text",
+        "offline",
+        "mcp"
+      ]
     },
     {
       "path": "dependency-resolver-mcp",
@@ -293,14 +300,6 @@
       "name": "Refactor Playbook",
       "version": "1.0.0",
       "description": "ES: Libro de jugadas para refactorings seguros y atómicos: extraer función, renombrar, inlinear, simplificar condicionales e introducir constantes, con pasos, riesgos y verificación con tests o búsqueda. Solo skills, sin red. / EN: Playbook for safe atomic refactorings: extract function, rename, inline, simplify conditionals and introduce constants, with steps, risks and verification through tests or search. Skills only, no network.",
-      "icon": "icon.svg"
-    },
-    {
-      "path": "regex-workbench",
-      "id": "regex-workbench",
-      "name": "Regex Workbench",
-      "version": "1.0.0",
-      "description": "Prueba y explica expresiones regulares con español y Unicode sin salir de la app: tokens, casos de prueba, falsos positivos, riesgo de backtracking y conversiones JS/PCRE/POSIX. / Test and explain regular expressions with Spanish and Unicode offline: tokens, test cases, false positives, backtracking risk and JS/PCRE/POSIX conversions.",
       "icon": "icon.svg"
     },
     {

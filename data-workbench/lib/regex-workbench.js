@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // Regex Workbench — regex con español y Unicode, sin red y sin pegar nada en una web.
@@ -718,16 +719,9 @@ async function regexTest(args) {
   return result;
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    const args = message.args || {};
-    if (message.tool === 'regex_explain') return await regexExplain(args);
-    if (message.tool === 'regex_test') return await regexTest(args);
-    throw new Error(`Unknown tool: ${message.tool}`);
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: error && error.message ? error.message : String(error)}]
-  }));
-  return true;
-});
+const __toolMap = {
+  regex_explain: (args) => regexExplain(args),
+  regex_test: (args) => regexTest(args)
+};
+globalThis.__dataWorkbenchHandlers = Object.assign(globalThis.__dataWorkbenchHandlers || {}, __toolMap);
+})();

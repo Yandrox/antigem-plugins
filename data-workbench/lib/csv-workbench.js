@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // csv-workbench — limpieza declarativa de CSV local, con vista previa y backup.
@@ -1651,16 +1652,9 @@ async function csvTransform(args) {
   };
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    const args = message.args || {};
-    if (message.tool === 'csv_inspect') return await csvInspect(args);
-    if (message.tool === 'csv_transform') return await csvTransform(args);
-    throw new Error(`Unknown tool: ${message.tool}`);
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: error && error.message ? error.message : String(error)}]
-  }));
-  return true;
-});
+const __toolMap = {
+  csv_inspect: (args) => csvInspect(args),
+  csv_transform: (args) => csvTransform(args)
+};
+globalThis.__dataWorkbenchHandlers = Object.assign(globalThis.__dataWorkbenchHandlers || {}, __toolMap);
+})();

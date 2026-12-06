@@ -3,6 +3,8 @@ name: Banco de trabajo de regex / Regex workbench
 description: ES: Valida, explica y prueba expresiones regulares sin salir de la app, con acentos, ñ y Unicode de primera clase; detecta backtracking catastrófico y convierte entre JavaScript, PCRE y POSIX. Úsala antes de escribir un parser o una validación con regex. EN: Validate, explain and test regular expressions offline with accents, ñ and first-class Unicode; flag catastrophic backtracking and convert between JavaScript, PCRE and POSIX. Use it before writing a regex parser or validator.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `data-workbench` (Data Workbench). / This skill is now part of the unified `data-workbench` plugin (Data Workbench).
+
 # Banco de trabajo de regex / Regex workbench
 
 ## ES
