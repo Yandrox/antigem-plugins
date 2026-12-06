@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // Config Backup & Diff - copias y comparaciones de configuración local, sin red.
@@ -736,17 +737,10 @@ async function configRestore(args) {
   return result;
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    const args = message.args || {};
-    if (message.tool === 'config_snapshot') return await configSnapshot(args);
-    if (message.tool === 'config_diff') return await configDiff(args);
-    if (message.tool === 'config_restore') return await configRestore(args);
-    throw new Error(`Unknown tool: ${message.tool}`);
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: error && error.message ? error.message : String(error)}]
-  }));
-  return true;
-});
+const tools = {
+  config_snapshot: (args) => configSnapshot(args),
+  config_diff: (args) => configDiff(args),
+  config_restore: (args) => configRestore(args)
+};
+globalThis.__storageToolkitHandlers = Object.assign(globalThis.__storageToolkitHandlers || {}, tools);
+})();

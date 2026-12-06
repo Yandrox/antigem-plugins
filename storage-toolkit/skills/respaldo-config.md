@@ -3,6 +3,8 @@ name: Respaldo y diff de configuración / Config backup and diff
 description: ES: Crea snapshots JSON de skills, ajustes de MCP y archivos de configuración accesibles; compara versiones y restaura selectivamente. EN: Create JSON snapshots of skills, MCP settings and reachable config files; compare versions and restore selectively.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `storage-toolkit` (Storage Toolkit). / This skill is now part of the unified `storage-toolkit` plugin (Storage Toolkit).
+
 # Respaldo y diff de configuración / Config backup and diff
 
 ## ES

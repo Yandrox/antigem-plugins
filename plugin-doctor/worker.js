@@ -971,9 +971,12 @@ const UNIFICATION_GROUPS = [
     id: 'storage-config',
     labelEs: 'Almacenamiento / config / backup',
     labelEn: 'Storage / config / backup',
-    match: (m) => /storage|backup|config/.test(m.id),
-    suggestEs: 'Evaluar unificación (storage/backup/config) si comparten permisos y flujos.',
-    suggestEn: 'Consider unification (storage/backup/config) if they share permissions and flows.'
+    match: (m) => {
+      const id=(m.id||'').toLowerCase();
+      return id !== 'storage-toolkit' && /storage-cleaner|config-backup|storage-backup|config-diff/.test(id);
+    },
+    suggestEs: 'Evaluar unificación (storage/backup/config) si comparten permisos y flujos (ej. storage-toolkit).',
+    suggestEn: 'Consider unification (storage/backup/config) if they share permissions and flows (e.g. storage-toolkit).'
   },
   {
     id: 'plugin-validation',

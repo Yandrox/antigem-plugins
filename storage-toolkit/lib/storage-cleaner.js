@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // Storage Cleaner - análisis offline de almacenamiento. Nunca borra archivos.
@@ -549,17 +550,10 @@ async function storageReport(args) {
   return {ok: true, scanId, planId: plan ? plan.planId : null, path, written, markdown};
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    const args = message.args || {};
-    if (message.tool === 'storage_scan') return await storageScan(args);
-    if (message.tool === 'storage_plan') return await storagePlan(args);
-    if (message.tool === 'storage_report') return await storageReport(args);
-    throw new Error(`Unknown tool: ${message.tool}`);
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: error && error.message ? error.message : String(error)}]
-  }));
-  return true;
-});
+const tools = {
+  storage_scan: (args) => storageScan(args),
+  storage_plan: (args) => storagePlan(args),
+  storage_report: (args) => storageReport(args)
+};
+globalThis.__storageToolkitHandlers = Object.assign(globalThis.__storageToolkitHandlers || {}, tools);
+})();

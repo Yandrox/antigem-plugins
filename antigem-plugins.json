@@ -95,12 +95,21 @@
       "icon": "icon.svg"
     },
     {
-      "path": "config-backup-diff",
-      "id": "config-backup-diff",
-      "name": "Config Backup & Diff",
-      "version": "1.0.2",
-      "description": "Exporta y compara configuraciones locales (skills, MCP, temas y notas exportadas), muestra diferencias y restaura archivos de forma selectiva, sin red. / Export and compare local config (skills, MCP, themes and exported notes), show diffs and restore files selectively, offline.",
-      "icon": "icon.svg"
+      "id": "storage-toolkit",
+      "name": "Storage Toolkit",
+      "path": "storage-toolkit",
+      "description": "ES: Kit offline unificado de almacenamiento y configuración: escaneo/planes revisables (sin borrar) + snapshots/diffs/restauración selectiva. / EN: Unified offline storage & config toolkit: scans/reviewable plans (no deletion) + config snapshots/diffs/selective restore.",
+      "tags": [
+        "storage",
+        "cleanup",
+        "duplicates",
+        "config",
+        "backup",
+        "diff",
+        "restore",
+        "offline",
+        "mcp"
+      ]
     },
     {
       "path": "csv-workbench",
@@ -348,14 +357,6 @@
       "name": "SQL Sandbox",
       "version": "1.0.0",
       "description": "ES: Receta local para trabajar con bases SQLite sin estropear los datos: apertura en modo solo lectura, EXPLAIN QUERY PLAN, integridad, transacciones con rollback y exportación CSV/JSON, con comprobaciones y copia antes de escribir. Solo skills, sin red. / EN: Local recipe to work with SQLite databases without damaging data: read-only opening, EXPLAIN QUERY PLAN, integrity checks, transactions with rollback and CSV/JSON export, with checks and a backup before writing. Skills only, no network.",
-      "icon": "icon.svg"
-    },
-    {
-      "path": "storage-cleaner",
-      "id": "storage-cleaner",
-      "name": "Storage Cleaner",
-      "version": "1.1.1",
-      "description": "Escanea duplicados, archivos grandes y restos de proyectos; genera un plan y un informe sin borrar nada. / Scan duplicates, large files and project leftovers; generate a plan and report without deleting anything.",
       "icon": "icon.svg"
     },
     {

@@ -3,6 +3,8 @@ name: Limpieza segura / Safe cleanup
 description: ES: Escanea almacenamiento, detecta duplicados y restos, y genera un plan revisable sin borrar nada. EN: Scan storage, find duplicates and leftovers, and generate a reviewable plan without deleting anything.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `storage-toolkit` (Storage Toolkit). / This skill is now part of the unified `storage-toolkit` plugin (Storage Toolkit).
+
 # Limpieza segura / Safe cleanup
 
 ## ES
