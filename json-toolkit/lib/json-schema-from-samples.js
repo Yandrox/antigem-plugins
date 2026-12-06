@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // json-schema-from-samples — infiere un JSON Schema desde uno o varios JSON locales.
@@ -494,19 +495,10 @@ async function schema_verify(opts) {
 }
 
 // Tool registration
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    const args = message.args || {};
-    if (message.tool === 'schema_infer') {
-      const result = await schema_infer(args);
-      sendResponse({ok: true, ...result});
-    } else if (message.tool === 'schema_verify') {
-      const result = await schema_verify(args);
-      sendResponse({ok: true, ...result});
-    } else {
-      sendResponse({isError: true, content: [{type: 'text', text: `Unknown tool: ${message.tool}`}]});
-    }
-  })();
-  return true;
-});
+
+const tools = {
+  schema_infer: async (args) => ({ok: true, ...(await schema_infer(args))}),
+  schema_verify: async (args) => ({ok: true, ...(await schema_verify(args))})
+};
+globalThis.__jsonToolkitHandlers = Object.assign(globalThis.__jsonToolkitHandlers || {}, tools);
+})();

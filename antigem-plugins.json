@@ -160,20 +160,18 @@
       "icon": "icon.svg"
     },
     {
-      "path": "json-pointer-editor",
-      "id": "json-pointer-editor",
-      "name": "JSON Pointer Editor",
-      "version": "1.0.0",
-      "description": "ES: Edita un JSON local con JSON Pointer (RFC 6901): get, list, test, set, add y remove con diff antes de escribir, backup opcional y dry_run por defecto. Híbrido y sin red. / EN: Edit a local JSON file with JSON Pointer (RFC 6901): get, list, test, set, add and remove with a diff before writing, optional backup and dry_run by default. Hybrid and offline.",
-      "icon": "icon.svg"
-    },
-    {
-      "path": "json-schema-from-samples",
-      "id": "json-schema-from-samples",
-      "name": "JSON Schema From Samples",
-      "version": "1.0.0",
-      "description": "ES: Infiere un JSON Schema Draft 2020-12 de una o varias muestras JSON locales: tipos, obligatorios frente a opcionales, enums, formatos y conflictos de tipo, con título y descripción bilingües. Fusiona muestras y permite verificarlas con el esquema. Híbrido y sin red. / EN: Infer a Draft 2020-12 JSON Schema from one or more local JSON samples: types, required vs optional fields, enums, formats and type conflicts, with a bilingual title and description. Merges samples and can verify them against the schema. Hybrid and offline.",
-      "icon": "icon.svg"
+      "id": "json-toolkit",
+      "name": "JSON Toolkit",
+      "path": "json-toolkit",
+      "description": "ES: Kit offline unificado para JSON: edición por JSON Pointer (RFC 6901) con diff/backup/dry_run e inferencia/verificación de JSON Schema desde muestras. / EN: Unified offline JSON toolkit: JSON Pointer editing (RFC 6901) with diff/backup/dry_run and JSON Schema inference/verification from samples.",
+      "tags": [
+        "json",
+        "json-pointer",
+        "schema",
+        "validation",
+        "offline",
+        "mcp"
+      ]
     },
     {
       "path": "license-audit",

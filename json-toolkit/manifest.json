@@ -1,0 +1,230 @@
+{
+  "manifest_version": 3,
+  "id": "json-toolkit",
+  "name": "JSON Toolkit",
+  "version": "1.0.0",
+  "description": "ES: Kit offline unificado para JSON: edita por JSON Pointer (RFC 6901) con diff/backup/dry_run e infiere/verifica JSON Schema desde muestras. / EN: Unified offline JSON toolkit: edit via JSON Pointer (RFC 6901) with diff/backup/dry_run and infer/verify JSON Schema from samples.",
+  "permissions": [
+    "antigemFiles"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "icon": "icon.svg",
+  "mcp_tools": [
+    {
+      "name": "pointer_get",
+      "description": "ES: Lee un JSON local y devuelve el valor en un puntero como /a/b/0 (raíz con cadena vacía o /). Solo lectura; no escribe ni crea archivos. / EN: Read a local JSON file and return the value at a pointer such as /a/b/0 (empty string or / for the root). Read-only; no writes or file creation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "ES: Ruta al archivo .json local (~/, /sdcard/ o /data/, sin ..). EN: Path to the local .json file (~/, /sdcard/ or /data/, no ..)."
+          },
+          "pointer": {
+            "type": "string",
+            "description": "ES: JSON Pointer; por defecto la raíz. Escapes ~1 => / y ~0 => ~. EN: JSON Pointer; root by default. Escapes ~1 => / and ~0 => ~."
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pointer_list",
+      "description": "ES: Lista las claves de un objeto o los índices de un array en un puntero, con el tipo de cada hijo (máximo 50). Solo lectura, para navegar JSON grandes sin contar llaves. / EN: List the keys of an object or the indices of an array at a pointer, with each child's type (up to 50). Read-only, for navigating large JSON files without counting braces.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "ES: Ruta al archivo .json local (~/, /sdcard/ o /data/, sin ..). EN: Path to the local .json file (~/, /sdcard/ or /data/, no ..)."
+          },
+          "pointer": {
+            "type": "string",
+            "description": "ES: JSON Pointer del contenedor; por defecto la raíz. EN: JSON Pointer of the container; root by default."
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pointer_test",
+      "description": "ES: Compara en profundidad el valor de un puntero con un valor esperado y devuelve match true/false. Solo lectura; útil como guardia antes de un patch. / EN: Deep-compare the value at a pointer with an expected value and return match true/false. Read-only; useful as a guard before a patch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "ES: Ruta al archivo .json local (~/, /sdcard/ o /data/, sin ..). EN: Path to the local .json file (~/, /sdcard/ or /data/, no ..)."
+          },
+          "pointer": {
+            "type": "string",
+            "description": "ES: JSON Pointer; por defecto la raíz. EN: JSON Pointer; root by default."
+          },
+          "value": {
+            "description": "ES: Valor esperado (cualquier JSON). EN: Expected value (any JSON)."
+          }
+        },
+        "required": [
+          "path",
+          "value"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "pointer_edit",
+      "description": "ES: Aplica set, add, remove o test sobre un puntero (o una lista ops) en memoria, devuelve un diff y solo escribe con dry_run:false; antes de escribir crea un backup .bak del destino. Nunca toca otros archivos. / EN: Apply set, add, remove or test at a pointer (or an ops list) in memory, return a diff and write only with dry_run:false; creates a .bak backup of the target before writing. Never touches other files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "ES: Ruta al archivo .json local que se editará (~/, /sdcard/ o /data/, sin ..). EN: Path to the local .json file to edit (~/, /sdcard/ or /data/, no ..)."
+          },
+          "op": {
+            "type": "string",
+            "enum": [
+              "set",
+              "add",
+              "remove",
+              "test"
+            ],
+            "description": "ES: Operación única. set reemplaza un destino existente; add crea/inserta (o reemplaza una clave); remove borra; test verifica sin cambiar. EN: Single operation. set replaces an existing target; add creates/inserts (or replaces a key); remove deletes; test checks without changing."
+          },
+          "pointer": {
+            "type": "string",
+            "description": "ES: JSON Pointer destino; cadena vacía o / para la raíz; - inserta al final de un array con add. EN: Target JSON Pointer; empty string or / for the root; - appends to an array with add."
+          },
+          "value": {
+            "description": "ES: Valor para set, add o test; obligatorio en esas operaciones. EN: Value for set, add or test; required for those operations."
+          },
+          "ops": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "ES: Lista de operaciones {op, pointer, value} aplicadas en orden, atómicamente en memoria; máximo 50. Sustituye a op/pointer/value. EN: List of {op, pointer, value} operations applied in order, atomically in memory; maximum 50. Replaces op/pointer/value."
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta .json opcional para escribir el resultado en otro archivo y conservar el original intacto. EN: Optional .json path to write the result elsewhere and keep the original untouched."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "ES: true = solo vista previa y diff (por defecto); false = escribir. EN: true = preview and diff only (default); false = write."
+          },
+          "backup": {
+            "type": "boolean",
+            "description": "ES: Crear <destino>.bak antes de escribir (por defecto true). EN: Create <target>.bak before writing (default true)."
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "schema_infer",
+      "description": "ES: Infiere un JSON Schema desde uno o varios archivos JSON locales. Devuelve el esquema, una lista de conflictos de tipo y una vista previa. Con output escribe el archivo .schema.json. / EN: Infer a JSON Schema from one or more local JSON files. Returns the schema, a list of type conflicts and a preview. With output writes the .schema.json file.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "samples": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "ES: Rutas a archivos .json (~/, /sdcard/ o /data/, sin ..). Mínimo 1. EN: Paths to .json files (~/, /sdcard/ or /data/, no ..). Minimum 1."
+          },
+          "title": {
+            "type": "string",
+            "description": "ES: Título opcional del esquema (por defecto el nombre del primer archivo). EN: Optional schema title (defaults to first file name)."
+          },
+          "description": {
+            "type": "string",
+            "description": "ES: Descripción opcional bilingüe ES/EN separada por ' | '. EN: Optional bilingual ES/EN description separated by ' | '."
+          },
+          "detect_enums": {
+            "type": "boolean",
+            "description": "ES: Detectar enums cuando un campo tiene pocos valores únicos (por defecto true). EN: Detect enums when a field has few unique values (default true)."
+          },
+          "enum_threshold": {
+            "type": "integer",
+            "description": "ES: Máximo de valores únicos para considerar enum, 2-20 (por defecto 8). EN: Maximum unique values to consider enum, 2-20 (default 8)."
+          },
+          "detect_formats": {
+            "type": "boolean",
+            "description": "ES: Detectar formatos string (email, date-time, date, time, uuid, uri, hostname, ipv4, ipv6) (por defecto true). EN: Detect string formats (email, date-time, date, time, uuid, uri, hostname, ipv4, ipv6) (default true)."
+          },
+          "required_mode": {
+            "type": "string",
+            "enum": [
+              "all",
+              "frequent",
+              "none"
+            ],
+            "description": "ES: Cómo marcar required: all = en todas las muestras, frequent = en ≥80%, none = ninguno (por defecto frequent). EN: How to mark required: all = in all samples, frequent = in ≥80%, none = none (default frequent)."
+          },
+          "merge_mode": {
+            "type": "string",
+            "enum": [
+              "union",
+              "intersection"
+            ],
+            "description": "ES: Fusionar propiedades: union = todas las claves vistas, intersection = solo claves en todas (por defecto union). EN: Merge properties: union = all seen keys, intersection = only keys in all (default union)."
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta opcional .schema.json para escribir el esquema resultante. EN: Optional .schema.json path to write the resulting schema."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "ES: true = solo previsualizar (por defecto); false = escribir archivo. EN: true = preview only (default); false = write file."
+          }
+        },
+        "required": [
+          "samples"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "schema_verify",
+      "description": "ES: Valida uno o varios archivos JSON contra un esquema .schema.json generado por schema_infer. Devuelve errores por archivo y resumen. Solo lectura. / EN: Validate one or more JSON files against a .schema.json schema generated by schema_infer. Returns per-file errors and summary. Read-only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "schema": {
+            "type": "string",
+            "description": "ES: Ruta al archivo .schema.json. EN: Path to the .schema.json file."
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "ES: Rutas a archivos .json a validar (~/, /sdcard/ o /data/, sin ..). EN: Paths to .json files to validate (~/, /sdcard/ or /data/, no ..)."
+          },
+          "verbose": {
+            "type": "boolean",
+            "description": "ES: Incluir ruta completa de cada error (por defecto true). EN: Include full error path for each error (default true)."
+          }
+        },
+        "required": [
+          "schema",
+          "files"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ]
+}

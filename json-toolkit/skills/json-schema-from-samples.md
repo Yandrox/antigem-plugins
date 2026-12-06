@@ -3,6 +3,8 @@ name: Inferencia de esquemas desde muestras / JSON Schema from samples
 description: ES: Infiere un JSON Schema Draft 2020-12 de una o varias muestras JSON locales con tipos, obligatorios, enums, formatos, conflictos de tipo y descripción bilingüe; permite verificar las muestras con el esquema. Híbrido, sin red. EN: Infer a Draft 2020-12 JSON Schema from one or more local JSON samples with types, required fields, enums, formats, type conflicts and a bilingual description; samples can then be verified against the schema. Hybrid, offline.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `json-toolkit` (JSON Toolkit). / This skill is now part of the unified `json-toolkit` plugin (JSON Toolkit).
+
 # Inferencia de esquemas desde muestras / JSON Schema from samples
 
 ## ES

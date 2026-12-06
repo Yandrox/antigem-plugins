@@ -3,6 +3,8 @@ name: Editor de JSON por puntero / JSON Pointer editor
 description: ES: Edita un JSON local con JSON Pointer (RFC 6901): get, list, test, set, add y remove con diff antes de escribir, backup .bak opcional y dry_run por defecto; no usa scripts ad hoc ni red. EN: Edit a local JSON file with JSON Pointer (RFC 6901): get, list, test, set, add and remove with a diff before writing, optional .bak backup and dry_run by default; no ad-hoc scripts or network.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `json-toolkit` (JSON Toolkit). / This skill is now part of the unified `json-toolkit` plugin (JSON Toolkit).
+
 # Editor de JSON por puntero / JSON Pointer editor
 
 ## ES

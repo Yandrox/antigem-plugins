@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // json-pointer-editor — edición precisa de JSON local con JSON Pointer (RFC 6901).
@@ -409,18 +410,11 @@ async function pointerEdit(args) {
   };
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    const args = message.args || {};
-    if (message.tool === 'pointer_get') return await pointerGet(args);
-    if (message.tool === 'pointer_list') return await pointerList(args);
-    if (message.tool === 'pointer_test') return await pointerTest(args);
-    if (message.tool === 'pointer_edit') return await pointerEdit(args);
-    throw new Error(`Unknown tool: ${message.tool}`);
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: error && error.message ? error.message : String(error)}]
-  }));
-  return true;
-});
+const tools = {
+  pointer_get: (args) => pointerGet(args),
+  pointer_list: (args) => pointerList(args),
+  pointer_test: (args) => pointerTest(args),
+  pointer_edit: (args) => pointerEdit(args)
+};
+globalThis.__jsonToolkitHandlers = Object.assign(globalThis.__jsonToolkitHandlers || {}, tools);
+})();
