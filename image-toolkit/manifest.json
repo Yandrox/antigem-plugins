@@ -1,0 +1,875 @@
+{
+  "manifest_version": 3,
+  "id": "image-toolkit",
+  "name": "Image Toolkit",
+  "version": "1.0.0",
+  "description": "ES: Kit offline unificado de imágenes y SVG para AntiGem: inspecciona/limpia metadatos (JPEG/PNG), extrae paletas y contraste WCAG, corta sprite sheets, anota capturas, genera gráficos SVG y assets (fondos/iconos/stickers) sin red. Incluye recetas locales de image-pipeline (ImageMagick/ffmpeg). / EN: Unified offline image & SVG toolkit for AntiGem: inspect/scrub metadata (JPEG/PNG), extract palettes and WCAG contrast, cut sprite sheets, annotate screenshots, generate SVG charts and assets (backgrounds/icons/stickers) with no network. Includes local image-pipeline recipes (ImageMagick/ffmpeg).",
+  "permissions": [
+    "storage",
+    "antigemFiles"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "icon": "icon.svg",
+  "mcp_tools": [
+    {
+      "name": "image_meta_inspect",
+      "description": "ES: Lee un JPEG o PNG local sin modificarlo y devuelve sus metadatos (EXIF, GPS, XMP, IPTC, tEXt, eXIf, tIME) con origen, valor y gravedad, más un resumen. EN: Read a local JPEG or PNG without modifying it and return its metadata (EXIF, GPS, XMP, IPTC, tEXt, eXIf, tIME) with source, value and severity, plus a summary.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "ES: Ruta del archivo .jpg o .png. EN: Path of the .jpg or .png file."
+          },
+          "max_entries": {
+            "type": "integer",
+            "description": "ES: Máximo de elementos devueltos, 1-200 (por defecto 80). El análisis usa todos. EN: Maximum returned items, 1-200 (default 80). Analysis uses all of them."
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "image_meta_scrub",
+      "description": "ES: Escribe una copia limpia del JPEG o PNG en una ruta nueva, conserva el original en una copia y verifica que no queden metadatos. Por defecto solo previsualiza; nunca sobrescribe archivos existentes. EN: Write a clean copy of the JPEG or PNG to a new path, preserve the original as a backup and verify that no metadata remains. Previews by default; never overwrites existing files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "ES: Ruta de la imagen original. EN: Path of the original image."
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta de la imagen limpia (por defecto, sufijo .clean antes de la extensión). EN: Clean image path (default: .clean suffix before the extension)."
+          },
+          "backup": {
+            "type": "string",
+            "description": "ES: Ruta de la copia del original (por defecto, sufijo .original); usa null para no crearla. EN: Backup path for the original (default: .original suffix); use null to skip."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "ES: true = solo previsualizar (por defecto); false = escribir imagen y copia. EN: true = preview only (default); false = write image and backup."
+          },
+          "strip_icc": {
+            "type": "boolean",
+            "description": "ES: Quitar también el perfil de color ICC (por defecto false). EN: Also strip the ICC colour profile (default false)."
+          },
+          "aggressive": {
+            "type": "boolean",
+            "description": "ES: Quitar todos los segmentos/chunks auxiliares salvo los esenciales (por defecto false). EN: Strip all ancillary segments/chunks except the essential ones (default false)."
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "image_meta_report",
+      "description": "ES: Genera un informe Markdown bilingüe del antes y el después; previsualiza por defecto y puede escribir el .md. EN: Produce a bilingual Markdown before/after report; previews by default and can write the .md file.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "ES: Ruta de la imagen original (o única) a analizar. EN: Path of the original (or only) image to analyse."
+          },
+          "after_path": {
+            "type": "string",
+            "description": "ES: Ruta de la imagen limpia para comparar y listar lo eliminado. EN: Path of the clean image to compare and list what was removed."
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta .md de salida. EN: Output .md path."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "ES: true = solo previsualizar (por defecto); false = escribir. EN: true = preview only (default); false = write."
+          }
+        },
+        "required": [
+          "path"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "palette_extract",
+      "description": "ES: Analiza una imagen local, agrupa sus colores dominantes, asigna los roles dominant/surface/primary/accent con texto legible, calcula ratios WCAG y devuelve tokens y CSS. Por defecto solo previsualiza; escribe JSON y CSS solo con dry_run:false y una ruta de salida. / EN: Analyse a local image, cluster its dominant colors, assign dominant/surface/primary/accent roles with readable text, compute WCAG ratios and return tokens and CSS. Previews by default; writes JSON and CSS only with dry_run:false and an output path.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string",
+            "description": "ES: Ruta de la imagen local .png, .jpg, .jpeg o .webp (~/, /sdcard/ o /data/, sin ..). EN: Path of the local .png, .jpg, .jpeg or .webp image (~/, /sdcard/ or /data/, no ..)."
+          },
+          "colors": {
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 12,
+            "description": "ES: Número de colores dominantes a devolver, 2-12 (por defecto 6). Si la imagen tiene menos, se devuelven todos. EN: Number of dominant colors to return, 2-12 (default 6). If the image has fewer, all are returned."
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta .json opcional para guardar el documento completo con colores, tokens, contraste y CSS. EN: Optional .json path to save the full document with colors, tokens, contrast and CSS."
+          },
+          "css_output": {
+            "type": "string",
+            "description": "ES: Ruta .css opcional para guardar solo las variables CSS :root. EN: Optional .css path to save only the :root CSS variables."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "ES: true = solo vista previa, sin escribir (por defecto); false = escribir las rutas indicadas. EN: true = preview only, no writes (default); false = write the given paths."
+          },
+          "backup": {
+            "type": "boolean",
+            "description": "ES: Crear <destino>.bak antes de sobrescribir un archivo existente (por defecto true). EN: Create <target>.bak before overwriting an existing file (default true)."
+          }
+        },
+        "required": [
+          "image"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "palette_check",
+      "description": "ES: Calcula el contraste WCAG 2.x entre dos colores hex (#RGB o #RRGGBB) y devuelve el ratio y si cumplen AA, AAA, texto grande y legibilidad. Solo lectura; no analiza imágenes ni escribe archivos. / EN: Compute the WCAG 2.x contrast between two hex colors (#RGB or #RRGGBB) and return the ratio plus whether they meet AA, AAA, large text and readability. Read-only; it does not analyse images or write files.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "foreground": {
+            "type": "string",
+            "description": "ES: Color de texto en hexadecimal, por ejemplo #1E293B o #FFF. EN: Text color in hex, for example #1E293B or #FFF."
+          },
+          "background": {
+            "type": "string",
+            "description": "ES: Color de fondo en hexadecimal, por ejemplo #FFFFFF. EN: Background color in hex, for example #FFFFFF."
+          }
+        },
+        "required": [
+          "foreground",
+          "background"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "sprite_split",
+      "description": "ES: Lee la cabecera de un sprite sheet local (PNG, JPEG o WebP), valida la rejilla o lista de frames contra el tamaño real y devuelve el mapa JSON con nombre, rect, duración y totales. Con output y dry_run:false escribe el .json y crea un .bak si ya existía. / EN: Read a local sprite sheet header (PNG, JPEG or WebP), validate the grid or frame list against the real size and return the JSON map with name, rect, duration and totals. With output and dry_run:false it writes the .json and creates a .bak if it already existed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sheet": {
+            "type": "string",
+            "description": "ES: Ruta a la imagen del sprite sheet (~/, /sdcard/ o /data/, sin ..), con extensión .png, .jpg, .jpeg o .webp. Debe existir y pesar 24 MiB o menos. EN: Path to the sprite sheet image (~/, /sdcard/ or /data/, no ..), ending in .png, .jpg, .jpeg or .webp. It must exist and be 24 MiB or smaller."
+          },
+          "grid": {
+            "type": "object",
+            "description": "ES: Rejilla uniforme. Alternativa a frames; no uses ambos. EN: Uniform grid. Alternative to frames; do not use both.",
+            "properties": {
+              "columns": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128,
+                "description": "ES: Columnas de la rejilla. EN: Grid columns."
+              },
+              "rows": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128,
+                "description": "ES: Filas de la rejilla. EN: Grid rows."
+              },
+              "cell_width": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "ES: Ancho de cada celda en píxeles. EN: Cell width in pixels."
+              },
+              "cell_height": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "ES: Alto de cada celda en píxeles. EN: Cell height in pixels."
+              },
+              "offset_x": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "ES: Margen izquierdo antes de la primera columna (por defecto 0). EN: Left margin before the first column (default 0)."
+              },
+              "offset_y": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "ES: Margen superior antes de la primera fila (por defecto 0). EN: Top margin before the first row (default 0)."
+              },
+              "gap_x": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "ES: Separación horizontal entre celdas (por defecto 0). EN: Horizontal gap between cells (default 0)."
+              },
+              "gap_y": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "ES: Separación vertical entre celdas (por defecto 0). EN: Vertical gap between cells (default 0)."
+              },
+              "duration": {
+                "type": "number",
+                "minimum": 0,
+                "description": "ES: Duración en segundos de cada frame (por defecto 0). EN: Duration in seconds of each frame (default 0)."
+              },
+              "prefix": {
+                "type": "string",
+                "description": "ES: Prefijo de los nombres; por defecto frame (frame-fila-columna). EN: Name prefix; defaults to frame (frame-row-column)."
+              }
+            },
+            "required": [
+              "columns",
+              "rows",
+              "cell_width",
+              "cell_height"
+            ],
+            "additionalProperties": false
+          },
+          "frames": {
+            "type": "array",
+            "minimum": 1,
+            "maximum": 500,
+            "description": "ES: Lista explícita de frames sobre la hoja. Alternativa a grid. Los nombres deben ser únicos y cada rect debe caber en la imagen. EN: Explicit frame list on the sheet. Alternative to grid. Names must be unique and each rect must fit inside the image.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "description": "ES: Nombre único del frame (máximo 80 caracteres). EN: Unique frame name (80 characters max)."
+                },
+                "x": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "ES: Coordenada X del frame. EN: Frame X coordinate."
+                },
+                "y": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "ES: Coordenada Y del frame. EN: Frame Y coordinate."
+                },
+                "width": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "ES: Ancho del frame. EN: Frame width."
+                },
+                "height": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "ES: Alto del frame. EN: Frame height."
+                },
+                "duration": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "ES: Duración en segundos (por defecto 0). EN: Duration in seconds (default 0)."
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "width",
+                "height"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta .json opcional para escribir el mapa de frames. Sin output solo se devuelve la vista previa. EN: Optional .json path to write the frame map. Without output only the preview is returned."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "ES: true = solo previsualizar (por defecto); false = escribir si hay output. EN: true = preview only (default); false = write when output is set."
+          },
+          "backup": {
+            "type": "boolean",
+            "description": "ES: Crear <output>.bak antes de sobrescribir (por defecto true). EN: Create <output>.bak before overwriting (default true)."
+          }
+        },
+        "required": [
+          "sheet"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "annotation_svg",
+      "description": "ES: Genera un overlay SVG transparente sobre la captura local, con flechas, rectángulos, elipses, números y texto. Lee las dimensiones del archivo si no se indican. No modifica la imagen; previsualiza por defecto. EN: Generate a transparent SVG overlay for a local screenshot with arrows, rectangles, ellipses, numbers and text. Reads dimensions from the file when omitted. Never modifies the image; previews by default.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string",
+            "description": "ES: Ruta de la captura original (.png, .jpg, .gif, .webp). EN: Path of the original screenshot."
+          },
+          "shapes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "ES: Figuras: {type:'rect|arrow|number|text|ellipse', x,y,w,h o x1,y1,x2,y2, color, label, size}. Máximo 60. EN: Shapes: {type:'rect|arrow|number|text|ellipse', x,y,w,h or x1,y1,x2,y2, color, label, size}. Maximum 60."
+          },
+          "width": {
+            "type": "integer",
+            "description": "ES: Ancho del lienzo; se detecta solo si se omite. EN: Canvas width; detected automatically when omitted."
+          },
+          "height": {
+            "type": "integer",
+            "description": "ES: Alto del lienzo; se detecta solo si se omite. EN: Canvas height; detected automatically when omitted."
+          },
+          "title": {
+            "type": "string",
+            "description": "ES: Título accesible del SVG. EN: Accessible SVG title."
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta .svg de salida; nunca sobrescribe. EN: Output .svg path; never overwrites."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "ES: true = solo devolver el SVG (por defecto); false = escribirlo. EN: true = return the SVG only (default); false = write it."
+          }
+        },
+        "required": [
+          "image",
+          "shapes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "annotation_page",
+      "description": "ES: Crea un visor HTML offline con la imagen original y el overlay superpuesto, un interruptor para mostrar/ocultar la capa y una comparación lado a lado. Referencia la imagen por ruta relativa o la incrusta en base64. EN: Create an offline HTML viewer with the original image and the overlay, a toggle to show/hide the layer and a side-by-side comparison. References the image by relative path or embeds it as base64.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string",
+            "description": "ES: Ruta de la captura original. EN: Path of the original screenshot."
+          },
+          "shapes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "ES: Figuras de anotación, igual que en annotation_svg. EN: Annotation shapes, same as annotation_svg."
+          },
+          "width": {
+            "type": "integer",
+            "description": "ES: Ancho del lienzo; se detecta solo si se omite. EN: Canvas width; detected automatically when omitted."
+          },
+          "height": {
+            "type": "integer",
+            "description": "ES: Alto del lienzo; se detecta solo si se omite. EN: Canvas height; detected automatically when omitted."
+          },
+          "title": {
+            "type": "string",
+            "description": "ES: Título de la página. EN: Page title."
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta .html de salida (obligatoria para escribir). EN: Output .html path (required to write)."
+          },
+          "embed_image": {
+            "type": "boolean",
+            "description": "ES: Incrustar la imagen en base64 en vez de usar ruta relativa (por defecto false, máximo 8 MiB). EN: Embed the image as base64 instead of a relative path (default false, max 8 MiB)."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "ES: true = solo devolver el HTML (por defecto); false = escribirlo. EN: true = return the HTML only (default); false = write it."
+          }
+        },
+        "required": [
+          "image",
+          "shapes",
+          "output"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "annotation_report",
+      "description": "ES: Genera un informe Markdown bilingüe para un bug con la lista de anotaciones, rutas del SVG y del visor, notas y checklist de verificación. Previsualiza por defecto. EN: Produce a bilingual Markdown bug report with the annotation list, SVG and viewer paths, notes and a verification checklist. Previews by default.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string",
+            "description": "ES: Ruta de la captura original. EN: Path of the original screenshot."
+          },
+          "shapes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "description": "ES: Figuras de anotación, igual que en annotation_svg. EN: Annotation shapes, same as annotation_svg."
+          },
+          "width": {
+            "type": "integer",
+            "description": "ES: Ancho del lienzo; se detecta solo si se omite. EN: Canvas width; detected automatically when omitted."
+          },
+          "height": {
+            "type": "integer",
+            "description": "ES: Alto del lienzo; se detecta solo si se omite. EN: Canvas height; detected automatically when omitted."
+          },
+          "title": {
+            "type": "string",
+            "description": "ES: Título de la captura anotada. EN: Annotated screenshot title."
+          },
+          "svg_path": {
+            "type": "string",
+            "description": "ES: Ruta del SVG generado para enlazar en el informe. EN: Generated SVG path to link in the report."
+          },
+          "html_path": {
+            "type": "string",
+            "description": "ES: Ruta del visor HTML generado. EN: Generated HTML viewer path."
+          },
+          "notes": {
+            "type": "string",
+            "description": "ES: Notas del bug; una línea por viñeta. EN: Bug notes; one line per bullet."
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta .md de salida; nunca sobrescribe. EN: Output .md path; never overwrites."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "ES: true = solo previsualizar (por defecto); false = escribir. EN: true = preview only (default); false = write."
+          }
+        },
+        "required": [
+          "image",
+          "shapes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "chart_render",
+      "description": "ES: Genera un gráfico SVG offline (bar, line, area, donut, scatter o sparkline) con escalas, ejes y tooltips accesibles; devuelve svg, dataUri y estadísticas. Usa chart_palette si necesitas colores validados. No dibuja mapas ni diagrams de Gantt. EN: Generate an offline SVG chart (bar, line, area, donut, scatter or sparkline) with scales, axes and accessible tooltips; returns svg, dataUri and stats. Use chart_palette for validated colours. It does not draw maps or Gantt charts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "bar",
+              "line",
+              "area",
+              "donut",
+              "scatter",
+              "sparkline"
+            ],
+            "description": "ES: Tipo de gráfico (por defecto bar). sparkline ignora ejes y título. EN: Chart type (default bar). sparkline ignores axes and title."
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "ES: Hasta 500 puntos {label,value} o {x,y}; un campo series opcional agrupa líneas/áreas. También acepta números sueltos. EN: Up to 500 points {label,value} or {x,y}; an optional series field groups lines/areas. Bare numbers are also accepted."
+          },
+          "title": {
+            "type": "string",
+            "description": "ES: Título accesible; también se usa en aria-label. EN: Accessible title; also used in aria-label."
+          },
+          "width": {
+            "type": "integer",
+            "description": "ES: Ancho en px, 80-1600 (por defecto 640; sparkline 240). EN: Width in px, 80-1600 (default 640; sparkline 240)."
+          },
+          "height": {
+            "type": "integer",
+            "description": "ES: Alto en px, 60-1000 (por defecto 360; sparkline 72). EN: Height in px, 60-1000 (default 360; sparkline 72)."
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "contrast",
+              "light",
+              "dark"
+            ],
+            "description": "ES: Tema de fondo, texto y rejilla (por defecto contrast). EN: Background, text and grid theme (default contrast)."
+          },
+          "colors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "ES: Colores hexadecimales; tiene prioridad sobre los colores del tema. EN: Hex colours; takes priority over theme colours."
+          },
+          "show_axes": {
+            "type": "boolean",
+            "description": "ES: true = dibuja ejes (por defecto); false = ocúltalos. EN: true = draw axes (default); false = hide them."
+          },
+          "show_grid": {
+            "type": "boolean",
+            "description": "ES: true = dibuja rejilla horizontal (por defecto); false = ocúltala. EN: true = draw horizontal grid (default); false = hide it."
+          },
+          "show_labels": {
+            "type": "boolean",
+            "description": "ES: true = muestra etiquetas de categoría (por defecto); false = ocúltalas. EN: true = show category labels (default); false = hide them."
+          },
+          "accessible": {
+            "type": "boolean",
+            "description": "ES: true = añade role=img, aria-label, title, desc y tooltips por punto (por defecto); false = SVG mínimo. EN: true = add role=img, aria-label, title, desc and per-point tooltips (default); false = minimal SVG."
+          },
+          "value_format": {
+            "type": "string",
+            "enum": [
+              "number",
+              "percent",
+              "currency",
+              "compact"
+            ],
+            "description": "ES: Formato de valores y ejes (por defecto number). compact usa k/M. EN: Value and axis format (default number). compact uses k/M."
+          },
+          "unit": {
+            "type": "string",
+            "description": "ES: Sufijo opcional tras cada valor, p. ej. kg o €. EN: Optional suffix after each value, e.g. kg or €."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "es",
+              "en",
+              "both"
+            ],
+            "description": "ES: Idioma de aria-label y tooltips (por defecto both). EN: Language of aria-label and tooltips (default both)."
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta .svg opcional bajo ~/ o /sdcard para guardar. EN: Optional .svg path under ~/ or /sdcard to save."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "ES: true = solo previsualizar (por defecto); false = escribir el archivo. EN: true = preview only (default); false = write the file."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "chart_palette",
+      "description": "ES: Genera una paleta de colores para gráficos con ratios de contraste WCAG calculados sobre un fondo; devuelve hex, variables CSS y una muestra SVG. EN: Generate a chart colour palette with WCAG contrast ratios against a background; returns hex values, CSS variables and an SVG swatch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "scheme": {
+            "type": "string",
+            "enum": [
+              "contrast",
+              "categorical",
+              "warm",
+              "cool",
+              "mono",
+              "accessible"
+            ],
+            "description": "ES: Esquema de color (por defecto contrast). accessible usa solo colores con ratio >= 4.5 sobre fondo oscuro. EN: Colour scheme (default contrast). accessible only uses colours with ratio >= 4.5 on a dark background."
+          },
+          "count": {
+            "type": "integer",
+            "description": "ES: Número de colores, 2-12 (por defecto 5). EN: Number of colours, 2-12 (default 5)."
+          },
+          "background": {
+            "type": "string",
+            "description": "ES: Color de fondo hexadecimal para calcular contraste (por defecto #0B1020). EN: Hex background colour for contrast calculation (default #0B1020)."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "es",
+              "en",
+              "both"
+            ],
+            "description": "ES: Idioma de la guía (por defecto both). EN: Guide language (default both)."
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta .css opcional bajo ~/ o /sdcard para guardar las variables. EN: Optional .css path under ~/ or /sdcard to save the variables."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "ES: true = solo previsualizar (por defecto); false = escribir el archivo. EN: true = preview only (default); false = write the file."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "asset_palette",
+      "description": "ES: Crea paletas de color (armonías o presets) con vista previa SVG y data URI. EN: Create color palettes (harmonies or presets) with SVG preview and data URI.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "ES: Nombre de preset (sunset, ocean, mint, retro, candy, noir, forest, flow). EN: Preset name."
+          },
+          "base": {
+            "type": "string",
+            "description": "ES: Color base hexadecimal si no se usa preset. EN: Base hex color when no preset is used."
+          },
+          "harmony": {
+            "type": "string",
+            "enum": [
+              "analogous",
+              "complementary",
+              "triadic",
+              "tetradic",
+              "monochrome",
+              "split"
+            ],
+            "description": "ES: Armonía cromática (por defecto analogous). EN: Color harmony (default analogous)."
+          },
+          "count": {
+            "type": "integer",
+            "description": "ES: Número de colores, 2-12 (por defecto 5). EN: Number of colors, 2-12 (default 5)."
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "hex",
+              "rgb",
+              "hsl"
+            ],
+            "description": "ES: Formato de salida (por defecto hex). EN: Output format (default hex)."
+          },
+          "labels": {
+            "type": "boolean",
+            "description": "ES: Mostrar códigos en la vista previa (por defecto true). EN: Show codes in the preview (default true)."
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta .svg opcional para guardar la vista previa. EN: Optional .svg path to save the preview."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "asset_background",
+      "description": "ES: Genera fondos SVG offline: degradado, rejilla, halftone, olas, blobs, franjas o papel. EN: Generate offline SVG backgrounds: gradient, grid, halftone, waves, blobs, stripes or paper.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "style": {
+            "type": "string",
+            "enum": [
+              "gradient",
+              "grid",
+              "halftone",
+              "waves",
+              "blobs",
+              "stripes",
+              "paper"
+            ],
+            "description": "ES: Estilo de fondo (por defecto gradient). EN: Background style (default gradient)."
+          },
+          "width": {
+            "type": "integer",
+            "description": "ES: Ancho en px, 64-4096 (por defecto 1920). EN: Width in px, 64-4096 (default 1920)."
+          },
+          "height": {
+            "type": "integer",
+            "description": "ES: Alto en px, 64-4096 (por defecto 1080). EN: Height in px, 64-4096 (default 1080)."
+          },
+          "colors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "ES: 2-6 colores hexadecimales. EN: 2-6 hex colors."
+          },
+          "palette": {
+            "type": "string",
+            "description": "ES: Nombre de paleta preset si no se dan colores. EN: Preset palette name if no colors are given."
+          },
+          "seed": {
+            "type": "integer",
+            "description": "ES: Semilla para patrones deterministas (por defecto 7). EN: Seed for deterministic patterns (default 7)."
+          },
+          "spacing": {
+            "type": "integer",
+            "description": "ES: Espaciado de patrón en px (por defecto 64). EN: Pattern spacing in px (default 64)."
+          },
+          "angle": {
+            "type": "integer",
+            "description": "ES: Ángulo para degradados/franjas (por defecto 135). EN: Angle for gradients/stripes (default 135)."
+          },
+          "opacity": {
+            "type": "number",
+            "description": "ES: Opacidad del patrón, 0.05-1 (por defecto 0.45). EN: Pattern opacity, 0.05-1 (default 0.45)."
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta .svg opcional para guardar el fondo. EN: Optional .svg path to save the background."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "asset_icon",
+      "description": "ES: Genera iconos SVG con formas listas (estrella, corazón, rayo, check, flecha, escudo, play, chat, casa, más). EN: Generate SVG icons from ready shapes (star, heart, bolt, check, arrow, shield, play, chat, home, plus).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "shape": {
+            "type": "string",
+            "enum": [
+              "star",
+              "heart",
+              "bolt",
+              "check",
+              "arrow",
+              "spark",
+              "shield",
+              "play",
+              "chat",
+              "home",
+              "plus"
+            ],
+            "description": "ES: Forma del icono (por defecto star). EN: Icon shape (default star)."
+          },
+          "color": {
+            "type": "string",
+            "description": "ES: Color del glifo (por defecto #4361EE). EN: Glyph color (default #4361EE)."
+          },
+          "accent": {
+            "type": "string",
+            "description": "ES: Color del punto de acento (por defecto #F72585). EN: Accent dot color (default #F72585)."
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "rounded",
+              "circle",
+              "none"
+            ],
+            "description": "ES: Fondo del icono (por defecto rounded). EN: Icon background (default rounded)."
+          },
+          "bgColor": {
+            "type": "string",
+            "description": "ES: Color del fondo (por defecto #F8FAFC). EN: Background color (default #F8FAFC)."
+          },
+          "size": {
+            "type": "integer",
+            "description": "ES: Tamaño en px, 64-1024 (por defecto 256). EN: Size in px, 64-1024 (default 256)."
+          },
+          "stroke": {
+            "type": "integer",
+            "description": "ES: Grosor de trazo para formas de línea (por defecto 8). EN: Stroke width for line shapes (default 8)."
+          },
+          "filled": {
+            "type": "boolean",
+            "description": "ES: Rellenar la forma (por defecto true). EN: Fill the shape (default true)."
+          },
+          "rotation": {
+            "type": "integer",
+            "description": "ES: Rotación en grados (por defecto 0). EN: Rotation in degrees (default 0)."
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta .svg opcional para guardar el icono. EN: Optional .svg path to save the icon."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "asset_sticker",
+      "description": "ES: Crea stickers SVG con borde troquelado, doble sombra y texto, sobre papel o tapete de corte. EN: Create SVG stickers with die-cut border, two-tier shadow and text, on paper or cutting mat.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "shape": {
+            "type": "string",
+            "enum": [
+              "burst",
+              "bubble",
+              "rounded",
+              "blob",
+              "star",
+              "hexagon"
+            ],
+            "description": "ES: Forma del sticker (por defecto burst). EN: Sticker shape (default burst)."
+          },
+          "text": {
+            "type": "string",
+            "description": "ES: Texto principal, máximo 32 caracteres (por defecto WOW). EN: Main text, 32 chars max (default WOW)."
+          },
+          "subtext": {
+            "type": "string",
+            "description": "ES: Texto secundario opcional. EN: Optional secondary text."
+          },
+          "color": {
+            "type": "string",
+            "description": "ES: Color del sticker (por defecto #F72585). EN: Sticker color (default #F72585)."
+          },
+          "outline": {
+            "type": "string",
+            "description": "ES: Color del borde troquelado (por defecto blanco). EN: Die-cut border color (default white)."
+          },
+          "outlineWidth": {
+            "type": "integer",
+            "description": "ES: Grosor del borde (por defecto 8). EN: Border width (default 8)."
+          },
+          "textColor": {
+            "type": "string",
+            "description": "ES: Color del texto; por defecto se calcula por contraste. EN: Text color; computed from contrast by default."
+          },
+          "shadow": {
+            "type": "boolean",
+            "description": "ES: Doble sombra (por defecto true). EN: Two-tier shadow (default true)."
+          },
+          "rotation": {
+            "type": "integer",
+            "description": "ES: Rotación en grados (por defecto -6). EN: Rotation in degrees (default -6)."
+          },
+          "width": {
+            "type": "integer",
+            "description": "ES: Ancho en px, 128-2048 (por defecto 640). EN: Width in px, 128-2048 (default 640)."
+          },
+          "height": {
+            "type": "integer",
+            "description": "ES: Alto en px, 128-2048 (por defecto 480). EN: Height in px, 128-2048 (default 480)."
+          },
+          "fontSize": {
+            "type": "integer",
+            "description": "ES: Tamaño de fuente en px. EN: Font size in px."
+          },
+          "background": {
+            "type": "string",
+            "enum": [
+              "none",
+              "paper",
+              "mat"
+            ],
+            "description": "ES: Fondo (por defecto paper). EN: Background (default paper)."
+          },
+          "seed": {
+            "type": "integer",
+            "description": "ES: Semilla para el papel arrugado (por defecto 7). EN: Seed for crumpled paper (default 7)."
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta .svg opcional para guardar el sticker. EN: Optional .svg path to save the sticker."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ]
+}

@@ -3,6 +3,8 @@ name: Cortador de sprite sheets / Sprite sheet cutter
 description: ES: Divide un sprite sheet PNG/JPEG/WebP local con una rejilla o un mapa de celdas: valida el tamaño real, genera un JSON con nombre, rect y duración y extrae cada frame con ffmpeg. Previsualiza el recuento antes de escribir y nunca toca el original. EN: Split a local PNG/JPEG/WebP sprite sheet with a grid or cell map: validates the real size, generates JSON with name, rect and duration and extracts each frame with ffmpeg. Previews the count before writing and never touches the original.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `image-toolkit` (Image Toolkit). / This skill is now part of the unified `image-toolkit` plugin (Image Toolkit).
+
 # Cortador de sprite sheets / Sprite sheet cutter
 
 ## ES

@@ -3,6 +3,8 @@ name: Extractor de paletas / Color palette extractor
 description: ES: Extrae la paleta dominante de una imagen local, agrupa colores parecidos, asigna roles primary/surface/accent con texto legible y calcula contraste WCAG; genera tokens JSON/CSS con vista previa y backup, sin red. EN: Extract the dominant palette of a local image, cluster similar colors, assign primary/surface/accent roles with readable text and compute WCAG contrast; generate JSON/CSS tokens with preview and backup, offline.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `image-toolkit` (Image Toolkit). / This skill is now part of the unified `image-toolkit` plugin (Image Toolkit).
+
 # Extractor de paletas / Color palette extractor
 
 ## ES

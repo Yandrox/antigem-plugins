@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // Chart Craft - gráficos SVG offline para mini apps, sin CDNs ni dependencias.
@@ -624,16 +625,9 @@ async function chartPalette(args) {
   return result;
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    const args = message.args || {};
-    if (message.tool === 'chart_render') return await chartRender(args);
-    if (message.tool === 'chart_palette') return await chartPalette(args);
-    throw new Error(`Unknown tool: ${message.tool}`);
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: error && error.message ? error.message : String(error)}]
-  }));
-  return true;
-});
+const tools = {
+  chart_render: (args) => chartRender(args),
+  chart_palette: (args) => chartPalette(args)
+};
+globalThis.__imageToolkitHandlers = Object.assign(globalThis.__imageToolkitHandlers || {}, tools);
+})();

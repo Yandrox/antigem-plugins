@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // Local Assets Lab - generación SVG 100% offline, sin dependencias externas.
@@ -566,18 +567,11 @@ async function assetSticker(args) {
   return await emit(args, svg, {shape, text, color, background, width, height});
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    const args = message.args || {};
-    if (message.tool === 'asset_palette') return await assetPalette(args);
-    if (message.tool === 'asset_background') return await assetBackground(args);
-    if (message.tool === 'asset_icon') return await assetIcon(args);
-    if (message.tool === 'asset_sticker') return await assetSticker(args);
-    throw new Error(`Unknown tool: ${message.tool}`);
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: error && error.message ? error.message : String(error)}]
-  }));
-  return true;
-});
+const tools = {
+  asset_palette: (args) => assetPalette(args),
+  asset_background: (args) => assetBackground(args),
+  asset_icon: (args) => assetIcon(args),
+  asset_sticker: (args) => assetSticker(args)
+};
+globalThis.__imageToolkitHandlers = Object.assign(globalThis.__imageToolkitHandlers || {}, tools);
+})();

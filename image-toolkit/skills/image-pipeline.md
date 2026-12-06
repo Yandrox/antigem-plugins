@@ -3,6 +3,8 @@ name: Procesado de imágenes offline / Offline image pipeline
 description: ES: Recetas en proot con ImageMagick y ffmpeg para redimensionar, recortar, convertir, comprimir y generar variantes thumbnail/hero/social de imágenes locales, midiendo tamaño y dimensiones antes y después sin sobrescribir el original. Solo skills, sin red. / EN: Proot recipes with ImageMagick and ffmpeg to resize, crop, convert, compress and generate thumbnail/hero/social variants of local images, measuring size and dimensions before and after without overwriting the original. Skills only, no network.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `image-toolkit` (Image Toolkit). / This skill is now part of the unified `image-toolkit` plugin (Image Toolkit).
+
 # Procesado de imágenes offline / Offline image pipeline
 
 ## ES

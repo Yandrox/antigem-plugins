@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // color-palette-extractor — paleta dominante y tokens con contraste WCAG.
@@ -699,15 +700,9 @@ async function paletteCheck(args) {
   };
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    if (message.tool === 'palette_extract') return await paletteExtract(message.args || {});
-    if (message.tool === 'palette_check') return await paletteCheck(message.args || {});
-    throw new Error(`Unknown tool: ${message.tool}`);
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: error && error.message ? error.message : String(error)}]
-  }));
-  return true;
-});
+const tools = {
+  palette_extract: (args) => paletteExtract(args),
+  palette_check: (args) => paletteCheck(args)
+};
+globalThis.__imageToolkitHandlers = Object.assign(globalThis.__imageToolkitHandlers || {}, tools);
+})();

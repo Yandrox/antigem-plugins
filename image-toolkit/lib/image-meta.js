@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // image-metadata-scrubber — inspección y limpieza offline de metadatos JPEG/PNG.
@@ -733,17 +734,10 @@ async function imageMetaReport(args) {
   };
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    const args = message.args || {};
-    if (message.tool === 'image_meta_inspect') return await imageMetaInspect(args);
-    if (message.tool === 'image_meta_scrub') return await imageMetaScrub(args);
-    if (message.tool === 'image_meta_report') return await imageMetaReport(args);
-    throw new Error(`Unknown tool: ${message.tool}`);
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: error && error.message ? error.message : String(error)}]
-  }));
-  return true;
-});
+const tools = {
+  image_meta_inspect: (args) => imageMetaInspect(args),
+  image_meta_scrub: (args) => imageMetaScrub(args),
+  image_meta_report: (args) => imageMetaReport(args)
+};
+globalThis.__imageToolkitHandlers = Object.assign(globalThis.__imageToolkitHandlers || {}, tools);
+})();

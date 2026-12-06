@@ -3,6 +3,8 @@ name: Assets sin Flow / Assets without Flow
 description: ES: Genera fondos, iconos, stickers y paletas SVG offline, sin Google Flow ni servicios remotos. EN: Generate offline SVG backgrounds, icons, stickers and palettes without Google Flow or remote services.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `image-toolkit` (Image Toolkit). / This skill is now part of the unified `image-toolkit` plugin (Image Toolkit).
+
 # Assets sin Flow / Assets without Flow
 
 ## ES

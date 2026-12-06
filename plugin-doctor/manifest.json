@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "id": "plugin-doctor",
   "name": "Plugin Doctor",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Valida y repara repositorios de plugins de AntiGem; genera un README raíz en inglés y una copia en español en docs/, cada uno con una sola tabla y badges SVG locales. / Validate and repair AntiGem plugin repositories; generates an English root README plus a Spanish copy in docs/, each with a single table and local SVG badges.",
   "permissions": [
     "antigemFiles"
@@ -53,6 +53,34 @@
           "name": {
             "type": "string",
             "description": "ES: Nombre opcional del repositorio. EN: Optional repository name."
+          }
+        },
+        "required": ["root"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "doctor_unification_report",
+      "description": "ES: Detecta plugins con posible solapamiento (por nombre, tools, permisos, keywords) y sugiere grupos de unificación sin fusionar ni borrar nada. EN: Detect plugins with possible overlap (by name, tools, permissions, keywords) and suggest unification groups without merging or deleting anything.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "root": {
+            "type": "string",
+            "description": "ES: Ruta absoluta o ~/ del repositorio. EN: Absolute or ~/ path to the repository."
+          },
+          "language": {
+            "type": "string",
+            "enum": ["es", "en", "both"],
+            "description": "ES: Idioma del informe (por defecto both). EN: Report language (default both)."
+          },
+          "output": {
+            "type": "string",
+            "description": "ES: Ruta .md opcional para guardar el informe. EN: Optional .md path to save the report."
+          },
+          "dry_run": {
+            "type": "boolean",
+            "description": "ES: true = solo previsualizar (por defecto); false = escribir el .md si se indicó output. EN: true = preview only (default); false = write the .md when output is provided."
           }
         },
         "required": ["root"],

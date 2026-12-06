@@ -50,12 +50,25 @@
       "icon": "icon.svg"
     },
     {
-      "path": "chart-craft",
-      "id": "chart-craft",
-      "name": "Chart Craft",
-      "version": "1.0.2",
-      "description": "Genera gráficos SVG offline para mini apps con ejes, tooltips accesibles y paletas de alto contraste; devuelve SVG en línea y data URI. / Generate offline SVG charts for mini apps with axes, accessible tooltips and high-contrast palettes; returns inline SVG and a data URI.",
-      "icon": "icon.svg"
+      "id": "image-toolkit",
+      "name": "Image Toolkit",
+      "path": "image-toolkit",
+      "description": "ES: Kit offline unificado de imagen/SVG: metadatos JPEG/PNG, paletas+contraste WCAG, sprite sheets, anotación de capturas, gráficos SVG y assets SVG; incluye recetas image-pipeline. / EN: Unified offline image/SVG toolkit: JPEG/PNG metadata, palettes+WCAG contrast, sprite sheets, screenshot annotation, SVG charts and SVG assets; includes image-pipeline recipes.",
+      "tags": [
+        "image",
+        "svg",
+        "metadata",
+        "exif",
+        "palette",
+        "contrast",
+        "sprite",
+        "screenshot",
+        "annotation",
+        "charts",
+        "assets",
+        "offline",
+        "mcp"
+      ]
     },
     {
       "path": "chrome-api-compat",
@@ -79,14 +92,6 @@
       "name": "Code Review Offline",
       "version": "1.0.0",
       "description": "Revisión sistemática de código local antes del commit: checklists por lenguaje (JS/TS, Kotlin, Python, Dart), anti-patrones de móvil y refactors con antes/después e informe con severidad y archivo:línea. Sin red ni login. / Systematic offline code review before commit: per-language checklists (JS/TS, Kotlin, Python, Dart), mobile anti-patterns and before/after refactors with a severity and file:line report. No network, no login.",
-      "icon": "icon.svg"
-    },
-    {
-      "path": "color-palette-extractor",
-      "id": "color-palette-extractor",
-      "name": "Color Palette Extractor",
-      "version": "1.0.0",
-      "description": "ES: Extrae la paleta dominante de una imagen local (PNG nativo; JPEG/WebP si el entorno los decodifica), agrupa colores, asigna roles primary/surface/accent, calcula contraste WCAG y genera tokens JSON/CSS con vista previa y backup. Híbrido y sin red. / EN: Extract the dominant palette of a local image (PNG natively; JPEG/WebP when the environment decodes them), cluster colors, assign primary/surface/accent roles, compute WCAG contrast and generate JSON/CSS tokens with preview and backup. Hybrid and offline.",
       "icon": "icon.svg"
     },
     {
@@ -146,22 +151,6 @@
       "icon": "icon.svg"
     },
     {
-      "path": "image-metadata-scrubber",
-      "id": "image-metadata-scrubber",
-      "name": "Image Metadata Scrubber",
-      "version": "1.0.0",
-      "description": "ES: Detecta y elimina metadatos privados de JPEG y PNG locales (EXIF, GPS, XMP, IPTC, tEXt, eXIf) sin red. Inspecciona, guarda copia del original, escribe una imagen limpia y verifica el resultado. Híbrido y offline. / EN: Detect and remove private metadata from local JPEG and PNG files (EXIF, GPS, XMP, IPTC, tEXt, eXIf) with no network. Inspect, back up the original, write a clean image and verify the result. Hybrid and offline.",
-      "icon": "icon.svg"
-    },
-    {
-      "path": "image-pipeline",
-      "id": "image-pipeline",
-      "name": "Image Pipeline",
-      "version": "1.0.0",
-      "description": "ES: Recetas locales en proot con ImageMagick y ffmpeg para redimensionar, recortar, convertir, comprimir y generar variantes thumbnail/hero/social; comprueba dimensiones y tamaño antes y después y conserva el original. Solo skills, sin red. / EN: Local proot recipes with ImageMagick and ffmpeg to resize, crop, convert, compress and generate thumbnail/hero/social variants; checks dimensions and size before and after and preserves the original. Skills only, no network.",
-      "icon": "icon.svg"
-    },
-    {
       "path": "json-pointer-editor",
       "id": "json-pointer-editor",
       "name": "JSON Pointer Editor",
@@ -183,14 +172,6 @@
       "name": "License Audit",
       "version": "1.0.0",
       "description": "Auditoría offline de licencias antes de publicar: recorre carpetas locales, lee package.json, LICENSE y cabeceras, detecta copyleft incompatible con MIT, licencias ausentes y snippets sin atribución, y genera THIRD_PARTY_NOTICES.md. / Offline license audit before publishing: scans local folders, reads package.json, LICENSE files and headers, flags copyleft incompatible with MIT, missing licences and unattributed snippets, and generates THIRD_PARTY_NOTICES.md.",
-      "icon": "icon.svg"
-    },
-    {
-      "path": "local-assets-lab",
-      "id": "local-assets-lab",
-      "name": "Local Assets Lab",
-      "version": "1.1.0",
-      "description": "Genera fondos, iconos, stickers y paletas SVG sin conexión. / Generate SVG backgrounds, icons, stickers and palettes offline.",
       "icon": "icon.svg"
     },
     {
@@ -269,8 +250,8 @@
       "path": "plugin-doctor",
       "id": "plugin-doctor",
       "name": "Plugin Doctor",
-      "version": "1.3.0",
-      "description": "Valida y repara repositorios de plugins de AntiGem; genera un README raíz en inglés y una copia en español en docs/, cada uno con una sola tabla y badges SVG locales. / Validate and repair AntiGem plugin repositories; generates an English root README plus a Spanish copy in docs/, each with a single table and local SVG badges.",
+      "version": "1.4.0",
+      "description": "Validate and repair AntiGem plugin repositories; generates README/badges and reports plugin overlap/unification suggestions (report-only). / Valida y repara repos de plugins AntiGem; genera README/badges y reporta solapamientos/sugerencias de unificación (solo reporte).",
       "icon": "icon.svg"
     },
     {
@@ -330,14 +311,6 @@
       "icon": "icon.svg"
     },
     {
-      "path": "screenshot-annotator",
-      "id": "screenshot-annotator",
-      "name": "Screenshot Annotator",
-      "version": "1.0.0",
-      "description": "ES: Anota capturas sin modificarlas: genera un overlay SVG con flechas, rectángulos, números y texto, un visor HTML sin dependencias que muestra original y capa, y un informe Markdown bilingüe para bugs. Híbrido y offline. / EN: Annotate screenshots without modifying them: generate an SVG overlay with arrows, rectangles, numbers and text, a dependency-free HTML viewer showing original and overlay, and a bilingual Markdown bug report. Hybrid and offline.",
-      "icon": "icon.svg"
-    },
-    {
       "path": "secret-scanner",
       "id": "secret-scanner",
       "name": "Secret Scanner",
@@ -367,14 +340,6 @@
       "name": "Snippet Forge",
       "version": "1.0.0",
       "description": "ES: Biblioteca offline de snippets con variables {{nombre:valor}}, etiquetas por lenguaje, búsqueda y renderizado determinista; exporta a Markdown. Híbrido y sin red. / EN: Offline snippet library with {{name:default}} variables, language tags, search and deterministic rendering; exports to Markdown. Hybrid and offline.",
-      "icon": "icon.svg"
-    },
-    {
-      "path": "sprite-sheet-cutter",
-      "id": "sprite-sheet-cutter",
-      "name": "Sprite Sheet Cutter",
-      "version": "1.0.0",
-      "description": "ES: Corta un sprite sheet PNG/JPEG/WebP local con una rejilla o un mapa de celdas: valida dimensiones y límites, genera un JSON con nombre, rect y duración y deja las recetas ffmpeg para extraer cada frame. Híbrido y sin red. / EN: Cut a local PNG/JPEG/WebP sprite sheet with a grid or cell map: validates dimensions and bounds, generates JSON with name, rect and duration, and provides ffmpeg recipes to extract each frame. Hybrid and offline.",
       "icon": "icon.svg"
     },
     {

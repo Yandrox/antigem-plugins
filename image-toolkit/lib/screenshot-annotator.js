@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // screenshot-annotator — anotaciones no destructivas sobre capturas locales.
@@ -549,17 +550,10 @@ async function annotationReport(args) {
   };
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    const args = message.args || {};
-    if (message.tool === 'annotation_svg') return await annotationSvg(args);
-    if (message.tool === 'annotation_page') return await annotationPage(args);
-    if (message.tool === 'annotation_report') return await annotationReport(args);
-    throw new Error(`Unknown tool: ${message.tool}`);
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: error && error.message ? error.message : String(error)}]
-  }));
-  return true;
-});
+const tools = {
+  annotation_svg: (args) => annotationSvg(args),
+  annotation_page: (args) => annotationPage(args),
+  annotation_report: (args) => annotationReport(args)
+};
+globalThis.__imageToolkitHandlers = Object.assign(globalThis.__imageToolkitHandlers || {}, tools);
+})();

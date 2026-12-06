@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // sprite-sheet-cutter — plan de frames de un sprite sheet local.
@@ -450,14 +451,8 @@ async function spriteSplit(args) {
   };
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    if (message.tool !== 'sprite_split') throw new Error(`Unknown tool: ${message.tool}`);
-    return await spriteSplit(message.args || {});
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: error && error.message ? error.message : String(error)}]
-  }));
-  return true;
-});
+const tools = {
+  sprite_split: (args) => spriteSplit(args)
+};
+globalThis.__imageToolkitHandlers = Object.assign(globalThis.__imageToolkitHandlers || {}, tools);
+})();

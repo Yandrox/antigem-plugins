@@ -3,6 +3,8 @@ name: Gráficos SVG para mini apps / SVG charts for mini apps
 description: ES: Genera gráficos SVG offline (barras, líneas, áreas, donas, dispersión, sparklines) con ejes, tooltips accesibles y paletas de alto contraste; úsala para dashboards en mini apps sin CDN. EN: Generate offline SVG charts (bars, lines, areas, donuts, scatter, sparklines) with axes, accessible tooltips and high-contrast palettes; use it for mini-app dashboards without a CDN.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `image-toolkit` (Image Toolkit). / This skill is now part of the unified `image-toolkit` plugin (Image Toolkit).
+
 # Gráficos SVG para mini apps / SVG charts for mini apps
 
 ## ES

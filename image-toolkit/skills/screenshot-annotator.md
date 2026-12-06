@@ -3,6 +3,8 @@ name: Anotador de capturas / Screenshot annotator
 description: ES: Anota capturas sin tocar el original: genera un overlay SVG con flechas, rectángulos, números y texto, un visor HTML offline que muestra ambas capas y un informe Markdown bilingüe para reportar bugs. Híbrido y offline. / EN: Annotate screenshots without touching the original: generate an SVG overlay with arrows, rectangles, numbers and text, an offline HTML viewer showing both layers and a bilingual Markdown bug report. Hybrid and offline.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `image-toolkit` (Image Toolkit). / This skill is now part of the unified `image-toolkit` plugin (Image Toolkit).
+
 # Anotador de capturas / Screenshot annotator
 
 ## ES

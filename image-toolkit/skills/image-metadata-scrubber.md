@@ -3,6 +3,8 @@ name: Limpieza de metadatos de imágenes / Image metadata scrubber
 description: ES: Inspecciona y limpia metadatos privados de JPEG y PNG locales sin red: EXIF y GPS, XMP, IPTC, comentarios, tEXt/eXIf y tIME. Guarda copia del original, escribe una imagen nueva y verifica el resultado. Híbrido y offline. / EN: Inspect and strip private metadata from local JPEG and PNG files without network: EXIF and GPS, XMP, IPTC, comments, tEXt/eXIf and tIME. Backs up the original, writes a new image and verifies the result. Hybrid and offline.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `image-toolkit` (Image Toolkit). / This skill is now part of the unified `image-toolkit` plugin (Image Toolkit).
+
 # Limpieza de metadatos de imágenes / Image metadata scrubber
 
 ## ES

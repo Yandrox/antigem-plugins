@@ -587,6 +587,31 @@ async function doctorValidate(args) {
 
   checkSizeLimits(root, files, Array.from(new Set([...discovered, ...indexed])), issues, checked);
 
+  // Non-destructive unification suggestions (no merge/delete).
+  try {
+    const byId = new Map();
+    for (const rel of Array.from(new Set([...discovered, ...indexed]))) {
+      const manifestPath = join(root, rel, 'manifest.json');
+      const manifest = await readJson(manifestPath, [], rel + '/manifest.json');
+      if (!manifest) continue;
+      byId.set(manifest.id || rel, {
+        id: manifest.id || rel,
+        name: manifest.name || manifest.id || rel,
+        permissions: Array.isArray(manifest.permissions) ? manifest.permissions : [],
+        tools: toolNamesFromManifest(manifest)
+      });
+    }
+    for (const def of UNIFICATION_GROUPS) {
+      const matched = Array.from(byId.values()).filter(def.match);
+      if (matched.length >= 2) {
+        info(issues, 'UNIFICATION_SUGGESTION',
+          `Posible unificación (${def.labelEs}): ${matched.map(m=>m.id).join(', ')}. ${def.suggestEs}`,
+          `Possible unification (${def.labelEn}): ${matched.map(m=>m.id).join(', ')}. ${def.suggestEn}`,
+          root);
+      }
+    }
+  } catch (_) {}
+
   if (!filesSet.has(join(root, 'README.md'))) {
     info(issues, 'README_MISSING', 'Falta README.md (doctor_generate_readme puede crearlo).',
       'README.md is missing (doctor_generate_readme can create it).', join(root, 'README.md'));
@@ -918,6 +943,174 @@ function buildReadme(plugins, repository, badges, output, spanishOutput) {
   };
 }
 
+
+const UNIFICATION_GROUPS = [
+  {
+    id: 'image-svg-toolkit',
+    labelEs: 'Imagen/SVG (toolkit)',
+    labelEn: 'Image/SVG (toolkit)',
+    match: (m) => {
+      const hay = `${m.id} ${m.name} ${(m.tools||[]).join(' ')} ${(m.permissions||[]).join(' ')}`.toLowerCase();
+      return /image|sprite|screenshot|palette|chart|svg|asset|metadata|annotat|color/.test(hay);
+    },
+    suggestEs: 'Unificar en un solo plugin (ej. image-toolkit) manteniendo tools/skills y eliminando sueltos tras validar.',
+    suggestEn: 'Unify into one plugin (e.g. image-toolkit) keeping tools/skills and removing loose plugins after validation.'
+  },
+  {
+    id: 'git-tools',
+    labelEs: 'Git / higiene / conflictos',
+    labelEn: 'Git / hygiene / conflicts',
+    match: (m) => /git/.test(m.id) || /git/.test((m.name||'').toLowerCase()),
+    suggestEs: 'Evaluar unificación en un plugin git-toolkit (higiene + conflictos) preservando tools.',
+    suggestEn: 'Consider unifying into a git-toolkit plugin (hygiene + conflicts) preserving tools.'
+  },
+  {
+    id: 'storage-config',
+    labelEs: 'Almacenamiento / config / backup',
+    labelEn: 'Storage / config / backup',
+    match: (m) => /storage|backup|config/.test(m.id),
+    suggestEs: 'Evaluar unificación (storage/backup/config) si comparten permisos y flujos.',
+    suggestEn: 'Consider unification (storage/backup/config) if they share permissions and flows.'
+  },
+  {
+    id: 'plugin-validation',
+    labelEs: 'Validación de plugins/MCP',
+    labelEn: 'Plugin/MCP validation',
+    match: (m) => /plugin-doctor|plugin-upgrade-advisor|mcp-health-check|skill-linter|mcp-schema-designer/.test(m.id),
+    suggestEs: 'Evaluar pack/unificación parcial: mantener IDs si hay installs existentes, o fusionar con compatibilidad documentada.',
+    suggestEn: 'Consider pack/partial unification: keep IDs if installs exist, or merge with documented compatibility.'
+  }
+];
+
+function toolNamesFromManifest(manifest) {
+  const list = manifest.mcp_tools || manifest.tools || [];
+  return list.map(t => (t && (t.name || t.id)) || '').filter(Boolean);
+}
+
+async function doctorUnificationReport(args) {
+  const root = resolveRoot(args.root);
+  await ensureDir(root);
+  const language = asText(args.language || 'both').trim().toLowerCase();
+  const manifests = await listManifests(root);
+  const items = [];
+  for (const path of manifests) {
+    let manifest;
+    try { manifest = JSON.parse(await readText(path)); } catch (_) { continue; }
+    const rel = normalizeSlashes(path.slice(root.length + 1));
+    const dir = rel.includes('/') ? rel.split('/')[0] : '';
+    items.push({
+      id: asText(manifest.id || dir),
+      name: asText(manifest.name || manifest.id || dir),
+      dir,
+      version: asText(manifest.version),
+      permissions: Array.isArray(manifest.permissions) ? manifest.permissions : [],
+      tools: toolNamesFromManifest(manifest)
+    });
+  }
+
+  const groups = [];
+  for (const def of UNIFICATION_GROUPS) {
+    const matched = items.filter(def.match);
+    if (matched.length >= 2) {
+      groups.push({
+        id: def.id,
+        label: localText(language, def.labelEs, def.labelEn),
+        suggestion: localText(language, def.suggestEs, def.suggestEn),
+        pluginIds: matched.map(m => m.id),
+        plugins: matched.map(m => ({id:m.id, name:m.name, version:m.version, tools:m.tools.length, permissions:m.permissions}))
+      });
+    }
+  }
+
+  // heuristic: same permission set + shared keyword in id (generic)
+  const byPerm = new Map();
+  for (const m of items) {
+    const k = (m.permissions||[]).slice().sort().join(',') || '(none)';
+    if (!byPerm.has(k)) byPerm.set(k, []);
+    byPerm.get(k).push(m);
+  }
+  for (const [perm, arr] of byPerm.entries()) {
+    if (arr.length < 3) continue;
+    // find common token among >=2
+    const tokenCounts = new Map();
+    for (const m of arr) {
+      const tokens = m.id.split(/[-_]/).filter(t => t.length >= 4 && !['mcp','antigem','plugin'].includes(t));
+      const seen = new Set();
+      for (const t of tokens) { if (seen.has(t)) continue; seen.add(t); tokenCounts.set(t,(tokenCounts.get(t)||0)+1); }
+    }
+    for (const [tok,count] of tokenCounts.entries()) {
+      if (count < 2) continue;
+      const matched = arr.filter(m => m.id.includes(tok));
+      const gid = `perm-${perm}-${tok}`.slice(0,60);
+      if (groups.some(g => g.pluginIds.slice().sort().join('|') === matched.map(x=>x.id).sort().join('|'))) continue;
+      groups.push({
+        id: gid,
+        label: localText(language, `Solapamiento heurístico (${tok})`, `Heuristic overlap (${tok})`),
+        suggestion: localText(language,
+          'Revisar manualmente: comparten permisos y token; solo unificar si la función es realmente la misma (sin perder tools).',
+          'Review manually: shared permissions and token; only unify if function is truly the same (without losing tools).'),
+        pluginIds: matched.map(m=>m.id),
+        plugins: matched.map(m => ({id:m.id,name:m.name,version:m.version,tools:m.tools.length,permissions:m.permissions}))
+      });
+    }
+  }
+
+  const lines = [];
+  lines.push(localText(language, '# Informe de unificación (sin cambios)', '# Unification report (no changes)'));
+  lines.push('');
+  lines.push(localText(language,
+    '- Este informe **no fusiona ni borra** nada. Es solo sugerencia.',
+    '- This report **does not merge or delete** anything. Suggestion only.'));
+  lines.push(localText(language, `- Plugins analizados: ${items.length}`, `- Plugins analyzed: ${items.length}`));
+  lines.push(localText(language, `- Grupos sugeridos: ${groups.length}`, `- Suggested groups: ${groups.length}`));
+  lines.push('');
+  if (!groups.length) {
+    lines.push(localText(language, 'No se detectaron solapamientos claros.', 'No clear overlaps detected.'));
+  } else {
+    for (const g of groups) {
+      lines.push(`## ${g.label}`);
+      lines.push('');
+      lines.push(`- ${localText(language,'Sugerencia','Suggestion')}: ${g.suggestion}`);
+      for (const p of g.plugins) {
+        lines.push(`- \`${p.id}\` — ${p.name} v${p.version} (${p.tools} tools, perms: ${(p.permissions||[]).join(',')||'none'})`);
+      }
+      lines.push('');
+    }
+  }
+  const markdown = lines.join('\n') + '\n';
+
+  const output = asText(args.output).trim() ? normalizeRootRelative(args.output) : '';
+  const dryRun = args.dry_run !== false;
+  let written = false;
+  let backup = null;
+  let actualOutput = null;
+  if (output && !dryRun) {
+    if (!/\.md$/i.test(output)) throw new Error(both('output debe ser .md', 'output must be .md'));
+    actualOutput = join(root, output);
+    const prior = await readText(actualOutput);
+    if (prior !== null) {
+      backup = actualOutput + '.bak';
+      await writeText(backup, prior);
+    }
+    await writeText(actualOutput, markdown);
+    written = true;
+  } else if (output) {
+    actualOutput = join(root, output);
+  }
+
+  return {
+    ok: true,
+    root,
+    dryRun,
+    written,
+    output: actualOutput,
+    backup,
+    analyzed: items.length,
+    groupsCount: groups.length,
+    groups,
+    markdown
+  };
+}
 async function doctorGenerateReadme(args) {
   const issues = [];
   const root = await resolveRoot(args.root);
@@ -1010,6 +1203,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     if (message.tool === 'doctor_validate') return await doctorValidate(args);
     if (message.tool === 'doctor_fix_index') return await doctorFixIndex(args);
     if (message.tool === 'doctor_generate_readme') return await doctorGenerateReadme(args);
+    if (message.tool === 'doctor_unification_report') return await doctorUnificationReport(args);
     throw new Error(`Unknown tool: ${message.tool}`);
   })().then(sendResponse, error => sendResponse({
     isError: true,
