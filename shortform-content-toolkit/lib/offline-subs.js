@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // Offline Subs - subtítulos SRT/VTT generados y ajustados sin servicios externos.
@@ -702,17 +703,10 @@ async function subsStyle(args) {
   return result;
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    const args = message.args || {};
-    if (message.tool === 'subs_from_script') return await subsFromScript(args);
-    if (message.tool === 'subs_align') return await subsAlign(args);
-    if (message.tool === 'subs_style') return await subsStyle(args);
-    throw new Error(`Unknown tool: ${message.tool}`);
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: error && error.message ? error.message : String(error)}]
-  }));
-  return true;
-});
+const __toolMap = {
+  subs_from_script: (args) => subsFromScript(args),
+  subs_align: (args) => subsAlign(args),
+  subs_style: (args) => subsStyle(args)
+};
+globalThis.__shortformToolkitHandlers = Object.assign(globalThis.__shortformToolkitHandlers || {}, __toolMap);
+})();

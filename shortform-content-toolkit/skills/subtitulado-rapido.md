@@ -3,6 +3,8 @@ name: Subtitulado rápido / Quick subtitling
 description: ES: Genera SRT/VTT desde un guion, ajusta los tiempos a la duración real del vídeo y aplica estilos para Shorts, Reels y YouTube, sin API key. EN: Generate SRT/VTT from a script, align timings to real video duration and apply styles for Shorts, Reels and YouTube, with no API key.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `shortform-content-toolkit` (Shortform Content Toolkit). / This skill is now part of the unified `shortform-content-toolkit` plugin (Shortform Content Toolkit).
+
 # Subtitulado rápido / Quick subtitling
 
 ## ES

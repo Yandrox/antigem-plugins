@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // Viral Script Lab - análisis heuristic offline de guiones cortos.
@@ -615,17 +616,10 @@ async function viralReport(args) {
   };
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    const args = message.args || {};
-    if (message.tool === 'viral_analyze') return await viralAnalyze(args);
-    if (message.tool === 'viral_variants') return await viralVariants(args);
-    if (message.tool === 'viral_report') return await viralReport(args);
-    throw new Error(`Unknown tool: ${message.tool}`);
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: error && error.message ? error.message : String(error)}]
-  }));
-  return true;
-});
+const __toolMap = {
+  viral_analyze: (args) => viralAnalyze(args),
+  viral_variants: (args) => viralVariants(args),
+  viral_report: (args) => viralReport(args)
+};
+globalThis.__shortformToolkitHandlers = Object.assign(globalThis.__shortformToolkitHandlers || {}, __toolMap);
+})();

@@ -3,6 +3,8 @@ name: Guion viral / Viral script
 description: ES: Audita guiones de Shorts, Reels y TikTok (gancho, cortes, ritmo, 3 actos y CTA) y genera títulos y hashtags. EN: Audit Shorts, Reels and TikTok scripts (hook, cuts, pace, 3 acts and CTA) and generate titles and hashtags.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `shortform-content-toolkit` (Shortform Content Toolkit). / This skill is now part of the unified `shortform-content-toolkit` plugin (Shortform Content Toolkit).
+
 # Guion viral / Viral script
 
 ## ES
