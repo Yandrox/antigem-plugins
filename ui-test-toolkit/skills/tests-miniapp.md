@@ -3,6 +3,8 @@ name: Probar mini apps / Test mini apps
 description: ES: Graba flujos de una mini app, los repite con aserciones, compara capturas y genera un informe Markdown. EN: Record mini app flows, replay them with assertions, compare screenshots and generate a Markdown report.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `ui-test-toolkit` (UI Test Toolkit). / This skill is now part of the unified `ui-test-toolkit` plugin (UI Test Toolkit).
+
 # Probar mini apps / Test mini apps
 
 ## ES

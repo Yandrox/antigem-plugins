@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // Browser Flow Recorder - flujos reproducibles del navegador integrado.
@@ -426,13 +427,12 @@ const tools = {
   }
 };
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  const fn = tools[message.tool];
-  if (!fn) return false;
-  (async () => fn(message.args || {}))().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: error && error.message ? error.message : String(error)}]
-  }));
-  return true;
-});
+const __toolMap = {
+  flow_save: (args) => flowSave(args),
+  flow_list: (args) => flowList(args),
+  flow_check: (args) => flowCheck(args),
+  flow_compare: (args) => flowCompare(args),
+  flow_report: (args) => flowReport(args)
+};
+globalThis.__uiTestToolkitHandlers = Object.assign(globalThis.__uiTestToolkitHandlers || {}, __toolMap);
+})();

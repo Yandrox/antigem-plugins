@@ -3,6 +3,8 @@ name: Regresión de flujos del navegador / Browser flow regression
 description: ES: Convierte acciones del navegador integrado (browser_mcp) en flujos reproducibles con aserciones, credenciales redactadas, capturas antes/después e informe bilingüe. Úsala para repetir y comparar flujos web sin servicios externos. EN: Turn built-in browser actions (browser_mcp) into reproducible flows with assertions, redacted credentials, before/after screenshots and a bilingual report. Use it to replay and compare web flows offline.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `ui-test-toolkit` (UI Test Toolkit). / This skill is now part of the unified `ui-test-toolkit` plugin (UI Test Toolkit).
+
 # Regresión de flujos del navegador / Browser flow regression
 
 ## ES

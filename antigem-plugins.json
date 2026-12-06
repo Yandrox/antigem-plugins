@@ -42,12 +42,19 @@
       "icon": "icon.svg"
     },
     {
-      "path": "browser-flow-recorder",
-      "id": "browser-flow-recorder",
-      "name": "Browser Flow Recorder",
-      "version": "1.0.0",
-      "description": "ES: Convierte acciones de browser_mcp en flujos reproducibles con aserciones, redacción de credenciales, comparación de capturas e informe bilingüe. Offline. / EN: Turn browser_mcp actions into reproducible flows with assertions, credential redaction, screenshot comparison and a bilingual report. Offline.",
-      "icon": "icon.svg"
+      "id": "ui-test-toolkit",
+      "name": "UI Test Toolkit",
+      "path": "ui-test-toolkit",
+      "description": "ES: Kit offline unificado de pruebas UI: flujos browser_mcp con aserciones/reportes y tests de mini apps con capturas/comparación. / EN: Unified offline UI testing toolkit: browser_mcp flows with assertions/reports and mini app tests with screenshots/comparison.",
+      "tags": [
+        "testing",
+        "browser",
+        "miniapp",
+        "flows",
+        "screenshots",
+        "offline",
+        "mcp"
+      ]
     },
     {
       "id": "image-toolkit",
@@ -213,14 +220,6 @@
       "name": "MiniApp Preflight",
       "version": "1.0.0",
       "description": "ES: Checklist bilingüe antes de firmar o instalar mini apps: manifest, permisos, AntiGem.*, bundle, consola, captura y clave; informe ✅/⚠️/❌. Solo skills, offline. / EN: Bilingual preflight checklist before signing or installing mini apps: manifest, permissions, AntiGem.*, bundle, console, screenshot and key; ✅/⚠️/❌ report. Skills only, offline.",
-      "icon": "icon.svg"
-    },
-    {
-      "path": "miniapp-test-runner",
-      "id": "miniapp-test-runner",
-      "name": "MiniApp Test Runner",
-      "version": "1.1.4",
-      "description": "Graba, repite, compara e informa pruebas de mini apps sin servicios externos. / Record, replay, compare and report mini app tests without external services.",
       "icon": "icon.svg"
     },
     {

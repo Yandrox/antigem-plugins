@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // Algunos WebViews de este runtime no exponen crypto.randomUUID y las APIs
@@ -711,18 +712,11 @@ async function testReport(args) {
   return {ok: true, runId, language, path, written, markdown, comparison};
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    const args = message.args || {};
-    if (message.tool === 'test_record') return await testRecord(args);
-    if (message.tool === 'test_run') return await testRun(args);
-    if (message.tool === 'test_compare') return await testCompare(args);
-    if (message.tool === 'test_report') return await testReport(args);
-    throw new Error(`Unknown tool: ${message.tool}`);
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: error && error.message ? error.message : String(error)}]
-  }));
-  return true;
-});
+const __toolMap = {
+  test_record: (args) => testRecord(args),
+  test_run: (args) => testRun(args),
+  test_compare: (args) => testCompare(args),
+  test_report: (args) => testReport(args)
+};
+globalThis.__uiTestToolkitHandlers = Object.assign(globalThis.__uiTestToolkitHandlers || {}, __toolMap);
+})();
