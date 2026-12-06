@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // zip-archive-explorer — inspección offline de ZIP, TAR y TAR.GZ.
@@ -950,17 +951,10 @@ async function archiveReport(args) {
   };
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    const args = message.args || {};
-    if (message.tool === 'archive_list') return await archiveList(args);
-    if (message.tool === 'archive_plan') return await archivePlan(args);
-    if (message.tool === 'archive_report') return await archiveReport(args);
-    throw new Error(`Unknown tool: ${message.tool}`);
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: error && error.message ? error.message : String(error)}]
-  }));
-  return true;
-});
+const __toolMap = {
+  archive_list: (args) => archiveList(args),
+  archive_plan: (args) => archivePlan(args),
+  archive_report: (args) => archiveReport(args)
+};
+globalThis.__fileMediaToolkitHandlers = Object.assign(globalThis.__fileMediaToolkitHandlers || {}, __toolMap);
+})();

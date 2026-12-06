@@ -3,6 +3,8 @@ name: Receta OCR offline / Offline OCR recipe
 description: ES: Receta local en proot para extraer texto de capturas, fotos y PDFs escaneados con Tesseract: comprueba idiomas, preprocesa con ImageMagick/ffmpeg, escribe TXT o JSON con coordenadas y verifica la salida. Avisa si falta el idioma. Solo skills, sin red. / EN: Local proot recipe to extract text from screenshots, photos and scanned PDFs with Tesseract: checks languages, preprocesses with ImageMagick/ffmpeg, writes TXT or JSON with coordinates and verifies the output. Warns when a language is missing. Skills only, no network.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `file-media-toolkit` (File & Media Toolkit). / This skill is now part of the unified `file-media-toolkit` plugin (File & Media Toolkit).
+
 # Receta OCR offline / Offline OCR recipe
 
 ## ES

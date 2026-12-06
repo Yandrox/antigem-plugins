@@ -3,6 +3,8 @@ name: Caja de herramientas PDF / PDF toolkit
 description: ES: Recetas locales en proot para dividir, unir, comprimir, rotar, reparar y extraer texto o imágenes de PDF con qpdf, poppler-utils y ghostscript. Verifica páginas y errores antes y después, sin subir el documento a ningún servicio. Solo skills. EN: Local proot recipes to split, merge, compress, rotate, repair and extract text or images from PDFs with qpdf, poppler-utils and ghostscript. Checks pages and errors before and after, without uploading the document anywhere. Skills only.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `file-media-toolkit` (File & Media Toolkit). / This skill is now part of the unified `file-media-toolkit` plugin (File & Media Toolkit).
+
 # Caja de herramientas PDF / PDF toolkit
 
 ## ES

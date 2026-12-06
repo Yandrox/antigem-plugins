@@ -3,6 +3,8 @@ name: Reductor de fuentes / Font subsetter
 description: ES: Reduce fuentes tipográficas offline en proot con fontTools: genera un subconjunto por texto o por caracteres usados en un proyecto, exporta TTF/WOFF/WOFF2 y verifica glifos faltantes. Solo skills, sin subir fuentes. EN: Reduce fonts offline in proot with fontTools: subset by text or by characters used in a project, export TTF/WOFF/WOFF2 and verify missing glyphs. Skills only, no font uploads.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `file-media-toolkit` (File & Media Toolkit). / This skill is now part of the unified `file-media-toolkit` plugin (File & Media Toolkit).
+
 # Reductor de fuentes / Font subsetter
 
 ## ES

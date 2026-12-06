@@ -3,6 +3,8 @@ name: Explorador seguro de archivos comprimidos / ZIP archive explorer
 description: ES: Inspecciona ZIP, TAR y TAR.GZ locales sin extraerlos: lista rutas, tamaños y fechas, detecta path traversal, rutas absolutas, symlinks, cifrado y duplicados, y propone comandos seguros de extracción con control de sobrescritura. Híbrido, offline y sin red. EN: Inspect local ZIP, TAR and TAR.GZ archives without extracting: list paths, sizes and dates, detect traversal, absolute paths, symlinks, encryption and duplicates, and propose safe extraction commands with overwrite control. Hybrid, offline and no network.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `file-media-toolkit` (File & Media Toolkit). / This skill is now part of the unified `file-media-toolkit` plugin (File & Media Toolkit).
+
 # Explorador seguro de archivos comprimidos / ZIP archive explorer
 
 ## ES

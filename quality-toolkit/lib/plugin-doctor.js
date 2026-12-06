@@ -951,6 +951,8 @@ const UNIFICATION_GROUPS = [
     labelEs: 'Imagen/SVG (toolkit)',
     labelEn: 'Image/SVG (toolkit)',
     match: (m) => {
+      const id=(m.id||'').toLowerCase();
+      if (id==='image-toolkit') return false;
       const hay = `${m.id} ${m.name} ${(m.tools||[]).join(' ')} ${(m.permissions||[]).join(' ')}`.toLowerCase();
       return /image|sprite|screenshot|palette|chart|svg|asset|metadata|annotat|color/.test(hay);
     },
@@ -958,12 +960,60 @@ const UNIFICATION_GROUPS = [
     suggestEn: 'Unify into one plugin (e.g. image-toolkit) keeping tools/skills and removing loose plugins after validation.'
   },
   {
+    id: 'json-toolkit',
+    labelEs: 'JSON (pointer/schema)',
+    labelEn: 'JSON (pointer/schema)',
+    match: (m) => { const id=(m.id||'').toLowerCase(); return id!=='json-toolkit' && /json-pointer|json-schema|json-toolkit/.test(id); },
+    suggestEs: 'Unificar en json-toolkit (pointer + schema) preservando tools.',
+    suggestEn: 'Unify into json-toolkit (pointer + schema) preserving tools.'
+  },
+  {
+    id: 'ui-test-toolkit',
+    labelEs: 'Pruebas UI (browser/miniapp)',
+    labelEn: 'UI testing (browser/miniapp)',
+    match: (m) => { const id=(m.id||'').toLowerCase(); return id!=='ui-test-toolkit' && /browser-flow-recorder|miniapp-test-runner|ui-test/.test(id); },
+    suggestEs: 'Unificar en ui-test-toolkit preservando tools y permisos; revisar permisos combinados.',
+    suggestEn: 'Unify into ui-test-toolkit preserving tools and permissions; review combined permissions.'
+  },
+  {
+    id: 'code-audit-toolkit',
+    labelEs: 'Auditoría de código/seguridad',
+    labelEn: 'Code/security audit',
+    match: (m) => { const id=(m.id||'').toLowerCase(); return id!=='code-audit-toolkit' && /secret-scanner|license-audit|code-review-offline|trace-translator/.test(id); },
+    suggestEs: 'Unificar en code-audit-toolkit (secretos/licencias/review/traces) preservando tools/skills.',
+    suggestEn: 'Unify into code-audit-toolkit (secrets/licenses/review/traces) preserving tools/skills.'
+  },
+  {
+    id: 'shortform-content-toolkit',
+    labelEs: 'Contenido short-form (subs/guion)',
+    labelEn: 'Short-form content (subs/script)',
+    match: (m) => { const id=(m.id||'').toLowerCase(); return id!=='shortform-content-toolkit' && /offline-subs|viral-script-lab/.test(id); },
+    suggestEs: 'Unificar en shortform-content-toolkit (subtítulos + guion viral) preservando tools.',
+    suggestEn: 'Unify into shortform-content-toolkit (subtitles + viral scripts) preserving tools.'
+  },
+  {
+    id: 'data-workbench',
+    labelEs: 'Datos/texto (CSV/regex)',
+    labelEn: 'Data/text (CSV/regex)',
+    match: (m) => { const id=(m.id||'').toLowerCase(); return id!=='data-workbench' && /csv-workbench|regex-workbench/.test(id); },
+    suggestEs: 'Unificar en data-workbench (CSV + regex) preservando tools.',
+    suggestEn: 'Unify into data-workbench (CSV + regex) preserving tools.'
+  },
+  {
+    id: 'file-media-toolkit',
+    labelEs: 'Archivos/media (ZIP/PDF/OCR/fuentes)',
+    labelEn: 'Files/media (ZIP/PDF/OCR/fonts)',
+    match: (m) => { const id=(m.id||'').toLowerCase(); return id!=='file-media-toolkit' && /zip-archive-explorer|pdf-toolkit|ocr-offline-recipe|font-subsetter/.test(id); },
+    suggestEs: 'Unificar en file-media-toolkit (archivos/recetas) preservando tools/skills.',
+    suggestEn: 'Unify into file-media-toolkit (archive/recipes) preserving tools/skills.'
+  },
+  {
     id: 'git-tools',
     labelEs: 'Git / higiene / conflictos',
     labelEn: 'Git / hygiene / conflicts',
     match: (m) => {
       const id = (m.id||'').toLowerCase();
-      return id !== 'git-toolkit' && (/git-hygiene|git-conflict|git-merge|git-release/.test(id) || (/(^|\b)git\b/.test((m.name||'').toLowerCase()) && /hygiene|conflict|commit|changelog|merge/.test(`${id} ${(m.name||'').toLowerCase()}`)));
+      return id !== 'git-toolkit' && (/git-hygiene|git-conflict|git-merge|git-release/.test(id) || (/(^|\\b)git\\b/.test((m.name||'').toLowerCase()) && /hygiene|conflict|commit|changelog|merge/.test(`${id} ${(m.name||'').toLowerCase()}`)));
     },
     suggestEs: 'Evaluar unificación en un plugin git-toolkit (higiene + conflictos) preservando tools/skills.',
     suggestEn: 'Consider unifying into a git-toolkit plugin (hygiene + conflicts) preserving tools/skills.'
@@ -983,12 +1033,9 @@ const UNIFICATION_GROUPS = [
     id: 'plugin-validation',
     labelEs: 'Validación de plugins/MCP',
     labelEn: 'Plugin/MCP validation',
-    match: (m) => {
-      const id=(m.id||'').toLowerCase();
-      return id !== 'quality-toolkit' && /plugin-doctor|plugin-upgrade-advisor|mcp-health-check|skill-linter|mcp-schema-designer/.test(id);
-    },
-    suggestEs: 'Evaluar unificación (ej. quality-toolkit) manteniendo tools/skills y documentando compatibilidad de IDs.',
-    suggestEn: 'Consider unification (e.g. quality-toolkit) keeping tools/skills and documenting ID compatibility.'
+    match: (m) => { const id=(m.id||'').toLowerCase(); return id!=='quality-toolkit' && /plugin-doctor|plugin-upgrade-advisor|mcp-health-check|skill-linter|mcp-schema-designer/.test(id); },
+    suggestEs: 'Evaluar unificación en quality-toolkit preservando tools/skills y compatibilidad de IDs.',
+    suggestEn: 'Consider unifying into quality-toolkit preserving tools/skills and ID compatibility.'
   }
 ];
 

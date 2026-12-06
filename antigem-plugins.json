@@ -150,12 +150,21 @@
       "icon": "icon.svg"
     },
     {
-      "path": "font-subsetter",
-      "id": "font-subsetter",
-      "name": "Font Subsetter",
-      "version": "1.0.0",
-      "description": "ES: Recetas offline en proot para reducir fuentes tipográficas con fontTools: subsetting por texto o por caracteres usados en un proyecto, salida WOFF2/WOFF/TTF y verificación de glifos faltantes. Solo skills, sin red. / EN: Offline proot recipes to subset fonts with fontTools: subset by text or by characters used in a project, WOFF2/WOFF/TTF output and missing-glyph verification. Skills only, no network.",
-      "icon": "icon.svg"
+      "id": "file-media-toolkit",
+      "name": "File & Media Toolkit",
+      "path": "file-media-toolkit",
+      "description": "ES: Kit offline unificado para archivos/media: inspección segura de ZIP/TAR/TAR.GZ y recetas locales para PDF, OCR y subsetting de fuentes. / EN: Unified offline file/media toolkit: safe ZIP/TAR/TAR.GZ inspection and local recipes for PDF, OCR and font subsetting.",
+      "tags": [
+        "archive",
+        "zip",
+        "tar",
+        "pdf",
+        "ocr",
+        "fonts",
+        "offline",
+        "mcp",
+        "skills"
+      ]
     },
     {
       "id": "git-toolkit",
@@ -238,14 +247,6 @@
       "icon": "icon.svg"
     },
     {
-      "path": "ocr-offline-recipe",
-      "id": "ocr-offline-recipe",
-      "name": "OCR Offline Recipe",
-      "version": "1.0.0",
-      "description": "ES: Receta local en proot para extraer texto de imágenes y PDFs escaneados con Tesseract: idiomas, preprocesado con ImageMagick/ffmpeg, salida TXT/TSV/JSON con coordenadas y verificación. Avisa si falta el idioma. Solo skills, sin red. / EN: Local proot recipe to extract text from images and scanned PDFs with Tesseract: languages, ImageMagick/ffmpeg preprocessing, TXT/TSV/JSON output with coordinates and verification. Warns when a language is missing. Skills only, no network.",
-      "icon": "icon.svg"
-    },
-    {
       "id": "shortform-content-toolkit",
       "name": "Shortform Content Toolkit",
       "path": "shortform-content-toolkit",
@@ -261,14 +262,6 @@
         "offline",
         "mcp"
       ]
-    },
-    {
-      "path": "pdf-toolkit",
-      "id": "pdf-toolkit",
-      "name": "PDF Toolkit",
-      "version": "1.0.0",
-      "description": "ES: Recetas offline en proot para dividir, unir, comprimir, rotar y extraer texto o imágenes de PDF con qpdf, poppler y ghostscript, verificando el número de páginas antes y después. Solo skills, sin red. / EN: Offline proot recipes to split, merge, compress, rotate and extract text or images from PDFs with qpdf, poppler and ghostscript, checking the page count before and after. Skills only, no network.",
-      "icon": "icon.svg"
     },
     {
       "path": "plugin-profiler-mcp",
@@ -356,14 +349,6 @@
       "name": "Theme Audit",
       "version": "1.0.0",
       "description": "Auditoría offline de contraste WCAG de temas de AntiGem: calcula el ratio de cada par texto/fondo (interfaz, código, editor y terminal), marca fallos AA/AAA y propone un theme_update concreto para el tema claro y el oscuro. Solo lectura. / Offline WCAG contrast audit for AntiGem themes: computes the ratio of every text/background pair (UI, code, editor and terminal), flags AA/AAA failures and proposes a concrete theme_update for the light and dark themes. Read-only.",
-      "icon": "icon.svg"
-    },
-    {
-      "path": "zip-archive-explorer",
-      "id": "zip-archive-explorer",
-      "name": "ZIP Archive Explorer",
-      "version": "1.0.0",
-      "description": "ES: Inspecciona ZIP, TAR y TAR.GZ locales sin extraerlos: lista rutas, tamaños y fechas, detecta path traversal, rutas absolutas, symlinks y cifrado, y propone comandos seguros de extracción con control de sobrescritura. Híbrido y offline. / EN: Inspect local ZIP, TAR and TAR.GZ archives without extracting: list paths, sizes and dates, detect traversal, absolute paths, symlinks and encryption, and propose safe extraction commands with overwrite control. Hybrid and offline.",
       "icon": "icon.svg"
     }
   ]
