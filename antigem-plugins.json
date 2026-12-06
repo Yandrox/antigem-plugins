@@ -122,6 +122,14 @@
       "icon": "icon.svg"
     },
     {
+      "path": "handoff-mcp",
+      "id": "handoff-mcp",
+      "name": "Handoff MCP",
+      "version": "1.0.0",
+      "description": "Empaqueta y migra sesiones/proyectos entre el teléfono y un servidor remoto (VPS) con comandos rsync/ssh seguros, manifiestos y tracking. / Package and migrate sessions/projects between phone and a remote server (VPS) with safe rsync/ssh commands, manifests and tracking.",
+      "icon": "icon.svg"
+    },
+    {
       "path": "image-metadata-scrubber",
       "id": "image-metadata-scrubber",
       "name": "Image Metadata Scrubber",

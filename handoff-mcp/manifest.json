@@ -1,0 +1,121 @@
+{
+  "manifest_version": 3,
+  "id": "handoff-mcp",
+  "name": "Handoff MCP",
+  "version": "1.0.0",
+  "description": "Empaqueta y migra sesiones/proyectos entre el teléfono y un servidor remoto (VPS) con comandos rsync/ssh seguros, manifiestos y tracking. / Package and migrate sessions/projects between phone and a remote server (VPS) with safe rsync/ssh commands, manifests and tracking.",
+  "permissions": [
+    "storage",
+    "antigemFiles"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "icon": "icon.svg",
+  "mcp_tools": [
+    {
+      "name": "ho_pack",
+      "description": "ES: Crea un manifiesto de handoff para un proyecto (archivos, excludes, checksum opcional) y genera comandos tar/rsync para empaquetarlo. No ejecuta comandos. EN: Creates a handoff manifest for a project (files, excludes, optional checksum) and generates tar/rsync commands to pack it. Does not run commands.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_path": {"type": "string", "description": "ES: Ruta del proyecto (~/ o /sdcard/). EN: Project path (~/ or /sdcard/)."},
+          "label": {"type": "string", "description": "ES: Etiqueta corta. EN: Short label."},
+          "include_env": {"type": "boolean", "description": "ES: Incluir variables de entorno sugeridas en el manifiesto (por defecto false). EN: Include suggested env vars in manifest (default false)."},
+          "env_keys": {"type": "array", "items": {"type": "string"}, "description": "ES: Nombres de variables de entorno a documentar (solo nombres, no valores). EN: Env var names to document (names only, no values)."},
+          "exclude": {"type": "array", "items": {"type": "string"}, "description": "ES: Patrones/paths extra a excluir. EN: Extra exclude patterns/paths."},
+          "output_dir": {"type": "string", "description": "ES: Carpeta destino para el paquete/manifiesto (~/ o /sdcard/). EN: Output folder for package/manifest (~/ or /sdcard/)."},
+          "dry_run": {"type": "boolean", "description": "ES: true = solo previsualizar (por defecto). EN: true = preview only (default)."},
+          "language": {"type": "string", "enum": ["es", "en", "both"], "description": "ES: Idioma. EN: Language."}
+        },
+        "required": ["project_path"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ho_send",
+      "description": "ES: Genera comando seguro rsync/scp para enviar un paquete o carpeta a un servidor remoto configurado. Registra la sesión. No ejecuta comandos. EN: Generates a safe rsync/scp command to send a package or folder to a configured remote server. Records the session. Does not run commands.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "session": {"type": "string", "description": "ES: ID de sesión de ho_pack (opcional). EN: ho_pack session ID (optional)."},
+          "local_path": {"type": "string", "description": "ES: Ruta local a enviar (si no hay sesión). EN: Local path to send (if no session)."},
+          "remote": {"type": "object", "description": "ES: Destino remoto. EN: Remote target.", "properties": {
+            "host": {"type": "string"},
+            "user": {"type": "string"},
+            "port": {"type": "integer"},
+            "path": {"type": "string"},
+            "key_path": {"type": "string"},
+            "name": {"type": "string"}
+          }, "additionalProperties": false},
+          "mode": {"type": "string", "enum": ["rsync", "scp"], "description": "ES: Modo (por defecto rsync). EN: Mode (default rsync)."},
+          "delete": {"type": "boolean", "description": "ES: Usar --delete en rsync (por defecto false). EN: Use rsync --delete (default false)."},
+          "dry_run": {"type": "boolean", "description": "ES: Añadir --dry-run (por defecto true). EN: Add --dry-run (default true)."},
+          "language": {"type": "string", "enum": ["es", "en", "both"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ho_receive",
+      "description": "ES: Genera comando seguro para traer un paquete/carpeta desde un servidor remoto y (opcional) restaurar con tar. No ejecuta comandos. EN: Generates a safe command to fetch a package/folder from a remote server and (optionally) restore with tar. Does not run commands.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "remote": {"type": "object", "description": "ES: Origen remoto. EN: Remote source.", "properties": {
+            "host": {"type": "string"},
+            "user": {"type": "string"},
+            "port": {"type": "integer"},
+            "path": {"type": "string"},
+            "key_path": {"type": "string"},
+            "name": {"type": "string"}
+          }, "additionalProperties": false},
+          "local_path": {"type": "string", "description": "ES: Carpeta local destino (~/ o /sdcard/). EN: Local destination folder (~/ or /sdcard/)."},
+          "mode": {"type": "string", "enum": ["rsync", "scp"], "description": "ES: Modo (por defecto rsync). EN: Mode (default rsync)."},
+          "unpack": {"type": "boolean", "description": "ES: Incluir comando tar para restaurar (por defecto false). EN: Include tar restore command (default false)."},
+          "dry_run": {"type": "boolean", "description": "ES: Añadir --dry-run (por defecto true). EN: Add --dry-run (default true)."},
+          "language": {"type": "string", "enum": ["es", "en", "both"]}
+        },
+        "required": ["remote", "local_path"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ho_list",
+      "description": "ES: Lista sesiones/manifiestos de handoff guardados localmente. EN: Lists locally stored handoff sessions/manifests.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "limit": {"type": "integer", "description": "ES: Máximo 1-100 (por defecto 20). EN: Max 1-100 (default 20)."},
+          "language": {"type": "string", "enum": ["es", "en", "both"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "ho_sync",
+      "description": "ES: Genera comandos rsync bidireccionales (push/pull) entre carpeta local y remota, con excludes seguros. No ejecuta comandos. EN: Generates bidirectional rsync commands (push/pull) between local and remote folder, with safe excludes. Does not run commands.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "local_path": {"type": "string", "description": "ES: Carpeta local. EN: Local folder."},
+          "remote": {"type": "object", "description": "ES: Destino remoto. EN: Remote target.", "properties": {
+            "host": {"type": "string"},
+            "user": {"type": "string"},
+            "port": {"type": "integer"},
+            "path": {"type": "string"},
+            "key_path": {"type": "string"},
+            "name": {"type": "string"}
+          }, "additionalProperties": false},
+          "direction": {"type": "string", "enum": ["push", "pull", "both"], "description": "ES: Dirección (por defecto both). EN: Direction (default both)."},
+          "exclude": {"type": "array", "items": {"type": "string"}, "description": "ES: Excludes extra. EN: Extra excludes."},
+          "delete": {"type": "boolean", "description": "ES: --delete (por defecto false). EN: --delete (default false)."},
+          "dry_run": {"type": "boolean", "description": "ES: --dry-run (por defecto true). EN: --dry-run (default true)."},
+          "language": {"type": "string", "enum": ["es", "en", "both"]}
+        },
+        "required": ["local_path", "remote"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
