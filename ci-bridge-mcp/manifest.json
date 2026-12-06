@@ -1,0 +1,83 @@
+{
+  "manifest_version": 3,
+  "id": "ci-bridge-mcp",
+  "name": "CI Bridge",
+  "version": "1.0.0",
+  "description": "Orquesta pipelines CI/CD (GitHub Actions/GitLab CI) generando comandos/API requests seguros, tracking y descarga de artefactos; sin ejecutar ni exponer tokens. / Orchestrates CI/CD pipelines (GitHub Actions/GitLab CI) by generating safe commands/API requests, tracking and artifact downloads; without executing or exposing tokens.",
+  "permissions": [
+    "storage",
+    "antigemFiles"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "icon": "icon.svg",
+  "mcp_tools": [
+    {
+      "name": "cb_trigger",
+      "description": "ES: Prepara un disparo de pipeline (GitHub Actions workflow_dispatch o GitLab trigger/pipeline) y genera comandos seguros (gh/curl). No ejecuta ni guarda tokens en claro. EN: Prepares a pipeline trigger (GitHub Actions workflow_dispatch or GitLab trigger/pipeline) and generates safe commands (gh/curl). Does not execute or store tokens in plain text.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {"type": "string", "enum": ["github", "gitlab"], "description": "ES: Proveedor. EN: Provider."},
+          "repo": {"type": "string", "description": "ES: Repo (owner/name) o ID/proyecto GitLab. EN: Repo (owner/name) or GitLab project ID/path."},
+          "workflow": {"type": "string", "description": "ES: Workflow file/name (GitHub) o ref de trigger (GitLab). EN: Workflow file/name (GitHub) or trigger ref (GitLab)."},
+          "ref": {"type": "string", "description": "ES: Rama/tag/SHA (por defecto main). EN: Branch/tag/SHA (default main)."},
+          "inputs": {"type": "object", "description": "ES: Inputs/variables del pipeline. EN: Pipeline inputs/variables."},
+          "token_env": {"type": "string", "description": "ES: Nombre de variable de entorno que contiene el token (por defecto GITHUB_TOKEN/GITLAB_TOKEN). EN: Env var name holding token (default GITHUB_TOKEN/GITLAB_TOKEN)."},
+          "label": {"type": "string", "description": "ES: Etiqueta corta. EN: Short label."},
+          "language": {"type": "string", "enum": ["es", "en", "both"]}
+        },
+        "required": ["provider", "repo", "workflow"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cb_status",
+      "description": "ES: Genera comando/API request para consultar estado de un pipeline/run (por ID/URL o registro guardado). No ejecuta. EN: Generates command/API request to check pipeline/run status (by ID/URL or saved record). Does not execute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {"type": "string", "description": "ES: ID de registro guardado. EN: Saved record ID."},
+          "provider": {"type": "string", "enum": ["github", "gitlab"]},
+          "repo": {"type": "string", "description": "ES: owner/name o proyecto. EN: owner/name or project."},
+          "run_id": {"type": "string", "description": "ES: ID de run/pipeline. EN: Run/pipeline ID."},
+          "token_env": {"type": "string", "description": "ES: Variable de entorno del token. EN: Token env var name."},
+          "language": {"type": "string", "enum": ["es", "en", "both"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cb_download",
+      "description": "ES: Genera comando seguro para descargar artefactos de un run/pipeline a una ruta local (~/ o /sdcard/). No ejecuta. EN: Generates a safe command to download run/pipeline artifacts to a local path (~/ or /sdcard/). Does not execute.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "record_id": {"type": "string", "description": "ES: ID de registro guardado. EN: Saved record ID."},
+          "provider": {"type": "string", "enum": ["github", "gitlab"]},
+          "repo": {"type": "string"},
+          "run_id": {"type": "string", "description": "ES: ID de run/pipeline. EN: Run/pipeline ID."},
+          "artifact_name": {"type": "string", "description": "ES: Nombre de artefacto (opcional). EN: Artifact name (optional)."},
+          "output_dir": {"type": "string", "description": "ES: Carpeta local destino (~/ o /sdcard/). EN: Local destination folder."},
+          "token_env": {"type": "string"},
+          "language": {"type": "string", "enum": ["es", "en", "both"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "cb_list",
+      "description": "ES: Lista pipelines/runs registrados localmente (sin tokens). EN: Lists locally tracked pipelines/runs (no tokens).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {"type": "string", "enum": ["github", "gitlab", "all"], "description": "ES: Filtro proveedor. EN: Provider filter."},
+          "limit": {"type": "integer", "description": "ES: Máximo 1-100 (por defecto 20). EN: Max 1-100 (default 20)."},
+          "language": {"type": "string", "enum": ["es", "en", "both"]}
+        },
+        "additionalProperties": false
+      }
+    }
+  ]
+}

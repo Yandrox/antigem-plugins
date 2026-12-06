@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="CI Bridge">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#bg)"/>
+  <rect x="18" y="46" width="28" height="36" rx="8" fill="#a5b4fc"/>
+  <rect x="82" y="46" width="28" height="36" rx="8" fill="#a5b4fc"/>
+  <path d="M46 64h36" stroke="#93c5fd" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="64" cy="64" r="12" fill="#0f172a" stroke="#34d399" stroke-width="4"/>
+  <path d="M59 64l3 3 7-8" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 38v8M100 38v8M28 82v8M100 82v8" stroke="#818cf8" stroke-width="3" stroke-linecap="round"/>
+</svg>

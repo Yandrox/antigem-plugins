@@ -66,6 +66,14 @@
       "icon": "icon.svg"
     },
     {
+      "path": "ci-bridge-mcp",
+      "id": "ci-bridge-mcp",
+      "name": "CI Bridge",
+      "version": "1.0.0",
+      "description": "Orquesta pipelines CI/CD (GitHub Actions/GitLab CI) generando comandos/API requests seguros, tracking y descarga de artefactos; sin ejecutar ni exponer tokens. / Orchestrates CI/CD pipelines (GitHub Actions/GitLab CI) by generating safe commands/API requests, tracking and artifact downloads; without executing or exposing tokens.",
+      "icon": "icon.svg"
+    },
+    {
       "path": "code-review-offline",
       "id": "code-review-offline",
       "name": "Code Review Offline",
