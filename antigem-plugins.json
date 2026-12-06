@@ -127,20 +127,20 @@
       "icon": "icon.svg"
     },
     {
-      "path": "git-conflict-mediator",
-      "id": "git-conflict-mediator",
-      "name": "Git Conflict Mediator",
-      "version": "1.0.0",
-      "description": "ES: Mediador de conflictos de merge: clasifica el conflicto por tipo de archivo (código, JSON/YAML, Markdown, lockfiles), explica cada sección y propone una estrategia con pasos y verificación. Nunca decide automáticamente ni hace push. Solo skills, sin red. / EN: Merge conflict mediator: classifies the conflict by file type (code, JSON/YAML, Markdown, lockfiles), explains every section and proposes a strategy with steps and verification. Never decides automatically and never pushes. Skills only, no network.",
-      "icon": "icon.svg"
-    },
-    {
-      "path": "git-hygiene",
-      "id": "git-hygiene",
-      "name": "Git Hygiene",
-      "version": "1.0.0",
-      "description": "Conventional Commits con scopes del repo, decisión de patch/minor/major, checklist de merge (tests, versión en dos sitios, índice actualizado) y detección de commits que mezclan responsabilidades, con generación de CHANGELOG.md desde git log. Solo skills, sin red. / Conventional Commits with repo scopes, patch/minor/major decision, merge checklist (tests, version in two places, index updated) and detection of mixed-responsibility commits, with CHANGELOG.md generation from git log. Skills only, no network.",
-      "icon": "icon.svg"
+      "id": "git-toolkit",
+      "name": "Git Toolkit",
+      "path": "git-toolkit",
+      "description": "ES: Kit Git offline unificado: Conventional Commits, bump semver, checklist de merge, changelog desde git log y mediación de conflictos. Solo skills. / EN: Unified offline Git toolkit: Conventional Commits, semver bump, merge checklist, changelog from git log, and conflict mediation. Skills only.",
+      "tags": [
+        "git",
+        "commits",
+        "changelog",
+        "merge",
+        "conflicts",
+        "semver",
+        "offline",
+        "skills"
+      ]
     },
     {
       "path": "handoff-mcp",

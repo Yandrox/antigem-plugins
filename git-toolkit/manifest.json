@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "id": "git-toolkit",
+  "name": "Git Toolkit",
+  "version": "1.0.0",
+  "description": "ES: Kit Git offline unificado: Conventional Commits con scopes del repo, decisión patch/minor/major, checklist de merge (tests, versión en dos sitios, índice actualizado), generación de CHANGELOG.md desde git log y mediación de conflictos (código/JSON/YAML/Markdown/lockfiles) con pasos y verificación. Nunca hace push ni decide automáticamente. Solo skills, sin red. / EN: Unified offline Git toolkit: Conventional Commits with repo scopes, patch/minor/major decision, merge checklist (tests, version in two places, index updated), CHANGELOG.md generation from git log, and conflict mediation (code/JSON/YAML/Markdown/lockfiles) with steps and verification. Never pushes or decides automatically. Skills only, no network.",
+  "icon": "icon.svg"
+}

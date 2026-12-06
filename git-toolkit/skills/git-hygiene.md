@@ -3,6 +3,8 @@ name: Higiene de Git / Git hygiene
 description: ES: Commits Conventional con scopes del repo, decisión de patch/minor/major, detección de commits que mezclan responsabilidades y checklist de merge antes de publicar (tests, versión en el manifest y en el índice, README generado, índice Validado). Usa el terminal local y git log, sin red. Úsala antes de git commit o git push y cuando pidas un changelog. EN: Conventional Commits with repo scopes, patch/minor/major decision, detection of mixed-responsibility commits and a pre-publish merge checklist (tests, version in manifest and index, generated README, validated index). Uses the local terminal and git log, no network. Use it before git commit or git push and when a changelog is requested.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `git-toolkit` (Git Toolkit). / This skill is now part of the unified `git-toolkit` plugin (Git Toolkit).
+
 # Higiene de Git / Git hygiene
 
 ## ES

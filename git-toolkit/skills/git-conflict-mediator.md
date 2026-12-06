@@ -3,6 +3,8 @@ name: Mediador de conflictos de Git / Git conflict mediator
 description: ES: Clasifica conflictos de merge por tipo de archivo (código, JSON/YAML, Markdown, lockfiles), explica cada sección y propone una estrategia con pasos y verificación; nunca decide automáticamente ni hace push. Usa git local, sin red. EN: Classifies merge conflicts by file type (code, JSON/YAML, Markdown, lockfiles), explains every section and proposes a strategy with steps and verification; never decides automatically and never pushes. Uses local git, no network.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `git-toolkit` (Git Toolkit). / This skill is now part of the unified `git-toolkit` plugin (Git Toolkit).
+
 # Mediador de conflictos de Git / Git conflict mediator
 
 ## ES

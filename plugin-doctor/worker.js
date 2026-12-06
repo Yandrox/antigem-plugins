@@ -960,9 +960,12 @@ const UNIFICATION_GROUPS = [
     id: 'git-tools',
     labelEs: 'Git / higiene / conflictos',
     labelEn: 'Git / hygiene / conflicts',
-    match: (m) => /git/.test(m.id) || /git/.test((m.name||'').toLowerCase()),
-    suggestEs: 'Evaluar unificación en un plugin git-toolkit (higiene + conflictos) preservando tools.',
-    suggestEn: 'Consider unifying into a git-toolkit plugin (hygiene + conflicts) preserving tools.'
+    match: (m) => {
+      const id = (m.id||'').toLowerCase();
+      return id !== 'git-toolkit' && (/git-hygiene|git-conflict|git-merge|git-release/.test(id) || (/(^|\b)git\b/.test((m.name||'').toLowerCase()) && /hygiene|conflict|commit|changelog|merge/.test(`${id} ${(m.name||'').toLowerCase()}`)));
+    },
+    suggestEs: 'Evaluar unificación en un plugin git-toolkit (higiene + conflictos) preservando tools/skills.',
+    suggestEn: 'Consider unifying into a git-toolkit plugin (hygiene + conflicts) preserving tools/skills.'
   },
   {
     id: 'storage-config',
