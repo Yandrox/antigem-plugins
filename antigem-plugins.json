@@ -290,6 +290,14 @@
       "icon": "icon.svg"
     },
     {
+      "path": "resource-governor-mcp",
+      "id": "resource-governor-mcp",
+      "name": "Resource Governor",
+      "version": "1.1.0",
+      "description": "Monitoriza CPU, memoria y batería y gestiona límites/políticas para procesos lanzados por el agente; muestrea CPU% por delta y genera comandos seguros (nice/cpulimit/kill). / Monitor CPU, memory and battery and manage limits/policies for agent-launched processes; samples CPU% by delta and produces safe commands (nice/cpulimit/kill).",
+      "icon": "icon.svg"
+    },
+    {
       "path": "screenshot-annotator",
       "id": "screenshot-annotator",
       "name": "Screenshot Annotator",

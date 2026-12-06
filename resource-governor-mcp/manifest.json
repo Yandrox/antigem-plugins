@@ -1,0 +1,236 @@
+{
+  "manifest_version": 3,
+  "id": "resource-governor-mcp",
+  "name": "Resource Governor",
+  "version": "1.1.0",
+  "description": "Monitoriza CPU, memoria y batería y gestiona límites/políticas para procesos lanzados por el agente; muestrea CPU% por delta y genera comandos seguros (nice/cpulimit/kill). / Monitor CPU, memory and battery and manage limits/policies for agent-launched processes; samples CPU% by delta and produces safe commands (nice/cpulimit/kill).",
+  "permissions": [
+    "storage",
+    "antigemFiles"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "icon": "icon.svg",
+  "mcp_tools": [
+    {
+      "name": "rg_status",
+      "description": "ES: Devuelve estado de recursos (carga, memoria, batería si disponible) y procesos por PID/patrón. Muestrea CPU% por delta (dos lecturas de /proc) y guarda snapshot en historial. EN: Returns resource status (load, memory, battery when available) and processes by PID/pattern. Samples CPU% by delta (two /proc reads) and stores snapshot in history.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "ES: PIDs a inspeccionar. EN: PIDs to inspect."
+          },
+          "pattern": {
+            "type": "string",
+            "description": "ES: Subcadena para filtrar cmdline/nombre de procesos (solo sobre PIDs indicados o procesos registrados). EN: Substring to filter process cmdline/name (only over given PIDs or tracked processes)."
+          },
+          "include_limits": {
+            "type": "boolean",
+            "description": "ES: Incluir límites activos (por defecto true). EN: Include active limits (default true)."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "es",
+              "en",
+              "both"
+            ],
+            "description": "ES: Idioma del resumen (por defecto both). EN: Summary language (default both)."
+          },
+          "sample_cpu": {
+            "type": "boolean",
+            "description": "ES: Medir CPU% por delta entre dos lecturas (por defecto true). EN: Measure CPU% by delta between two reads (default true)."
+          },
+          "sample_ms": {
+            "type": "integer",
+            "description": "ES: Ventana de muestreo en ms, 100-5000 (por defecto 1000). EN: Sampling window in ms, 100-5000 (default 1000)."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "rg_set_limit",
+      "description": "ES: Registra un límite/política para un PID o patrón de comando (CPU %, RSS MB, acción y nice). No ejecuta cambios por sí mismo: devuelve los comandos seguros a aplicar y guarda la política. EN: Registers a limit/policy for a PID or command pattern (CPU %, RSS MB, action and nice). It does not apply changes by itself: returns safe commands to apply and stores the policy.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pid": {
+            "type": "integer",
+            "description": "ES: PID objetivo. EN: Target PID."
+          },
+          "pattern": {
+            "type": "string",
+            "description": "ES: Patrón/comando a identificar (se usa cuando no hay PID fijo). EN: Pattern/command to identify (used when there is no fixed PID)."
+          },
+          "max_cpu_pct": {
+            "type": "number",
+            "description": "ES: Límite de CPU % del total (0-100 = todo el sistema; opcional). EN: CPU limit as % of total (0-100 = whole system; optional)."
+          },
+          "max_rss_mb": {
+            "type": "number",
+            "description": "ES: Límite de memoria RSS en MiB (opcional). EN: RSS memory limit in MiB (optional)."
+          },
+          "nice": {
+            "type": "integer",
+            "description": "ES: Valor nice sugerido (-20 a 19, por defecto 10). EN: Suggested nice value (-20 to 19, default 10)."
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "warn",
+              "pause",
+              "resume",
+              "kill"
+            ],
+            "description": "ES: Acción al superar el límite (por defecto warn). EN: Action when limit is exceeded (default warn)."
+          },
+          "label": {
+            "type": "string",
+            "description": "ES: Etiqueta corta para identificar la política. EN: Short label to identify the policy."
+          },
+          "enabled": {
+            "type": "boolean",
+            "description": "ES: true = activa (por defecto true). EN: true = enabled (default true)."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "es",
+              "en",
+              "both"
+            ],
+            "description": "ES: Idioma del resumen (por defecto both). EN: Summary language (default both)."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "rg_get_limits",
+      "description": "ES: Lista los límites/políticas registrados, con opción de filtrar por PID, patrón o solo activos. EN: Lists registered limits/policies, with optional filtering by PID, pattern or enabled only.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pid": {
+            "type": "integer",
+            "description": "ES: Filtrar por PID. EN: Filter by PID."
+          },
+          "pattern": {
+            "type": "string",
+            "description": "ES: Filtrar por subcadena de patrón/etiqueta. EN: Filter by pattern/label substring."
+          },
+          "enabled_only": {
+            "type": "boolean",
+            "description": "ES: Solo políticas activas (por defecto false). EN: Only enabled policies (default false)."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "ES: Máximo de resultados, 1-200 (por defecto 50). EN: Maximum results, 1-200 (default 50)."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "es",
+              "en",
+              "both"
+            ],
+            "description": "ES: Idioma del resumen (por defecto both). EN: Summary language (default both)."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "rg_kill",
+      "description": "ES: Genera y registra una acción de terminación/pausa/reanudación para un PID. No ejecuta la señal directamente: devuelve el comando seguro; usa confirm:true solo cuando el usuario haya autorizado actuar sobre ese PID. EN: Generates and records a terminate/pause/resume action for a PID. It does not send the signal directly: returns the safe command; use confirm:true only when the user authorized acting on that PID.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pid": {
+            "type": "integer",
+            "description": "ES: PID objetivo. EN: Target PID."
+          },
+          "signal": {
+            "type": "string",
+            "enum": [
+              "TERM",
+              "KILL",
+              "STOP",
+              "CONT"
+            ],
+            "description": "ES: Señal (por defecto TERM). STOP=pausar, CONT=reanudar. EN: Signal (default TERM). STOP=pause, CONT=resume."
+          },
+          "reason": {
+            "type": "string",
+            "description": "ES: Motivo (se guarda en historial). EN: Reason (stored in history)."
+          },
+          "confirm": {
+            "type": "boolean",
+            "description": "ES: Confirma que el usuario autorizó la acción (por defecto false). EN: Confirms the user authorized the action (default false)."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "es",
+              "en",
+              "both"
+            ],
+            "description": "ES: Idioma del resumen (por defecto both). EN: Summary language (default both)."
+          }
+        },
+        "required": [
+          "pid"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "rg_history",
+      "description": "ES: Devuelve el historial de snapshots y acciones (límites, evaluaciones, kills) para auditoría. EN: Returns history of snapshots and actions (limits, evaluations, kills) for auditing.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "all",
+              "snapshot",
+              "limit",
+              "action"
+            ],
+            "description": "ES: Tipo de entrada (por defecto all). EN: Entry kind (default all)."
+          },
+          "pid": {
+            "type": "integer",
+            "description": "ES: Filtrar por PID. EN: Filter by PID."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "ES: Máximo de entradas, 1-200 (por defecto 30). EN: Maximum entries, 1-200 (default 30)."
+          },
+          "clear": {
+            "type": "boolean",
+            "description": "ES: true = borrar historial antes de devolver (por defecto false). EN: true = clear history before returning (default false)."
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "es",
+              "en",
+              "both"
+            ],
+            "description": "ES: Idioma del resumen (por defecto both). EN: Summary language (default both)."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ]
+}
