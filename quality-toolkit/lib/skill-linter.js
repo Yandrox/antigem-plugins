@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // Skill Linter — solo lectura. Nunca escribe, nunca llama a la red.
@@ -606,14 +607,6 @@ function renderMarkdown(result) {
   return `${lines.join('\n')}\n`;
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    if (message.tool === 'lint_skills') return await lintSkills(message.args || {});
-    throw new Error(`Unknown tool: ${message.tool}`);
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: errorText(error)}]
-  }));
-  return true;
-});
+const tools = { lint_skills: (args) => lintSkills(args) };
+globalThis.__qualityToolkitHandlers = Object.assign(globalThis.__qualityToolkitHandlers || {}, tools);
+})();

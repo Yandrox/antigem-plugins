@@ -3,6 +3,8 @@ name: Diseñar esquemas MCP / Design MCP schemas
 description: ES: Diseña o revisa las tools de un manifest.json de plugin AntiGem: nombres, descripciones bilingües, tipos, rangos, exclusión mutua, defaults seguros, ejemplos de llamada y tabla de errores. Úsala antes de escribir la tool. EN: Design or review the tools in an AntiGem plugin manifest.json: names, bilingual descriptions, types, ranges, mutual exclusion, safe defaults, call examples and an error table. Use it before writing the tool.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `quality-toolkit` (Quality Toolkit). / This skill is now part of the unified `quality-toolkit` plugin (Quality Toolkit).
+
 # Diseñar esquemas MCP / Design MCP schemas
 
 ## ES

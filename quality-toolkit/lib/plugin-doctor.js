@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // Plugin Doctor - validación offline de repositorios de plugins de AntiGem.
@@ -982,9 +983,12 @@ const UNIFICATION_GROUPS = [
     id: 'plugin-validation',
     labelEs: 'Validación de plugins/MCP',
     labelEn: 'Plugin/MCP validation',
-    match: (m) => /plugin-doctor|plugin-upgrade-advisor|mcp-health-check|skill-linter|mcp-schema-designer/.test(m.id),
-    suggestEs: 'Evaluar pack/unificación parcial: mantener IDs si hay installs existentes, o fusionar con compatibilidad documentada.',
-    suggestEn: 'Consider pack/partial unification: keep IDs if installs exist, or merge with documented compatibility.'
+    match: (m) => {
+      const id=(m.id||'').toLowerCase();
+      return id !== 'quality-toolkit' && /plugin-doctor|plugin-upgrade-advisor|mcp-health-check|skill-linter|mcp-schema-designer/.test(id);
+    },
+    suggestEs: 'Evaluar unificación (ej. quality-toolkit) manteniendo tools/skills y documentando compatibilidad de IDs.',
+    suggestEn: 'Consider unification (e.g. quality-toolkit) keeping tools/skills and documenting ID compatibility.'
   }
 ];
 
@@ -1202,18 +1206,11 @@ async function doctorGenerateReadme(args) {
   };
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    const args = message.args || {};
-    if (message.tool === 'doctor_validate') return await doctorValidate(args);
-    if (message.tool === 'doctor_fix_index') return await doctorFixIndex(args);
-    if (message.tool === 'doctor_generate_readme') return await doctorGenerateReadme(args);
-    if (message.tool === 'doctor_unification_report') return await doctorUnificationReport(args);
-    throw new Error(`Unknown tool: ${message.tool}`);
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: error && error.message ? error.message : String(error)}]
-  }));
-  return true;
-});
+const tools = {
+  doctor_validate: (args) => doctorValidate(args),
+  doctor_fix_index: (args) => doctorFixIndex(args),
+  doctor_generate_readme: (args) => doctorGenerateReadme(args),
+  doctor_unification_report: (args) => doctorUnificationReport(args)
+};
+globalThis.__qualityToolkitHandlers = Object.assign(globalThis.__qualityToolkitHandlers || {}, tools);
+})();

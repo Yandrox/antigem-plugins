@@ -31,26 +31,21 @@ In AntiGem: **Settings → Custom AntiGem Plugins → Repositories** and add `Ya
 | [JSON Schema From Samples](./json-schema-from-samples/) | `json-schema-from-samples` | 1.0.0 | Infer a Draft 2020-12 JSON Schema from local JSON samples: types, required vs optional fields, enums, formats and type conflicts, with bilingual title/description; samples can be verified against the schema. Hybrid, offline. |
 | [License Audit](./license-audit/) | `license-audit` | 1.0.0 | Offline license audit before publishing: scans local folders, reads package.json, LICENSE files and headers, flags copyleft incompatible with MIT, missing licences and unattributed snippets, and generates THIRD_PARTY_NOTICES.md. |
 | [Markdown Link Checker](./markdown-link-checker/) | `markdown-link-checker` | 1.0.0 | Scans local Markdown files and reports broken relative links, images and anchors, wrong casing and missing targets, with path and line. Hybrid, offline and no network. |
-| [MCP Health Check](./mcp-health-check/) | `mcp-health-check` | 1.0.0 | Offline health check for the AntiGem MCP ecosystem: inventory of installed plugins and drafts, tool and skill counts, duplicate names, missing workers, version drift, storage size and observations about declined or slow servers. Read-only. |
-| [MCP Schema Designer](./mcp-schema-designer/) | `mcp-schema-designer` | 1.0.0 | Skill to design and review MCP tool schemas: consistent names, bilingual descriptions, types and ranges, mutual exclusion, safe defaults, examples and error table. It complements plugin-doctor, which validates the result. |
 | [MiniApp Preflight](./miniapp-preflight/) | `miniapp-preflight` | 1.0.0 | Bilingual preflight checklist before signing or installing mini apps: manifest, permissions, AntiGem.*, bundle, console, screenshot and key; ✅/⚠️/❌ report. Skills only, offline. |
 | [MiniApp Test Runner](./miniapp-test-runner/) | `miniapp-test-runner` | 1.1.4 | Record, replay, compare and report mini app tests without external services. |
 | [Notes Bridge](./notes-bridge/) | `notes-bridge` | 1.0.0 | Export and import notes_mcp notes and to-dos to local Markdown with frontmatter, full-text search and deduplication; prepares a plan to apply with notes_update. Hybrid and offline. |
 | [OCR Offline Recipe](./ocr-offline-recipe/) | `ocr-offline-recipe` | 1.0.0 | Local proot recipe to extract text from images and scanned PDFs with Tesseract: languages, ImageMagick/ffmpeg preprocessing, TXT/TSV/JSON output with coordinates and verification. Warns when a language is missing. Skills only, no network. |
 | [Offline Subs](./offline-subs/) | `offline-subs` | 1.0.1 | Generate SRT/VTT from scripts, align subtitles to real video duration and create ready styles for Shorts, Reels and YouTube, offline. |
 | [PDF Toolkit](./pdf-toolkit/) | `pdf-toolkit` | 1.0.0 | Offline proot recipes to split, merge, compress, rotate and extract text or images from PDFs with qpdf, poppler and ghostscript, checking the page count before and after. Skills only, no network. |
-| [Plugin Doctor](./plugin-doctor/) | `plugin-doctor` | 1.4.0 | Validate and repair AntiGem plugin repositories; generates an English root README plus a Spanish copy in docs/, each with a single table and local SVG badges. |
-| [Plugin Upgrade Advisor](./plugin-upgrade-advisor/) | `plugin-upgrade-advisor` | 1.0.0 | Compare the local inventory with the repo index, read changelogs from git log, classifies version-bump risk and proposes a safe upgrade order. Skills only, offline. |
 | [Prompt Regression](./prompt-regression/) | `prompt-regression` | 1.0.2 | Detect skill drift by storing input→output cases with assertions for format, language, tool choice and length. |
 | [REA Playbook](./rea-playbook/) | `rea-playbook` | 1.0.1 | Decision tree for using REA well: which tool to pick per artifact, typical arguments and how to read results, summary first and detail afterwards. It does not duplicate REA. |
 | [Refactor Playbook](./refactor-playbook/) | `refactor-playbook` | 1.0.0 | Playbook for safe atomic refactorings: extract function, rename, inline, simplify conditionals and introduce constants, with steps, risks and verification through tests or local search. Skills only, offline. |
+| [Quality Toolkit](./quality-toolkit/) | `quality-toolkit` | 1.0.0 | Unified offline quality toolkit: validate/repair plugin repos (manifest/skills/index/READMEs/badges), report overlap/unification suggestions (report-only), lint skills, diagnose local MCP health, and includes plugin-upgrade/mcp-schema design guides. Merges plugin-doctor, plugin-upgrade-advisor, mcp-health-check, skill-linter, mcp-schema-designer. |
 | [Regex Workbench](./regex-workbench/) | `regex-workbench` | 1.0.0 | Test and explain regular expressions with Spanish and Unicode offline: tokens, test cases, false positives, backtracking risk and JS/PCRE/POSIX conversions. |
 | [Secret Scanner](./secret-scanner/) | `secret-scanner` | 1.0.0 | Offline secret scanner before publishing: detects OpenAI, Google, GitHub, AWS keys, JWTs, tokens and plaintext passwords, skips lockfiles and examples, and reports file:line, confidence, .gitignore entries and rotation steps. Never modifies files. |
 | [Session Handoff](./session-handoff/) | `session-handoff` | 1.0.0 | Generates a compact, portable Markdown block to continue a session in another agent (OpenCode, Jarvis, Claude Code, Codex): objective, decisions, completed work, blockers, repo state, relevant paths, open items and next step. Offline, no actions, no secrets. |
-| [Skill Linter](./skill-linter/) | `skill-linter` | 1.0.0 | Offline content linter for AntiGem skills: validates frontmatter, requires ES/EN sections, checks detail-file references and links, measures length and flags possible injected instructions. Complements plugin-doctor, which checks structure. Read-only. |
 | [Snippet Forge](./snippet-forge/) | `snippet-forge` | 1.0.0 | Offline snippet library with {{name:default}} variables, language tags, search and deterministic rendering; exports to Markdown. Hybrid and offline. |
 | [SQL Sandbox](./sql-sandbox/) | `sql-sandbox` | 1.0.0 | Local recipe for SQLite databases: read-only opening, `EXPLAIN QUERY PLAN`, integrity checks, transactions with rollback and CSV/JSON export, with a backup and checks before writing. Skills only, offline. |
-| [Storage Cleaner](./storage-cleaner/) | `storage-cleaner` | 1.1.1 | Scan duplicates, large files and project leftovers; generate a plan and report without deleting anything. |
 | [Task Scheduler Guide](./task-scheduler-guide/) | `task-scheduler-guide` | 1.0.0 | Offline guide to schedule tasks on Android: compares cron in proot, Termux:Tasker, WorkManager and AlarmManager with Doze/battery/reboot limits, activation steps and a real test. Skills only, no network. |
 | [Test Fixture Forge](./test-fixture-forge/) | `test-fixture-forge` | 1.0.0 | Deterministic test data from a seed: JSON, CSV or SQL with types, ranges, relations and edge cases; stores the seed and SHA-256 fingerprint in a recipe to regenerate and verify the exact fixture. Hybrid, offline. |
 | [Theme Audit](./theme-audit/) | `theme-audit` | 1.0.0 | Offline WCAG contrast audit for AntiGem themes: computes the ratio of every text/background pair (UI, code, editor and terminal), flags AA/AAA failures and proposes a concrete theme_update for the light and dark themes. Read-only. |
@@ -63,11 +58,16 @@ In AntiGem: **Settings → Custom AntiGem Plugins → Repositories** and add `Ya
 | [Plugin Profiler](./plugin-profiler-mcp/) | `plugin-profiler-mcp` | 1.0.0 | Audits AntiGem plugins (permissions, network, sensitive paths, dangerous APIs) and profiles footprint/CPU by sampling; generates a Markdown report. |
 | [Resource Governor](./resource-governor-mcp/) | `resource-governor-mcp` | 1.1.0 | Monitor CPU, memory and battery and manage limits/policies for agent-launched processes; samples CPU% by delta and produces safe commands (nice/cpulimit/kill). |
 
-## Maintenance with Plugin Doctor
+## Maintenance with Quality Toolkit
+
+Use `quality-toolkit` (unified replacement for plugin-doctor / skill-linter / mcp-health-check / mcp-schema-designer / plugin-upgrade-advisor):
 
 - `doctor_validate`: check manifests, skills, index, links and size limits.
-- `doctor_fix_index`: rebuild `antigem-plugins.json` from every `manifest.json`.
+- `doctor_fix_index`: rebuild `antigem-plugins.json` from every `manifest.json` (dry-run by default).
 - `doctor_generate_readme`: generate the English root README and a Spanish copy in `docs/`, each with a single table and local badges.
+- `doctor_unification_report`: report overlap/unification suggestions (report-only, no merge/delete).
+- `lint_skills`: lint skill frontmatter/structure/links.
+- `mcp_health`: diagnose local MCP ecosystem health (local files/observations only).
 
 ## Per-plugin limits
 

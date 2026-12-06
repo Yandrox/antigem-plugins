@@ -30,26 +30,21 @@ En AntiGem: **Ajustes → Custom AntiGem Plugins → Repositories** y añade `Ya
 | [JSON Schema From Samples](../json-schema-from-samples/) | `json-schema-from-samples` | 1.0.0 | Infiere un JSON Schema Draft 2020-12 de muestras JSON locales: tipos, obligatorios frente a opcionales, enums, formatos y conflictos de tipo, con título y descripción bilingües; permite verificar las muestras. Híbrido, sin red. |
 | [License Audit](../license-audit/) | `license-audit` | 1.0.0 | Auditoría offline de licencias antes de publicar: recorre carpetas locales, lee package.json, LICENSE y cabeceras, detecta copyleft incompatible con MIT, licencias ausentes y snippets sin atribución, y genera THIRD_PARTY_NOTICES.md. |
 | [Markdown Link Checker](../markdown-link-checker/) | `markdown-link-checker` | 1.0.0 | Recorre archivos Markdown locales y avisa de enlaces relativos, imágenes y anclas rotas, mayúsculas incorrectas y destinos inexistentes, con ruta y línea. Híbrido, offline y sin red. |
-| [MCP Health Check](../mcp-health-check/) | `mcp-health-check` | 1.0.0 | Diagnóstico offline de la salud del ecosistema MCP de AntiGem: inventario de plugins instalados y borradores, conteo de tools y skills, duplicados, workers ausentes, deriva de versiones, tamaño de storage y observaciones de servidores declinados o lentos. Solo lectura. |
-| [MCP Schema Designer](../mcp-schema-designer/) | `mcp-schema-designer` | 1.0.0 | Skill para diseñar y revisar esquemas de tools MCP: nombres coherentes, descripciones bilingües, tipos y rangos, exclusión mutua, defaults seguros, ejemplos y tabla de errores. Complementa a plugin-doctor, que valida el resultado. |
 | [MiniApp Preflight](../miniapp-preflight/) | `miniapp-preflight` | 1.0.0 | Checklist bilingüe antes de firmar o instalar mini apps: manifest, permisos, AntiGem.*, bundle, consola, captura y clave; informe ✅/⚠️/❌. Solo skills, offline. |
 | [MiniApp Test Runner](../miniapp-test-runner/) | `miniapp-test-runner` | 1.1.4 | Graba, repite, compara e informa pruebas de mini apps sin servicios externos. |
 | [Notes Bridge](../notes-bridge/) | `notes-bridge` | 1.0.0 | Exporta e importa notas y listas de notes_mcp a Markdown local con frontmatter, búsqueda full-text y deduplicación; prepara un plan para aplicar con notes_update. Híbrido y offline. |
 | [OCR Offline Recipe](../ocr-offline-recipe/) | `ocr-offline-recipe` | 1.0.0 | Receta local en proot para extraer texto de imágenes y PDFs escaneados con Tesseract: idiomas, preprocesado con ImageMagick/ffmpeg, salida TXT/TSV/JSON con coordenadas y verificación. Avisa si falta el idioma. Solo skills, sin red. |
 | [Offline Subs](../offline-subs/) | `offline-subs` | 1.0.1 | Genera SRT/VTT desde guiones, alinea subtítulos con la duración real del vídeo y crea estilos listos para Shorts, Reels y YouTube, sin red. |
 | [PDF Toolkit](../pdf-toolkit/) | `pdf-toolkit` | 1.0.0 | Recetas offline en proot para dividir, unir, comprimir, rotar y extraer texto o imágenes de PDF con qpdf, poppler y ghostscript, verificando el número de páginas antes y después. Solo skills, sin red. |
-| [Plugin Doctor](../plugin-doctor/) | `plugin-doctor` | 1.4.0 | Valida y repara repositorios de plugins de AntiGem; genera READMEs EN/ES y badges, y reporta solapamientos/sugerencias de unificación (solo reporte, sin fusionar/borrar). |
-| [Plugin Upgrade Advisor](../plugin-upgrade-advisor/) | `plugin-upgrade-advisor` | 1.0.0 | Compara el inventario local con el índice del repo, lee changelogs del git log, clasifica el riesgo de cada salto de versión y propone un orden seguro de actualización. Solo skills, offline. |
 | [Prompt Regression](../prompt-regression/) | `prompt-regression` | 1.0.2 | Detecta deriva en las skills guardando casos entrada→salida con aserciones de formato, idioma, herramienta y longitud. |
 | [REA Playbook](../rea-playbook/) | `rea-playbook` | 1.0.1 | Árbol de decisión para usar REA bien: qué herramienta elegir según el artefacto, argumentos típicos y cómo leer el resultado, con resumen primero y detalle después. No duplica REA |
 | [Refactor Playbook](../refactor-playbook/) | `refactor-playbook` | 1.0.0 | Libro de jugadas para refactorings seguros y atómicos: extraer función, renombrar, inlinear, simplificar condicionales e introducir constantes, con pasos, riesgos y verificación con tests o búsqueda local. Solo skills, sin red. |
+| [Quality Toolkit](../quality-toolkit/) | `quality-toolkit` | 1.0.0 | Kit offline unificado de calidad: valida/repara repos de plugins (manifest/skills/índice/READMEs/badges), reporta solapamientos/sugerencias de unificación (solo reporte), lint de skills, diagnóstico de salud MCP local e incluye guías de upgrade/diseño de schemas MCP. Unifica plugin-doctor, plugin-upgrade-advisor, mcp-health-check, skill-linter y mcp-schema-designer. |
 | [Regex Workbench](../regex-workbench/) | `regex-workbench` | 1.0.0 | Prueba y explica expresiones regulares con español y Unicode sin salir de la app: tokens, casos de prueba, falsos positivos, riesgo de backtracking y conversiones JS/PCRE/POSIX. |
 | [Secret Scanner](../secret-scanner/) | `secret-scanner` | 1.0.0 | Escáner offline de secretos antes de publicar: detecta claves OpenAI, Google, GitHub, AWS, JWTs, tokens y contraseñas en claro, ignora lockfiles y ejemplos, y emite un informe con ruta:línea, confianza, entradas de .gitignore y pasos de rotación. Nunca modifica archivos. |
 | [Session Handoff](../session-handoff/) | `session-handoff` | 1.0.0 | Genera un bloque Markdown portable y conciso para continuar una sesión en otro agente (OpenCode, Jarvis, Claude Code, Codex): objetivo, decisiones, trabajo completado, bloqueos, estado del repo, rutas relevantes, pendientes y siguiente paso. Offline, sin ejecutar acciones ni exponer secretos. |
-| [Skill Linter](../skill-linter/) | `skill-linter` | 1.0.0 | Linter offline de contenido de skills de AntiGem: valida frontmatter, exige secciones ES/EN, comprueba referencias a archivos de detalle y enlaces, mide longitud y avisa de posibles instrucciones inyectadas. Complementa a plugin-doctor, que revisa la estructura. Solo lectura. |
 | [Snippet Forge](../snippet-forge/) | `snippet-forge` | 1.0.0 | Biblioteca offline de snippets con variables {{nombre:valor}}, etiquetas por lenguaje, búsqueda y renderizado determinista; exporta a Markdown. Híbrido y sin red. |
 | [SQL Sandbox](../sql-sandbox/) | `sql-sandbox` | 1.0.0 | Receta local para bases SQLite: apertura en solo lectura, `EXPLAIN QUERY PLAN`, integridad, transacciones con rollback y exportación CSV/JSON, con copia y comprobaciones antes de escribir. Solo skills, sin red. |
-| [Storage Cleaner](../storage-cleaner/) | `storage-cleaner` | 1.1.1 | Escanea duplicados, archivos grandes y restos de proyectos; genera un plan y un informe sin borrar nada. |
 | [Task Scheduler Guide](../task-scheduler-guide/) | `task-scheduler-guide` | 1.0.0 | Guía offline para programar tareas en Android: compara cron en proot, Termux:Tasker, WorkManager y AlarmManager con límites de Doze/batería/reinicio, pasos de activación y una prueba real. Solo skills, sin red. |
 | [Test Fixture Forge](../test-fixture-forge/) | `test-fixture-forge` | 1.0.0 | Genera datos de prueba deterministas con una semilla: JSON, CSV o SQL, con tipos, rangos, relaciones y casos límite; guarda la semilla y la huella SHA-256 en una receta para regenerar y verificar el fixture exacto. Híbrido, sin red. |
 | [Theme Audit](../theme-audit/) | `theme-audit` | 1.0.0 | Auditoría offline de contraste WCAG de temas de AntiGem: calcula el ratio de cada par texto/fondo (interfaz, código, editor y terminal), marca fallos AA/AAA y propone un theme_update concreto para el tema claro y el oscuro. Solo lectura. |
@@ -62,11 +57,16 @@ En AntiGem: **Ajustes → Custom AntiGem Plugins → Repositories** y añade `Ya
 | [Plugin Profiler](../plugin-profiler-mcp/) | `plugin-profiler-mcp` | 1.0.0 | Audita plugins de AntiGem (permisos, red, rutas sensibles, APIs peligrosas) y perfila su huella/CPU por muestreo; genera informe Markdown. |
 | [Resource Governor](../resource-governor-mcp/) | `resource-governor-mcp` | 1.1.0 | Monitoriza CPU, memoria y batería y gestiona límites/políticas para procesos lanzados por el agente; muestrea CPU% por delta y genera comandos seguros (nice/cpulimit/kill). |
 
-## Mantenimiento con Plugin Doctor
+## Mantenimiento con Quality Toolkit
+
+Usa `quality-toolkit` (reemplazo unificado de plugin-doctor / skill-linter / mcp-health-check / mcp-schema-designer / plugin-upgrade-advisor):
 
 - `doctor_validate`: revisa manifiestos, skills, índice, enlaces y límites de tamaño.
-- `doctor_fix_index`: regenera `antigem-plugins.json` desde los `manifest.json`.
+- `doctor_fix_index`: regenera `antigem-plugins.json` desde los `manifest.json` (dry-run por defecto).
 - `doctor_generate_readme`: genera el README raíz en inglés y una copia en español en `docs/`, cada uno con una sola tabla y badges locales.
+- `doctor_unification_report`: reporta solapamientos/sugerencias de unificación (solo reporte, sin fusionar/borrar).
+- `lint_skills`: lint de frontmatter/estructura/enlaces de skills.
+- `mcp_health`: diagnostica salud del ecosistema MCP local (solo archivos/observaciones locales).
 
 ## Límites por plugin
 

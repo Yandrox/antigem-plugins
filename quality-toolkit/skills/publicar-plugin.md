@@ -3,6 +3,8 @@ name: Publicar un plugin / Publish a plugin
 description: ES: Valida, corrige el índice y genera el README antes de publicar un repo de plugins en AntiGem. EN: Validate, fix the index and generate the README before publishing an AntiGem plugin repository.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `quality-toolkit` (Quality Toolkit). / This skill is now part of the unified `quality-toolkit` plugin (Quality Toolkit).
+
 # Publicar un plugin / Publish a plugin
 
 ## ES

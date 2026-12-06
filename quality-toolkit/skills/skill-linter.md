@@ -3,6 +3,8 @@ name: Linter de skills / Skill linter
 description: ES: Revisa el contenido de las skills de AntiGem (frontmatter, secciones ES/EN, referencias a archivos de detalle, enlaces, longitud y posibles instrucciones inyectadas) con la tool lint_skills, complementando a plugin-doctor. Solo lectura: propone correcciones, no las aplica. Úsala antes de publicar un plugin o tras editar una skill. EN: Checks AntiGem skill content (frontmatter, ES/EN sections, detail-file references, links, length and possible injected instructions) with the lint_skills tool, complementing plugin-doctor. Read-only: proposes fixes, never applies them. Use it before publishing a plugin or after editing a skill.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `quality-toolkit` (Quality Toolkit). / This skill is now part of the unified `quality-toolkit` plugin (Quality Toolkit).
+
 # Linter de skills / Skill linter
 
 ## ES

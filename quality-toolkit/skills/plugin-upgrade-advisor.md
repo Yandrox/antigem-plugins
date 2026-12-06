@@ -3,6 +3,8 @@ name: Asesor de actualizaciones de plugins / Plugin upgrade advisor
 description: ES: Compara el inventario local de plugins con el índice del repo, lee los changelogs del git log, clasifica el riesgo de cada salto de versión y propone un orden seguro de actualización con verificación y rollback. Solo skills, offline. EN: Compare the local plugin inventory with the repo index, read changelogs from git log, classifies version-bump risk and proposes a safe upgrade order with verification and rollback. Skills only, offline.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `quality-toolkit` (Quality Toolkit). / This skill is now part of the unified `quality-toolkit` plugin (Quality Toolkit).
+
 # Asesor de actualizaciones de plugins / Plugin upgrade advisor
 
 ## ES

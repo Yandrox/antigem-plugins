@@ -1,3 +1,4 @@
+(() => {
 'use strict';
 
 // MCP Health Check — solo lectura. Nunca escribe, nunca llama a la red.
@@ -585,14 +586,6 @@ function renderMarkdown(result) {
   return `${lines.join('\n')}\n`;
 }
 
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-  if (!message || message.type !== 'mcp_tool_call') return false;
-  (async () => {
-    if (message.tool === 'mcp_health') return await mcpHealth(message.args || {});
-    throw new Error(`Unknown tool: ${message.tool}`);
-  })().then(sendResponse, error => sendResponse({
-    isError: true,
-    content: [{type: 'text', text: errorText(error)}]
-  }));
-  return true;
-});
+const tools = { mcp_health: (args) => mcpHealth(args) };
+globalThis.__qualityToolkitHandlers = Object.assign(globalThis.__qualityToolkitHandlers || {}, tools);
+})();

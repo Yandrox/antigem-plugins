@@ -3,6 +3,8 @@ name: Salud de MCP / MCP health check
 description: ES: Diagnostica offline la salud del ecosistema MCP de AntiGem: plugins instalados y borradores, tools, skills, duplicados, deriva de versiones, tamaño de storage y observaciones de servidores declinados, lentos o con errores. Solo lectura: nunca desactiva ni reautoriza nada. Úsala cuando un MCP falle o antes de publicar. EN: Offline health check for the AntiGem MCP ecosystem: installed plugins and drafts, tools, skills, duplicates, version drift, storage size and observations about declined, slow or erroring servers. Read-only: it never disables or re-authorises anything. Use it when an MCP fails or before publishing.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `quality-toolkit` (Quality Toolkit). / This skill is now part of the unified `quality-toolkit` plugin (Quality Toolkit).
+
 # Salud de MCP / MCP health check
 
 ## ES
