@@ -72,6 +72,7 @@ Usa `quality-toolkit` (reemplazo unificado de plugin-doctor / skill-linter / mcp
 - `doctor_validate`: revisa manifiestos, skills, índice, enlaces y límites de tamaño.
 - `doctor_fix_index`: regenera `antigem-plugins.json` desde los `manifest.json` (dry-run por defecto).
 - `doctor_generate_readme`: genera el README raíz en inglés y una copia en español en `docs/`, cada uno con una sola tabla y badges locales.
+- `python3 scripts/generate_plugin_readmes.py`: genera/actualiza los `README.md` por plugin desde `manifest.json` + skills.
 - `doctor_unification_report`: reporta solapamientos/sugerencias de unificación (solo reporte, sin fusionar/borrar).
 - `lint_skills`: lint de frontmatter/estructura/enlaces de skills.
 - `mcp_health`: diagnostica salud del ecosistema MCP local (solo archivos/observaciones locales).
