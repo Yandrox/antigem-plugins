@@ -8,7 +8,7 @@ This repo uses per-plugin versions in each `manifest.json` (and mirrored in `ant
 ## [Unreleased]
 
 ### Added
-- (Add new plugins or features here.)
+- `long-run-guard`: MCP+skill plugin to mitigate AntiGem ~90s timeout cuts via chunked workflow, checkpoints, heartbeat/resume tools (offline, storage-only).
 
 ### Changed
 - (Add changes here.)

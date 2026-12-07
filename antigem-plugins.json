@@ -272,6 +272,22 @@
       ]
     },
     {
+      "id": "long-run-guard",
+      "name": "Long Run Guard",
+      "path": "long-run-guard",
+      "description": "ES: Mitiga cortes por timeout (~90s) en AntiGem con checkpoints y trabajo por tramos: guarda progreso, permite reanudar y guía al agente para evitar respuestas largas en silencio. Offline. / EN: Mitigates AntiGem ~90s timeout cuts with chunked work and checkpoints: saves progress, enables resume, and guides the agent to avoid long silent responses. Offline.",
+      "tags": [
+        "timeout",
+        "checkpoint",
+        "resume",
+        "long-running",
+        "stability",
+        "offline",
+        "mcp",
+        "skills"
+      ]
+    },
+    {
       "id": "json-toolkit",
       "name": "JSON Toolkit",
       "path": "json-toolkit",

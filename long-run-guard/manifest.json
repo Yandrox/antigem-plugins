@@ -1,0 +1,122 @@
+{
+  "manifest_version": 3,
+  "id": "long-run-guard",
+  "name": "Long Run Guard",
+  "version": "1.0.0",
+  "description": "ES: Mitiga cortes por timeout (~90s) en AntiGem con checkpoints y trabajo por tramos: guarda progreso, permite reanudar y guía al agente para evitar respuestas largas en silencio. Offline. / EN: Mitigates AntiGem ~90s timeout cuts with chunked work and checkpoints: saves progress, enables resume, and guides the agent to avoid long silent responses. Offline.",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "icon": "icon.svg",
+  "mcp_tools": [
+    {
+      "name": "lr_start",
+      "description": "ES: Crea una tarea de ejecución larga con pasos y límite de tramo (chunk) para evitar timeouts; guarda estado local. EN: Creates a long-run task with steps and a chunk limit to avoid timeouts; stores local state.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "goal": {"type": "string", "description": "ES: Objetivo de la tarea. EN: Task goal."},
+          "steps": {"type": "array", "items": {"type": "string"}, "description": "ES: Pasos planificados (opcional). EN: Planned steps (optional)."},
+          "context": {"type": "string", "description": "ES: Contexto breve/rutas relevantes (opcional). EN: Brief context/relevant paths (optional)."},
+          "max_chunk_seconds": {"type": "integer", "description": "ES: Límite por tramo en segundos (10-90, por defecto 45). EN: Per-chunk limit in seconds (10-90, default 45)."},
+          "ttl_hours": {"type": "integer", "description": "ES: Horas antes de expirar la tarea (1-720, por defecto 72). EN: Hours before task expiry (1-720, default 72)."},
+          "language": {"type": "string", "enum": ["es", "en", "both"], "description": "ES: Idioma de salida. EN: Output language."}
+        },
+        "required": ["goal"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "lr_checkpoint",
+      "description": "ES: Guarda un checkpoint de progreso (hecho/siguiente/artefactos/notas) para reanudar tras un corte. EN: Saves a progress checkpoint (done/next/artifacts/notes) to resume after a cut.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {"type": "string", "description": "ES: ID de tarea. EN: Task ID."},
+          "status": {"type": "string", "enum": ["running", "blocked", "done", "cancelled"], "description": "ES: Estado actual. EN: Current status."},
+          "done": {"type": "array", "items": {"type": "string"}, "description": "ES: Items completados en este tramo o acumulados. EN: Items completed in this chunk or accumulated."},
+          "next": {"type": "string", "description": "ES: Siguiente paso concreto. EN: Next concrete step."},
+          "artifacts": {"type": "array", "items": {"type": "string"}, "description": "ES: Rutas/artefactos relevantes. EN: Relevant paths/artifacts."},
+          "notes": {"type": "string", "description": "ES: Nota breve (sin secretos). EN: Short note (no secrets)."},
+          "percent": {"type": "integer", "description": "ES: Progreso 0-100 (opcional). EN: Progress 0-100 (optional)."},
+          "replace_done": {"type": "boolean", "description": "ES: true = reemplazar lista done; false/omit = anexar. EN: true = replace done list; false/omit = append."},
+          "language": {"type": "string", "enum": ["es", "en", "both"]}
+        },
+        "required": ["task_id", "status"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "lr_heartbeat",
+      "description": "ES: Registra una señal rápida de vida/progreso para una tarea activa (sin cambiar estado). EN: Records a quick alive/progress signal for an active task (without changing status).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {"type": "string", "description": "ES: ID de tarea. EN: Task ID."},
+          "message": {"type": "string", "description": "ES: Mensaje corto de progreso. EN: Short progress message."},
+          "percent": {"type": "integer", "description": "ES: Progreso 0-100 (opcional). EN: Progress 0-100 (optional)."},
+          "language": {"type": "string", "enum": ["es", "en", "both"]}
+        },
+        "required": ["task_id"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "lr_status",
+      "description": "ES: Devuelve el estado actual de una tarea guardada. EN: Returns the current state of a saved task.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {"type": "string", "description": "ES: ID de tarea. EN: Task ID."},
+          "language": {"type": "string", "enum": ["es", "en", "both"]}
+        },
+        "required": ["task_id"],
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "lr_resume",
+      "description": "ES: Genera un bloque compacto de reanudación (objetivo, hecho, siguiente, artefactos) para continuar tras timeout/corte. EN: Builds a compact resume block (goal, done, next, artifacts) to continue after timeout/cut.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {"type": "string", "description": "ES: ID de tarea (opcional; si falta usa la última activa). EN: Task ID (optional; defaults to latest active)."},
+          "language": {"type": "string", "enum": ["es", "en", "both"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "lr_list",
+      "description": "ES: Lista tareas guardadas (activas primero) para recuperar contexto tras un corte. EN: Lists saved tasks (active first) to recover context after a cut.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {"type": "string", "enum": ["running", "blocked", "done", "cancelled", "active", "all"], "description": "ES: Filtro de estado (por defecto active). EN: Status filter (default active)."},
+          "limit": {"type": "integer", "description": "ES: Máximo 1-50 (por defecto 10). EN: Max 1-50 (default 10)."},
+          "language": {"type": "string", "enum": ["es", "en", "both"]}
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "lr_complete",
+      "description": "ES: Marca una tarea como completada (o cancelada) con resumen final. EN: Marks a task as completed (or cancelled) with a final summary.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_id": {"type": "string", "description": "ES: ID de tarea. EN: Task ID."},
+          "status": {"type": "string", "enum": ["done", "cancelled"], "description": "ES: Estado final (por defecto done). EN: Final status (default done)."},
+          "summary": {"type": "string", "description": "ES: Resumen final. EN: Final summary."},
+          "artifacts": {"type": "array", "items": {"type": "string"}, "description": "ES: Artefactos/rutas finales. EN: Final artifacts/paths."},
+          "language": {"type": "string", "enum": ["es", "en", "both"]}
+        },
+        "required": ["task_id"],
+        "additionalProperties": false
+      }
+    }
+  ]
+}
