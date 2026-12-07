@@ -23,5 +23,8 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Validate index, manifests, docs and JS syntax
+      - name: Validate catalog/index/manifests/docs/JS
         run: python3 scripts/validate_repo.py
+
+      - name: Ensure generated per-plugin READMEs are up to date
+        run: python3 scripts/generate_plugin_readmes.py --check

@@ -72,7 +72,7 @@ Use `quality-toolkit` (unified replacement for plugin-doctor / skill-linter / mc
 - `doctor_validate`: check manifests, skills, index, links and size limits.
 - `doctor_fix_index`: rebuild `antigem-plugins.json` from every `manifest.json` (dry-run by default).
 - `doctor_generate_readme`: generate the English root README and a Spanish copy in `docs/`, each with a single table and local badges.
-- `python3 scripts/generate_plugin_readmes.py`: generate/update per-plugin `README.md` files from `manifest.json` + skills.
+- `python3 scripts/generate_plugin_readmes.py`: generate/update per-plugin `README.md` files from `manifest.json` + skills (use `--check` in CI / to verify).
 - `doctor_unification_report`: report overlap/unification suggestions (report-only, no merge/delete).
 - `lint_skills`: lint skill frontmatter/structure/links.
 - `mcp_health`: diagnose local MCP ecosystem health (local files/observations only).
@@ -87,7 +87,8 @@ Contributions are welcome.
 
 1. Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) and [`SECURITY.md`](./SECURITY.md).
 2. Add or update a plugin folder and its entry in `antigem-plugins.json`.
-3. Run `python3 scripts/validate_repo.py` (must pass).
+3. Run `python3 scripts/validate_repo.py
+python3 scripts/generate_plugin_readmes.py --check` (must pass).
 4. Open a PR with the affected plugin IDs and test notes.
 
 ## Repo validation (local / CI)
@@ -98,7 +99,7 @@ Run the catalog validator before opening a PR:
 python3 scripts/validate_repo.py
 ```
 
-It checks `antigem-plugins.json` schema/duplicates, index↔manifest consistency, required files (manifest/icon/declared worker), tool schema basics, JS syntax (`node --check`), README table/badge sync, and plugin link consistency. GitHub Actions runs the same check on pushes/PRs to `main` (`.github/workflows/validate.yml`).
+It checks `antigem-plugins.json` schema/duplicates, index↔manifest consistency, required files (manifest/icon/declared worker), tool schema basics, JS syntax (`node --check`), per-plugin README freshness, README table/badge sync, and plugin link consistency. GitHub Actions runs the same check on pushes/PRs to `main` (`.github/workflows/validate.yml`).
 
 ## Versioning
 

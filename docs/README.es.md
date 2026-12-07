@@ -72,7 +72,7 @@ Usa `quality-toolkit` (reemplazo unificado de plugin-doctor / skill-linter / mcp
 - `doctor_validate`: revisa manifiestos, skills, índice, enlaces y límites de tamaño.
 - `doctor_fix_index`: regenera `antigem-plugins.json` desde los `manifest.json` (dry-run por defecto).
 - `doctor_generate_readme`: genera el README raíz en inglés y una copia en español en `docs/`, cada uno con una sola tabla y badges locales.
-- `python3 scripts/generate_plugin_readmes.py`: genera/actualiza los `README.md` por plugin desde `manifest.json` + skills.
+- `python3 scripts/generate_plugin_readmes.py`: genera/actualiza los `README.md` por plugin desde `manifest.json` + skills (usa `--check` en CI / para verificar).
 - `doctor_unification_report`: reporta solapamientos/sugerencias de unificación (solo reporte, sin fusionar/borrar).
 - `lint_skills`: lint de frontmatter/estructura/enlaces de skills.
 - `mcp_health`: diagnostica salud del ecosistema MCP local (solo archivos/observaciones locales).
@@ -87,7 +87,8 @@ Las contribuciones son bienvenidas.
 
 1. Lee [`CONTRIBUTING.md`](../CONTRIBUTING.md) y [`SECURITY.md`](../SECURITY.md).
 2. Agrega o actualiza la carpeta del plugin y su entrada en `antigem-plugins.json`.
-3. Ejecuta `python3 scripts/validate_repo.py` (debe pasar).
+3. Ejecuta `python3 scripts/validate_repo.py
+python3 scripts/generate_plugin_readmes.py --check` (debe pasar).
 4. Abre un PR con los IDs de plugins afectados y notas de prueba.
 
 ## Validación del repo (local / CI)
@@ -98,7 +99,7 @@ Ejecuta el validador del catálogo antes de abrir un PR:
 python3 scripts/validate_repo.py
 ```
 
-Comprueba esquema/duplicados de `antigem-plugins.json`, coherencia índice↔manifest, archivos requeridos (manifest/icon/worker declarado), lo básico de schemas de tools, sintaxis JS (`node --check`), sincronía de tablas/badge en READMEs y enlaces de plugins. GitHub Actions ejecuta la misma revisión en pushes/PRs a `main` (`.github/workflows/validate.yml`).
+Comprueba esquema/duplicados de `antigem-plugins.json`, coherencia índice↔manifest, archivos requeridos (manifest/icon/worker declarado), lo básico de schemas de tools, sintaxis JS (`node --check`), frescura de READMEs por plugin, sincronía de tablas/badge en READMEs y enlaces de plugins. GitHub Actions ejecuta la misma revisión en pushes/PRs a `main` (`.github/workflows/validate.yml`).
 
 ## Versionado
 

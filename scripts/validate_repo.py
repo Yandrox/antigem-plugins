@@ -229,6 +229,48 @@ def main():
                 msg = msg[-1] if msg else 'syntax error'
                 err(errors, f'{pid}: node --check failed for {js.relative_to(ROOT)}: {msg}')
 
+        # per-plugin README exists (freshness checked globally below)
+        readme_path = pdir / 'README.md'
+        if not readme_path.exists():
+            err(errors, f'{pid}: missing README.md (run python3 scripts/generate_plugin_readmes.py)')
+
+    # per-plugin README freshness
+    try:
+        r = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'generate_plugin_readmes.py'), '--check'], capture_output=True, text=True)
+        if r.returncode != 0:
+            msg = (r.stdout or r.stderr or '').strip().splitlines()
+            msg = msg[-1] if msg else 'plugin READMEs out of date'
+            err(errors, f'per-plugin READMEs not up to date (run: python3 scripts/generate_plugin_readmes.py): {msg}')
+    except Exception as e:
+        err(errors, f'could not check per-plugin READMEs: {e}')
+
+    # per-plugin READMEs must be up to date
+    try:
+        r = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'generate_plugin_readmes.py'), '--check'], capture_output=True, text=True)
+        if r.returncode != 0:
+            out = (r.stdout or r.stderr or '').strip().splitlines()
+            tail = out[-1] if out else 'plugin READMEs out of date'
+            err(errors, f'per-plugin READMEs out of date (run: python3 scripts/generate_plugin_readmes.py) [{tail}]')
+        else:
+            out = (r.stdout or '').strip().splitlines()
+            if out:
+                print(out[-1])
+    except Exception as e:
+        err(errors, f'failed to check per-plugin READMEs: {e}')
+
+    # global check: per-plugin READMEs up to date
+    try:
+        r = subprocess.run([sys.executable, str(ROOT / 'scripts' / 'generate_plugin_readmes.py'), '--check'], capture_output=True, text=True)
+        if r.returncode != 0:
+            out = (r.stdout or r.stderr or '').strip().splitlines()
+            for line in out[-20:]:
+                if line.startswith(' - '):
+                    err(errors, f'per-plugin README out of date: {line[3:].strip()}')
+            if not any('per-plugin README out of date' in e for e in errors):
+                err(errors, 'per-plugin READMEs are out of date (run python3 scripts/generate_plugin_readmes.py)')
+    except Exception as e:
+        warn(warnings, f'Could not run generate_plugin_readmes.py --check: {e}')
+
     print_result(errors, warnings)
     return 1 if errors else 0
 
