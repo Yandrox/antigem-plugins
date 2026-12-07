@@ -67,7 +67,7 @@ Run before opening a PR:
 python3 scripts/validate_repo.py
 ```
 
-This validates index/manifest consistency, required files, tool schemas, JS syntax (`node --check`), README/badge sync, and plugin links. The same check runs in GitHub Actions.
+This validates index/manifest consistency, required files, tool schemas, JS syntax (`node --check`), README/badge sync, and plugin links. The same checks run in GitHub Actions (plus `python3 scripts/smoke_test.py`).
 
 ## Pull requests
 

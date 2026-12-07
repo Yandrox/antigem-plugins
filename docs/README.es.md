@@ -99,7 +99,7 @@ Ejecuta el validador del catálogo antes de abrir un PR:
 python3 scripts/validate_repo.py
 ```
 
-Comprueba esquema/duplicados de `antigem-plugins.json`, coherencia índice↔manifest, archivos requeridos (manifest/icon/worker declarado), lo básico de schemas de tools, sintaxis JS (`node --check`), frescura de READMEs por plugin, sincronía de tablas/badge en READMEs y enlaces de plugins. GitHub Actions ejecuta la misma revisión en pushes/PRs a `main` (`.github/workflows/validate.yml`).
+Comprueba esquema/duplicados de `antigem-plugins.json`, coherencia índice↔manifest, archivos requeridos (manifest/icon/worker declarado), lo básico de schemas de tools, sintaxis JS (`node --check`), frescura de READMEs por plugin, sincronía de tablas/badge en READMEs y enlaces de plugins. GitHub Actions también ejecuta `python3 scripts/smoke_test.py` en pushes/PRs a `main` (`.github/workflows/validate.yml`).
 
 ## Versionado
 

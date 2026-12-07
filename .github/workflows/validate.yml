@@ -28,3 +28,6 @@ jobs:
 
       - name: Ensure generated per-plugin READMEs are up to date
         run: python3 scripts/generate_plugin_readmes.py --check
+
+      - name: Run smoke tests
+        run: python3 scripts/smoke_test.py
