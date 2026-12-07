@@ -3,6 +3,8 @@ name: Traspaso de sesión / Session handoff
 description: ES: Genera un bloque Markdown portable y conciso para continuar una sesión en otro agente (OpenCode, Jarvis, Claude Code, Codex): objetivo, decisiones, trabajo completado, bloqueos, estado del repo, rutas relevantes, pendientes y siguiente paso. Offline, sin ejecutar acciones ni exponer secretos. Úsala al cambiar de agente o antes de compactar el contexto. EN: Generates a compact, portable Markdown block to continue a session in another agent (OpenCode, Jarvis, Claude Code, Codex): objective, decisions, completed work, blockers, repo state, relevant paths, open items and next step. Offline, no actions, no secrets. Use it when switching agents or before context compaction.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `handoff-toolkit` (Handoff Toolkit). / This skill is now part of the unified `handoff-toolkit` plugin (Handoff Toolkit).
+
 # Traspaso de sesión / Session handoff
 
 ## ES

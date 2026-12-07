@@ -3,6 +3,8 @@ name: Migrar sesión / Session handoff
 description: ES: Empaqueta y migra sesiones/proyectos entre el teléfono y un servidor remoto (VPS) con comandos rsync/ssh seguros, manifiestos y tracking. EN: Package and migrate sessions/projects between phone and a remote server (VPS) with safe rsync/ssh commands, manifests and tracking.
 ---
 
+> Nota / Note: Esta skill ahora forma parte del plugin unificado `handoff-toolkit` (Handoff Toolkit). / This skill is now part of the unified `handoff-toolkit` plugin (Handoff Toolkit).
+
 # Migrar sesión / Session handoff
 
 ## ES

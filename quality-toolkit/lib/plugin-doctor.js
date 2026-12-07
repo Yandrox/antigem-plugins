@@ -1008,6 +1008,14 @@ const UNIFICATION_GROUPS = [
     suggestEn: 'Unify into file-media-toolkit (archive/recipes) preserving tools/skills.'
   },
   {
+    id: 'handoff-toolkit',
+    labelEs: 'Handoff (sesión/migración)',
+    labelEn: 'Handoff (session/migration)',
+    match: (m) => { const id=(m.id||'').toLowerCase(); return id!=='handoff-toolkit' && /^(session-handoff|handoff-mcp)$/.test(id); },
+    suggestEs: 'Unificar en handoff-toolkit (handoff de contexto + migración rsync/ssh) preservando tools/skills.',
+    suggestEn: 'Unify into handoff-toolkit (context handoff + rsync/ssh migration) preserving tools/skills.'
+  },
+  {
     id: 'git-tools',
     labelEs: 'Git / higiene / conflictos',
     labelEn: 'Git / hygiene / conflicts',

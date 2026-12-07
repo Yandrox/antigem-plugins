@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "id": "handoff-mcp",
-  "name": "Handoff MCP",
+  "id": "handoff-toolkit",
+  "name": "Handoff Toolkit",
   "version": "1.0.0",
-  "description": "Empaqueta y migra sesiones/proyectos entre el teléfono y un servidor remoto (VPS) con comandos rsync/ssh seguros, manifiestos y tracking. / Package and migrate sessions/projects between phone and a remote server (VPS) with safe rsync/ssh commands, manifests and tracking.",
+  "description": "ES: Kit offline unificado de handoff: genera un bloque Markdown portable para continuar una sesión en otro agente y empaqueta/migra proyectos entre teléfono y servidor remoto (VPS) con comandos seguros (rsync/ssh/tar), manifiestos y tracking. No ejecuta transferencias por sí mismo. / EN: Unified offline handoff toolkit: generate a portable Markdown block to continue a session in another agent and package/migrate projects between phone and a remote server (VPS) with safe commands (rsync/ssh/tar), manifests and tracking. It does not execute transfers by itself.",
   "permissions": [
     "storage",
     "antigemFiles"

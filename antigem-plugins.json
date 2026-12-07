@@ -183,12 +183,21 @@
       ]
     },
     {
-      "path": "handoff-mcp",
-      "id": "handoff-mcp",
-      "name": "Handoff MCP",
-      "version": "1.0.0",
-      "description": "Empaqueta y migra sesiones/proyectos entre el teléfono y un servidor remoto (VPS) con comandos rsync/ssh seguros, manifiestos y tracking. / Package and migrate sessions/projects between phone and a remote server (VPS) with safe rsync/ssh commands, manifests and tracking.",
-      "icon": "icon.svg"
+      "id": "handoff-toolkit",
+      "name": "Handoff Toolkit",
+      "path": "handoff-toolkit",
+      "description": "ES: Kit offline unificado de handoff: bloque Markdown para continuar sesiones entre agentes + manifiestos/comandos seguros (rsync/ssh/tar) para migrar proyectos entre teléfono y VPS. / EN: Unified offline handoff toolkit: Markdown session handoff between agents + safe manifests/commands (rsync/ssh/tar) to migrate projects between phone and VPS.",
+      "tags": [
+        "handoff",
+        "session",
+        "migration",
+        "rsync",
+        "ssh",
+        "vps",
+        "offline",
+        "mcp",
+        "skills"
+      ]
     },
     {
       "id": "json-toolkit",
@@ -301,14 +310,6 @@
       "name": "Resource Governor",
       "version": "1.1.0",
       "description": "Monitoriza CPU, memoria y batería y gestiona límites/políticas para procesos lanzados por el agente; muestrea CPU% por delta y genera comandos seguros (nice/cpulimit/kill). / Monitor CPU, memory and battery and manage limits/policies for agent-launched processes; samples CPU% by delta and produces safe commands (nice/cpulimit/kill).",
-      "icon": "icon.svg"
-    },
-    {
-      "path": "session-handoff",
-      "id": "session-handoff",
-      "name": "Session Handoff",
-      "version": "1.0.0",
-      "description": "Genera un bloque Markdown portable y conciso para continuar una sesión en otro agente (OpenCode, Jarvis, Claude Code, Codex): objetivo, decisiones, trabajo completado, bloqueos, estado del repo, rutas relevantes, pendientes y siguiente paso. Offline, sin ejecutar acciones ni exponer secretos. / Generates a compact, portable Markdown block to continue a session in another agent (OpenCode, Jarvis, Claude Code, Codex): objective, decisions, completed work, blockers, repo state, relevant paths, open items and next step. Offline, no actions, no secrets.",
       "icon": "icon.svg"
     },
     {
