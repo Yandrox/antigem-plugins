@@ -1,0 +1,25 @@
+changelog:
+  exclude:
+    labels:
+      - ignore-for-release
+  categories:
+    - title: New plugins
+      labels:
+        - plugin
+        - new-plugin
+    - title: Improvements
+      labels:
+        - enhancement
+        - improvement
+    - title: Fixes
+      labels:
+        - bug
+        - fix
+    - title: Documentation / Maintenance
+      labels:
+        - docs
+        - maintenance
+        - chore
+    - title: Other changes
+      labels:
+        - "*"

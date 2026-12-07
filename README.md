@@ -100,6 +100,11 @@ python3 scripts/validate_repo.py
 
 It checks `antigem-plugins.json` schema/duplicates, index↔manifest consistency, required files (manifest/icon/declared worker), tool schema basics, JS syntax (`node --check`), README table/badge sync, and plugin link consistency. GitHub Actions runs the same check on pushes/PRs to `main` (`.github/workflows/validate.yml`).
 
+## Versioning
+
+- Plugin versions live in each `manifest.json` (and are mirrored in `antigem-plugins.json`).
+- Catalog changes are tracked in [`CHANGELOG.md`](./CHANGELOG.md). Validation/CI must pass before merging.
+
 ## Per-plugin limits
 
 - 5000 files maximum.

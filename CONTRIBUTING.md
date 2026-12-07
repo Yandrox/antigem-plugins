@@ -52,6 +52,13 @@ When merging overlapping plugins (only with explicit authorization):
 - update `quality-toolkit` unification heuristics if needed
 - sync local copies under `~/extension-projects/` when applicable (no runtime install/uninstall unless requested)
 
+## Versioning & releases / Versionado y releases
+
+- Each plugin keeps its own SemVer-like `version` in `manifest.json`.
+- When a plugin changes, bump its `version` and update its entry in `antigem-plugins.json` (and regenerate/sync READMEs as needed).
+- Keep `CHANGELOG.md` updated under `[Unreleased]` (or add a dated milestone section for catalog-wide maintenance).
+- GitHub Releases are optional but recommended for catalog milestones; `.github/release.yml` defines release-note categories.
+
 ## Validation / Validación
 
 Run before opening a PR:
