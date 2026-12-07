@@ -58,6 +58,16 @@ Usa `quality-toolkit` (reemplazo unificado de plugin-doctor / skill-linter / mcp
 - `lint_skills`: lint de frontmatter/estructura/enlaces de skills.
 - `mcp_health`: diagnostica salud del ecosistema MCP local (solo archivos/observaciones locales).
 
+## Validación del repo (local / CI)
+
+Ejecuta el validador del catálogo antes de abrir un PR:
+
+```bash
+python3 scripts/validate_repo.py
+```
+
+Comprueba esquema/duplicados de `antigem-plugins.json`, coherencia índice↔manifest, archivos requeridos (manifest/icon/worker declarado), lo básico de schemas de tools, sintaxis JS (`node --check`), sincronía de tablas/badge en READMEs y enlaces de plugins. GitHub Actions ejecuta la misma revisión en pushes/PRs a `main` (`.github/workflows/validate.yml`).
+
 ## Límites por plugin
 
 - Máximo 5000 archivos.

@@ -58,6 +58,16 @@ Use `quality-toolkit` (unified replacement for plugin-doctor / skill-linter / mc
 - `lint_skills`: lint skill frontmatter/structure/links.
 - `mcp_health`: diagnose local MCP ecosystem health (local files/observations only).
 
+## Repo validation (local / CI)
+
+Run the catalog validator before opening a PR:
+
+```bash
+python3 scripts/validate_repo.py
+```
+
+It checks `antigem-plugins.json` schema/duplicates, index↔manifest consistency, required files (manifest/icon/declared worker), tool schema basics, JS syntax (`node --check`), README table/badge sync, and plugin link consistency. GitHub Actions runs the same check on pushes/PRs to `main` (`.github/workflows/validate.yml`).
+
 ## Per-plugin limits
 
 - 5000 files maximum.
