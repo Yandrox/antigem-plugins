@@ -7,7 +7,16 @@
       "name": "A11y Audit",
       "version": "1.0.2",
       "description": "Audita accesibilidad de mini apps y WebViews: contraste, zonas táctiles, ARIA, alt, foco y nombres; genera informe y correcciones. / Audit mini apps and WebViews for accessibility: contrast, tap targets, ARIA, alt, focus and names; generate report and fixes.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "a11y",
+        "accessibility",
+        "wcag",
+        "audit",
+        "miniapp",
+        "webview",
+        "offline"
+      ]
     },
     {
       "path": "android-access-guide",
@@ -15,7 +24,17 @@
       "name": "Android Access Guide",
       "version": "1.0.0",
       "description": "ES: Detecta el modo de acceso shell (ADB, Shizuku, root o ninguno), explica el riesgo y genera el comando exacto con pasos de activación. Solo skills, offline. / EN: Detect shell access mode (ADB, Shizuku, root or none), explains the risk and produces the exact command with activation steps. Skills only, offline.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "android",
+        "adb",
+        "shizuku",
+        "root",
+        "access",
+        "guide",
+        "offline",
+        "skills"
+      ]
     },
     {
       "path": "api-contract-checker",
@@ -23,7 +42,17 @@
       "name": "API Contract Checker",
       "version": "1.0.0",
       "description": "ES: Detecta deriva entre contratos OpenAPI/Swagger/JSON Schema locales y el código: compara versiones, extrae rutas y campos y genera un informe Markdown, sin llamar a la API. Híbrido y offline. / EN: Detect drift between local OpenAPI/Swagger/JSON Schema contracts and code: compares versions, extracts routes and fields and produces a Markdown report, without calling the API. Hybrid and offline.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "api",
+        "openapi",
+        "swagger",
+        "json-schema",
+        "contract",
+        "drift",
+        "offline",
+        "mcp"
+      ]
     },
     {
       "path": "apk-recon",
@@ -31,7 +60,16 @@
       "name": "APK Recon",
       "version": "1.0.0",
       "description": "Checklist guiado de reconocimiento de un APK local con REA: manifiesto, permisos peligrosos, componentes exportados, firma, ABIs nativos y strings sospechosos, con informe Markdown ordenado por riesgo. / Guided reconnaissance checklist for a local APK using REA: manifest, dangerous permissions, exported components, signature, native ABIs and suspicious strings, with a risk-ranked Markdown report.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "android",
+        "apk",
+        "recon",
+        "security",
+        "rea",
+        "offline",
+        "skills"
+      ]
     },
     {
       "path": "bot-forge",
@@ -39,13 +77,22 @@
       "name": "Bot Forge",
       "version": "1.0.2",
       "description": "Kit offline para diseñar, generar, auditar y documentar bots de Telegram y Discord. No envía mensajes ni usa tokens. / Offline toolkit to design, generate, audit and document Telegram and Discord bots. It sends no messages and uses no tokens.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "bot",
+        "telegram",
+        "discord",
+        "scaffold",
+        "offline",
+        "mcp",
+        "skills"
+      ]
     },
     {
       "id": "ui-test-toolkit",
       "name": "UI Test Toolkit",
       "path": "ui-test-toolkit",
-      "description": "ES: Kit offline unificado de pruebas UI: flujos browser_mcp con aserciones/reportes y tests de mini apps con capturas/comparación. / EN: Unified offline UI testing toolkit: browser_mcp flows with assertions/reports and mini app tests with screenshots/comparison.",
+      "description": "ES: Kit offline unificado para pruebas UI: graba/reproduce flujos browser_mcp con aserciones y reportes, y graba/ejecuta/compara tests de mini apps con capturas. / EN: Unified offline UI testing toolkit: record/replay browser_mcp flows with assertions and reports, and record/run/compare mini app tests with screenshots.",
       "tags": [
         "testing",
         "browser",
@@ -60,7 +107,7 @@
       "id": "image-toolkit",
       "name": "Image Toolkit",
       "path": "image-toolkit",
-      "description": "ES: Kit offline unificado de imagen/SVG: metadatos JPEG/PNG, paletas+contraste WCAG, sprite sheets, anotación de capturas, gráficos SVG y assets SVG; incluye recetas image-pipeline. / EN: Unified offline image/SVG toolkit: JPEG/PNG metadata, palettes+WCAG contrast, sprite sheets, screenshot annotation, SVG charts and SVG assets; includes image-pipeline recipes.",
+      "description": "ES: Kit offline unificado de imágenes y SVG para AntiGem: inspecciona/limpia metadatos (JPEG/PNG), extrae paletas y contraste WCAG, corta sprite sheets, anota capturas, genera gráficos SVG y assets (fondos/iconos/stickers) sin red. Incluye recetas locales de image-pipeline (ImageMagick/ffmpeg). / EN: Unified offline image & SVG toolkit for AntiGem: inspect/scrub metadata (JPEG/PNG), extract palettes and WCAG contrast, cut sprite sheets, annotate screenshots, generate SVG charts and assets (backgrounds/icons/stickers) with no network. Includes local image-pipeline recipes (ImageMagick/ffmpeg).",
       "tags": [
         "image",
         "svg",
@@ -83,7 +130,15 @@
       "name": "Chrome API Compatibility",
       "version": "1.0.0",
       "description": "Matriz bilingüe de las APIs chrome.* realmente implementadas en AntiGem (stubs y rechazos incluidos), plantillas de manifest.json mínimo y checklist para sustituir APIs de escritorio por equivalentes nativos. Solo skills, offline. / Bilingual matrix of the chrome.* APIs actually implemented in AntiGem (including stubs and rejections), minimal manifest.json templates and a checklist to replace desktop APIs with native equivalents. Skills only, offline.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "chrome-api",
+        "compatibility",
+        "manifest",
+        "migration",
+        "offline",
+        "skills"
+      ]
     },
     {
       "path": "ci-bridge-mcp",
@@ -91,13 +146,22 @@
       "name": "CI Bridge",
       "version": "1.0.0",
       "description": "Orquesta pipelines CI/CD (GitHub Actions/GitLab CI) generando comandos/API requests seguros, tracking y descarga de artefactos; sin ejecutar ni exponer tokens. / Orchestrates CI/CD pipelines (GitHub Actions/GitLab CI) by generating safe commands/API requests, tracking and artifact downloads; without executing or exposing tokens.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "ci",
+        "cd",
+        "github-actions",
+        "gitlab-ci",
+        "automation",
+        "mcp",
+        "offline"
+      ]
     },
     {
       "id": "code-audit-toolkit",
       "name": "Code Audit Toolkit",
       "path": "code-audit-toolkit",
-      "description": "ES: Kit offline unificado de auditoría de código: secretos, licencias, code review y traducción de stack traces. / EN: Unified offline code audit toolkit: secrets, licenses, code review and stack trace translation.",
+      "description": "ES: Kit offline unificado de auditoría de código: escaneo de secretos, auditoría de licencias, checklist de code review y traducción/normalización de stack traces. / EN: Unified offline code audit toolkit: secret scanning, license auditing, code-review checklist and stack-trace translation/normalization.",
       "tags": [
         "security",
         "secrets",
@@ -113,7 +177,7 @@
       "id": "storage-toolkit",
       "name": "Storage Toolkit",
       "path": "storage-toolkit",
-      "description": "ES: Kit offline unificado de almacenamiento y configuración: escaneo/planes revisables (sin borrar) + snapshots/diffs/restauración selectiva. / EN: Unified offline storage & config toolkit: scans/reviewable plans (no deletion) + config snapshots/diffs/selective restore.",
+      "description": "ES: Kit offline unificado de almacenamiento y configuración: escanea duplicados/restos y genera planes revisables (sin borrar nada), y crea snapshots/diffs/restauraciones selectivas de configuración. / EN: Unified offline storage & config toolkit: scan duplicates/leftovers and generate reviewable plans (no deletion), and create config snapshots/diffs/selective restores.",
       "tags": [
         "storage",
         "cleanup",
@@ -130,7 +194,7 @@
       "id": "data-workbench",
       "name": "Data Workbench",
       "path": "data-workbench",
-      "description": "ES: Kit offline unificado para datos/texto: CSV/TSV (inspeccionar/transformar) y regex (explicar/probar). / EN: Unified offline data/text toolkit: CSV/TSV (inspect/transform) and regex (explain/test).",
+      "description": "ES: Kit offline unificado para datos/texto: inspecciona y transforma CSV/TSV con reglas declarativas, y prueba/explica regex (JS/PCRE) con casos y riesgos. / EN: Unified offline data/text toolkit: inspect and transform CSV/TSV with declarative rules, and test/explain regex (JS/PCRE) with cases and risks.",
       "tags": [
         "csv",
         "tsv",
@@ -147,13 +211,21 @@
       "name": "Dependency Resolver",
       "version": "1.0.0",
       "description": "Verifica dependencias de plugins/mini apps de AntiGem (manifest, permisos, binarios, versiones, conflictos) y sugiere instalación segura. / Checks AntiGem plugin/mini-app dependencies (manifest, permissions, binaries, versions, conflicts) and suggests safe installs.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "dependencies",
+        "resolver",
+        "manifest",
+        "audit",
+        "mcp",
+        "offline"
+      ]
     },
     {
       "id": "file-media-toolkit",
       "name": "File & Media Toolkit",
       "path": "file-media-toolkit",
-      "description": "ES: Kit offline unificado para archivos/media: inspección segura de ZIP/TAR/TAR.GZ y recetas locales para PDF, OCR y subsetting de fuentes. / EN: Unified offline file/media toolkit: safe ZIP/TAR/TAR.GZ inspection and local recipes for PDF, OCR and font subsetting.",
+      "description": "ES: Kit offline unificado para archivos/media: inspecciona/planifica/reporta ZIP/TAR/TAR.GZ de forma segura y reúne recetas locales (proot) para PDF, OCR offline y subsetting de fuentes. / EN: Unified offline file/media toolkit: safely inspect/plan/report ZIP/TAR/TAR.GZ and includes local (proot) recipes for PDF, offline OCR and font subsetting.",
       "tags": [
         "archive",
         "zip",
@@ -170,7 +242,7 @@
       "id": "git-toolkit",
       "name": "Git Toolkit",
       "path": "git-toolkit",
-      "description": "ES: Kit Git offline unificado: Conventional Commits, bump semver, checklist de merge, changelog desde git log y mediación de conflictos. Solo skills. / EN: Unified offline Git toolkit: Conventional Commits, semver bump, merge checklist, changelog from git log, and conflict mediation. Skills only.",
+      "description": "ES: Kit Git offline unificado: Conventional Commits con scopes del repo, decisión patch/minor/major, checklist de merge (tests, versión en dos sitios, índice actualizado), generación de CHANGELOG.md desde git log y mediación de conflictos (código/JSON/YAML/Markdown/lockfiles) con pasos y verificación. Nunca hace push ni decide automáticamente. Solo skills, sin red. / EN: Unified offline Git toolkit: Conventional Commits with repo scopes, patch/minor/major decision, merge checklist (tests, version in two places, index updated), CHANGELOG.md generation from git log, and conflict mediation (code/JSON/YAML/Markdown/lockfiles) with steps and verification. Never pushes or decides automatically. Skills only, no network.",
       "tags": [
         "git",
         "commits",
@@ -186,7 +258,7 @@
       "id": "handoff-toolkit",
       "name": "Handoff Toolkit",
       "path": "handoff-toolkit",
-      "description": "ES: Kit offline unificado de handoff: bloque Markdown para continuar sesiones entre agentes + manifiestos/comandos seguros (rsync/ssh/tar) para migrar proyectos entre teléfono y VPS. / EN: Unified offline handoff toolkit: Markdown session handoff between agents + safe manifests/commands (rsync/ssh/tar) to migrate projects between phone and VPS.",
+      "description": "ES: Kit offline unificado de handoff: genera un bloque Markdown portable para continuar una sesión en otro agente y empaqueta/migra proyectos entre teléfono y servidor remoto (VPS) con comandos seguros (rsync/ssh/tar), manifiestos y tracking. No ejecuta transferencias por sí mismo. / EN: Unified offline handoff toolkit: generate a portable Markdown block to continue a session in another agent and package/migrate projects between phone and a remote server (VPS) with safe commands (rsync/ssh/tar), manifests and tracking. It does not execute transfers by itself.",
       "tags": [
         "handoff",
         "session",
@@ -203,7 +275,7 @@
       "id": "json-toolkit",
       "name": "JSON Toolkit",
       "path": "json-toolkit",
-      "description": "ES: Kit offline unificado para JSON: edición por JSON Pointer (RFC 6901) con diff/backup/dry_run e inferencia/verificación de JSON Schema desde muestras. / EN: Unified offline JSON toolkit: JSON Pointer editing (RFC 6901) with diff/backup/dry_run and JSON Schema inference/verification from samples.",
+      "description": "ES: Kit offline unificado para JSON: edita por JSON Pointer (RFC 6901) con diff/backup/dry_run e infiere/verifica JSON Schema desde muestras. / EN: Unified offline JSON toolkit: edit via JSON Pointer (RFC 6901) with diff/backup/dry_run and infer/verify JSON Schema from samples.",
       "tags": [
         "json",
         "json-pointer",
@@ -219,13 +291,21 @@
       "name": "Markdown Link Checker",
       "version": "1.0.0",
       "description": "ES: Recorre archivos Markdown locales y avisa de enlaces relativos, imágenes y anclas rotas, mayúsculas incorrectas y destinos inexistentes, con ruta y línea. Híbrido, offline y sin red. / EN: Scans local Markdown files and reports broken relative links, images and anchors, wrong casing and missing targets, with path and line. Hybrid, offline and no network.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "markdown",
+        "links",
+        "anchors",
+        "lint",
+        "offline",
+        "mcp"
+      ]
     },
     {
       "id": "quality-toolkit",
       "name": "Quality Toolkit",
       "path": "quality-toolkit",
-      "description": "ES: Kit offline unificado de calidad para plugins/MCP: valida/repara repos, sugiere unificaciones (reporte), salud MCP, lint de skills y guías de schema/upgrade. / EN: Unified offline quality toolkit for plugins/MCP: validate/repair repos, unification suggestions (report), MCP health, skill lint, and schema/upgrade guides.",
+      "description": "ES: Kit offline unificado de calidad para plugins/MCP de AntiGem: valida/repara repos (manifest/skills/índice/README), reporta solapamientos para unificación (sin fusionar/borrar), diagnostica salud MCP local y lint de skills; incluye guías de upgrade y diseño de schemas. / EN: Unified offline quality toolkit for AntiGem plugins/MCP: validate/repair repos (manifest/skills/index/README), report overlaps for unification (no merge/delete), diagnose local MCP health and lint skills; includes upgrade and schema-design guides.",
       "tags": [
         "quality",
         "validation",
@@ -245,7 +325,15 @@
       "name": "MiniApp Preflight",
       "version": "1.0.0",
       "description": "ES: Checklist bilingüe antes de firmar o instalar mini apps: manifest, permisos, AntiGem.*, bundle, consola, captura y clave; informe ✅/⚠️/❌. Solo skills, offline. / EN: Bilingual preflight checklist before signing or installing mini apps: manifest, permissions, AntiGem.*, bundle, console, screenshot and key; ✅/⚠️/❌ report. Skills only, offline.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "miniapp",
+        "preflight",
+        "checklist",
+        "release",
+        "offline",
+        "skills"
+      ]
     },
     {
       "path": "notes-bridge",
@@ -253,13 +341,22 @@
       "name": "Notes Bridge",
       "version": "1.0.0",
       "description": "ES: Exporta e importa notas y listas de notes_mcp a Markdown local con frontmatter, búsqueda full-text y deduplicación; prepara un plan para aplicar con notes_update. Híbrido y offline. / EN: Export and import notes_mcp notes and to-dos to local Markdown with frontmatter, full-text search and deduplication; prepares a plan to apply with notes_update. Hybrid and offline.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "notes",
+        "markdown",
+        "export",
+        "import",
+        "search",
+        "offline",
+        "mcp"
+      ]
     },
     {
       "id": "shortform-content-toolkit",
       "name": "Shortform Content Toolkit",
       "path": "shortform-content-toolkit",
-      "description": "ES: Kit offline unificado short-form: subtítulos SRT/VTT (generar/alinear/estilos) y laboratorio de guiones virales (análisis/variantes/reporte). / EN: Unified offline short-form toolkit: SRT/VTT subtitles (generate/align/style) and viral script lab (analysis/variants/report).",
+      "description": "ES: Kit offline unificado para contenido short-form: genera/alinea/estiliza subtítulos (SRT/VTT) y analiza/varía guiones virales con hooks, ritmo y CTA. / EN: Unified offline short-form content toolkit: generate/align/style subtitles (SRT/VTT) and analyze/vary viral scripts with hooks, pacing and CTA.",
       "tags": [
         "subtitles",
         "srt",
@@ -278,7 +375,16 @@
       "name": "Plugin Profiler",
       "version": "1.0.0",
       "description": "Audita plugins de AntiGem (permisos, red, rutas sensibles, APIs peligrosas) y perfila su huella/CPU por muestreo; genera informe Markdown. / Audits AntiGem plugins (permissions, network, sensitive paths, dangerous APIs) and profiles footprint/CPU by sampling; generates a Markdown report.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "plugin",
+        "profiler",
+        "permissions",
+        "security",
+        "performance",
+        "mcp",
+        "offline"
+      ]
     },
     {
       "path": "prompt-regression",
@@ -286,7 +392,15 @@
       "name": "Prompt Regression",
       "version": "1.0.2",
       "description": "Detecta deriva en las skills guardando casos entrada→salida con aserciones de formato, idioma, herramienta y longitud. / Detect skill drift by storing input→output cases with assertions for format, language, tool choice and length.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "prompts",
+        "skills",
+        "regression",
+        "testing",
+        "offline",
+        "mcp"
+      ]
     },
     {
       "path": "rea-playbook",
@@ -294,7 +408,15 @@
       "name": "REA Playbook",
       "version": "1.0.1",
       "description": "Árbol de decisión para usar REA bien: qué herramienta elegir según el artefacto, argumentos típicos y cómo leer el resultado, con resumen primero y detalle después. No duplica REA / Decision tree for using REA well: which tool to pick per artifact, typical arguments and how to read results, summary first and detail afterwards. It does not duplicate REA.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "rea",
+        "reverse-engineering",
+        "playbook",
+        "android",
+        "offline",
+        "skills"
+      ]
     },
     {
       "path": "refactor-playbook",
@@ -302,7 +424,14 @@
       "name": "Refactor Playbook",
       "version": "1.0.0",
       "description": "ES: Libro de jugadas para refactorings seguros y atómicos: extraer función, renombrar, inlinear, simplificar condicionales e introducir constantes, con pasos, riesgos y verificación con tests o búsqueda. Solo skills, sin red. / EN: Playbook for safe atomic refactorings: extract function, rename, inline, simplify conditionals and introduce constants, with steps, risks and verification through tests or search. Skills only, no network.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "refactor",
+        "playbook",
+        "code-quality",
+        "offline",
+        "skills"
+      ]
     },
     {
       "path": "resource-governor-mcp",
@@ -310,7 +439,16 @@
       "name": "Resource Governor",
       "version": "1.1.0",
       "description": "Monitoriza CPU, memoria y batería y gestiona límites/políticas para procesos lanzados por el agente; muestrea CPU% por delta y genera comandos seguros (nice/cpulimit/kill). / Monitor CPU, memory and battery and manage limits/policies for agent-launched processes; samples CPU% by delta and produces safe commands (nice/cpulimit/kill).",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "resources",
+        "cpu",
+        "memory",
+        "battery",
+        "monitoring",
+        "mcp",
+        "offline"
+      ]
     },
     {
       "path": "snippet-forge",
@@ -318,7 +456,14 @@
       "name": "Snippet Forge",
       "version": "1.0.0",
       "description": "ES: Biblioteca offline de snippets con variables {{nombre:valor}}, etiquetas por lenguaje, búsqueda y renderizado determinista; exporta a Markdown. Híbrido y sin red. / EN: Offline snippet library with {{name:default}} variables, language tags, search and deterministic rendering; exports to Markdown. Hybrid and offline.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "snippets",
+        "templates",
+        "markdown",
+        "offline",
+        "mcp"
+      ]
     },
     {
       "path": "sql-sandbox",
@@ -326,7 +471,15 @@
       "name": "SQL Sandbox",
       "version": "1.0.0",
       "description": "ES: Receta local para trabajar con bases SQLite sin estropear los datos: apertura en modo solo lectura, EXPLAIN QUERY PLAN, integridad, transacciones con rollback y exportación CSV/JSON, con comprobaciones y copia antes de escribir. Solo skills, sin red. / EN: Local recipe to work with SQLite databases without damaging data: read-only opening, EXPLAIN QUERY PLAN, integrity checks, transactions with rollback and CSV/JSON export, with checks and a backup before writing. Skills only, no network.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "sqlite",
+        "sql",
+        "sandbox",
+        "database",
+        "offline",
+        "skills"
+      ]
     },
     {
       "path": "task-scheduler-guide",
@@ -334,7 +487,16 @@
       "name": "Task Scheduler Guide",
       "version": "1.0.0",
       "description": "ES: Guía offline para programar tareas en Android: compara cron en proot, Termux:Tasker, WorkManager y AlarmManager con sus límites (Doze, permisos, reinicio, batería) y entrega una opción viable con pasos de activación y prueba. Solo skills, sin red. / EN: Offline guide to schedule tasks on Android: compares cron in proot, Termux:Tasker, WorkManager and AlarmManager with their limits (Doze, permissions, reboot, battery) and delivers a viable option with activation steps and a test. Skills only, no network.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "android",
+        "scheduler",
+        "cron",
+        "workmanager",
+        "alarmmanager",
+        "offline",
+        "skills"
+      ]
     },
     {
       "path": "test-fixture-forge",
@@ -342,7 +504,16 @@
       "name": "Test Fixture Forge",
       "version": "1.0.0",
       "description": "ES: Genera datos de prueba deterministas con una semilla: JSON, CSV o SQL, con tipos, rangos, relaciones y casos límite; guarda la semilla y la huella junto al resultado para regenerarlo exactamente y verificarlo. Híbrido y sin red. / EN: Generate deterministic test data from a seed: JSON, CSV or SQL, with types, ranges, relations and edge cases; stores the seed and fingerprint next to the result so it can be regenerated exactly and verified. Hybrid and offline.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "testing",
+        "fixtures",
+        "json",
+        "csv",
+        "sql",
+        "offline",
+        "mcp"
+      ]
     },
     {
       "path": "theme-audit",
@@ -350,7 +521,15 @@
       "name": "Theme Audit",
       "version": "1.0.0",
       "description": "Auditoría offline de contraste WCAG de temas de AntiGem: calcula el ratio de cada par texto/fondo (interfaz, código, editor y terminal), marca fallos AA/AAA y propone un theme_update concreto para el tema claro y el oscuro. Solo lectura. / Offline WCAG contrast audit for AntiGem themes: computes the ratio of every text/background pair (UI, code, editor and terminal), flags AA/AAA failures and proposes a concrete theme_update for the light and dark themes. Read-only.",
-      "icon": "icon.svg"
+      "icon": "icon.svg",
+      "tags": [
+        "theme",
+        "contrast",
+        "wcag",
+        "audit",
+        "offline",
+        "mcp"
+      ]
     }
   ]
 }

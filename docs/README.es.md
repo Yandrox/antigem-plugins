@@ -29,7 +29,7 @@ En AntiGem: **Ajustes → Custom AntiGem Plugins → Repositories** y añade `Ya
 | [Dependency Resolver](../dependency-resolver-mcp/) | `dependency-resolver-mcp` | 1.0.0 | Verifica dependencias de plugins/mini apps de AntiGem (manifest, permisos, binarios, versiones, conflictos) y sugiere instalación segura. |
 | [File & Media Toolkit](../file-media-toolkit/) | `file-media-toolkit` | 1.0.0 | Kit offline unificado para archivos/media: inspecciona/planifica/reporta ZIP/TAR/TAR.GZ de forma segura y reúne recetas locales (proot) para PDF, OCR offline y subsetting de fuentes. |
 | [Git Toolkit](../git-toolkit/) | `git-toolkit` | 1.0.0 | Kit Git offline unificado: Conventional Commits con scopes del repo, decisión patch/minor/major, checklist de merge (tests, versión en dos sitios, índice actualizado), generación de CHANGELOG.md desde git log y mediación de conflictos (código/JSON/YAML/Markdown/lockfiles) con pasos y verificación. Nunca hace push ni decide automáticamente. Solo skills, sin red. |
-| [Handoff Toolkit](../handoff-toolkit/) | `handoff-toolkit` | 1.0.0 | Kit offline unificado de handoff: bloque Markdown portable para continuar sesiones entre agentes más manifiestos/comandos seguros rsync/ssh/tar para empaquetar/migrar proyectos entre teléfono y VPS (sin ejecutar transferencias automáticamente). Unifica session-handoff y handoff-mcp. |
+| [Handoff Toolkit](../handoff-toolkit/) | `handoff-toolkit` | 1.0.0 | Kit offline unificado de handoff: genera un bloque Markdown portable para continuar una sesión en otro agente y empaqueta/migra proyectos entre teléfono y servidor remoto (VPS) con comandos seguros (rsync/ssh/tar), manifiestos y tracking. No ejecuta transferencias por sí mismo. |
 | [JSON Toolkit](../json-toolkit/) | `json-toolkit` | 1.0.0 | Kit offline unificado para JSON: edita por JSON Pointer (RFC 6901) con diff/backup/dry_run e infiere/verifica JSON Schema desde muestras. |
 | [Markdown Link Checker](../markdown-link-checker/) | `markdown-link-checker` | 1.0.0 | Recorre archivos Markdown locales y avisa de enlaces relativos, imágenes y anclas rotas, mayúsculas incorrectas y destinos inexistentes, con ruta y línea. Híbrido, offline y sin red. |
 | [Quality Toolkit](../quality-toolkit/) | `quality-toolkit` | 1.0.0 | Kit offline unificado de calidad para plugins/MCP de AntiGem: valida/repara repos (manifest/skills/índice/README), reporta solapamientos para unificación (sin fusionar/borrar), diagnostica salud MCP local y lint de skills; incluye guías de upgrade y diseño de schemas. |
@@ -57,6 +57,10 @@ Usa `quality-toolkit` (reemplazo unificado de plugin-doctor / skill-linter / mcp
 - `doctor_unification_report`: reporta solapamientos/sugerencias de unificación (solo reporte, sin fusionar/borrar).
 - `lint_skills`: lint de frontmatter/estructura/enlaces de skills.
 - `mcp_health`: diagnostica salud del ecosistema MCP local (solo archivos/observaciones locales).
+
+## Seguridad
+
+Consulta [`SECURITY.md`](../SECURITY.md) para reporte de vulnerabilidades y guías de seguridad de plugins (sin secretos, mínimo privilegio, sin acciones destructivas silenciosas).
 
 ## Validación del repo (local / CI)
 

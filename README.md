@@ -29,7 +29,7 @@ In AntiGem: **Settings → Custom AntiGem Plugins → Repositories** and add `Ya
 | [Dependency Resolver](./dependency-resolver-mcp/) | `dependency-resolver-mcp` | 1.0.0 | Checks AntiGem plugin/mini-app dependencies (manifest, permissions, binaries, versions, conflicts) and suggests safe installs. |
 | [File & Media Toolkit](./file-media-toolkit/) | `file-media-toolkit` | 1.0.0 | Unified offline file/media toolkit: safely inspect/plan/report ZIP/TAR/TAR.GZ and includes local (proot) recipes for PDF, offline OCR and font subsetting. |
 | [Git Toolkit](./git-toolkit/) | `git-toolkit` | 1.0.0 | Unified offline Git toolkit: Conventional Commits with repo scopes, patch/minor/major decision, merge checklist (tests, version in two places, index updated), CHANGELOG.md generation from git log, and conflict mediation (code/JSON/YAML/Markdown/lockfiles) with steps and verification. Never pushes or decides automatically. Skills only, no network. |
-| [Handoff Toolkit](./handoff-toolkit/) | `handoff-toolkit` | 1.0.0 | Unified offline handoff toolkit: portable Markdown handoff between agents plus safe rsync/ssh/tar manifests and commands to package/migrate projects between phone and VPS (no automatic transfer execution). Merges session-handoff and handoff-mcp. |
+| [Handoff Toolkit](./handoff-toolkit/) | `handoff-toolkit` | 1.0.0 | Unified offline handoff toolkit: generate a portable Markdown block to continue a session in another agent and package/migrate projects between phone and a remote server (VPS) with safe commands (rsync/ssh/tar), manifests and tracking. It does not execute transfers by itself. |
 | [JSON Toolkit](./json-toolkit/) | `json-toolkit` | 1.0.0 | Unified offline JSON toolkit: edit via JSON Pointer (RFC 6901) with diff/backup/dry_run and infer/verify JSON Schema from samples. |
 | [Markdown Link Checker](./markdown-link-checker/) | `markdown-link-checker` | 1.0.0 | Scans local Markdown files and reports broken relative links, images and anchors, wrong casing and missing targets, with path and line. Hybrid, offline and no network. |
 | [Quality Toolkit](./quality-toolkit/) | `quality-toolkit` | 1.0.0 | Unified offline quality toolkit for AntiGem plugins/MCP: validate/repair repos (manifest/skills/index/README), report overlaps for unification (no merge/delete), diagnose local MCP health and lint skills; includes upgrade and schema-design guides. |
@@ -57,6 +57,10 @@ Use `quality-toolkit` (unified replacement for plugin-doctor / skill-linter / mc
 - `doctor_unification_report`: report overlap/unification suggestions (report-only, no merge/delete).
 - `lint_skills`: lint skill frontmatter/structure/links.
 - `mcp_health`: diagnose local MCP ecosystem health (local files/observations only).
+
+## Security
+
+See [`SECURITY.md`](./SECURITY.md) for vulnerability reporting and plugin security guidelines (no secrets, least privilege, no silent destructive actions).
 
 ## Repo validation (local / CI)
 
