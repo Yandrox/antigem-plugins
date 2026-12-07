@@ -62,6 +62,15 @@ Usa `quality-toolkit` (reemplazo unificado de plugin-doctor / skill-linter / mcp
 
 Consulta [`SECURITY.md`](../SECURITY.md) para reporte de vulnerabilidades y guías de seguridad de plugins (sin secretos, mínimo privilegio, sin acciones destructivas silenciosas).
 
+## Contribuir
+
+Las contribuciones son bienvenidas.
+
+1. Lee [`CONTRIBUTING.md`](../CONTRIBUTING.md) y [`SECURITY.md`](../SECURITY.md).
+2. Agrega o actualiza la carpeta del plugin y su entrada en `antigem-plugins.json`.
+3. Ejecuta `python3 scripts/validate_repo.py` (debe pasar).
+4. Abre un PR con los IDs de plugins afectados y notas de prueba.
+
 ## Validación del repo (local / CI)
 
 Ejecuta el validador del catálogo antes de abrir un PR:

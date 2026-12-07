@@ -1,0 +1,42 @@
+name: Bug report / Reporte de bug
+description: Report a problem in a plugin or the catalog
+labels: ["bug"]
+body:
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin ID
+      description: Which plugin is affected? (or "catalog"/"ci")
+      placeholder: e.g. image-toolkit
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Describe the bug and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Minimal steps, inputs, or command used.
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: AntiGem version, Android version/device, and any relevant logs (redact secrets).
+      placeholder: |
+        AntiGem:
+        Android/device:
+        Notes/logs:
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I redacted secrets/tokens from logs and screenshots
+          required: true

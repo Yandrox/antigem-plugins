@@ -1,0 +1,35 @@
+name: New plugin / improvement request
+description: Propose a new plugin or an improvement
+labels: ["enhancement"]
+body:
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin ID (new or existing)
+      placeholder: e.g. my-new-plugin
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal / problem
+      description: What should the plugin do? What problem does it solve?
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed tools/skills and permissions
+      description: List tools/skills and the minimum permissions needed.
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety considerations
+      description: Any destructive actions, sensitive files, network use, or permissions to justify.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I checked there is no existing plugin that already covers this (or I propose unification)
+          required: true
