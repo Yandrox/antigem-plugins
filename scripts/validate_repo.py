@@ -121,6 +121,11 @@ def main():
             if link not in text:
                 err(errors, f'{readme.relative_to(ROOT)}: missing link {link} for {p.get("id")}')
 
+        # badge label in header
+        mcount = re.search(r'PLUGINS:\s*(\d+)', text)
+        if mcount and int(mcount.group(1)) != len(plugins):
+            err(errors, f'{readme.relative_to(ROOT)}: header badge PLUGINS count {mcount.group(1)} != index count {len(plugins)}')
+
     # per plugin
     for p in plugins:
         if not isinstance(p, dict):
